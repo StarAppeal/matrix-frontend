@@ -203,6 +203,30 @@ class RestService {
         );
     }
 
+    async getBinaryFrameFromS3(mode: string, s3_key: string): Promise<ArrayBuffer | null> {
+        try {
+            const response = await this.api.get<ArrayBuffer>(`/preview/s3?mode=${mode}&s3_key=${encodeURIComponent(s3_key)}`, {
+                responseType: "arraybuffer",
+            });
+            return response.data;
+        } catch (error) {
+            console.error("Failed to fetch binary frame from S3:", error);
+            return null;
+        }
+    }
+
+    async getBinaryFrameFromUrl(mode: string, url: string): Promise<ArrayBuffer | null> {
+        try {
+            const response = await this.api.get<ArrayBuffer>(`/preview/url?mode=${mode}&url=${encodeURIComponent(url)}`, {
+                responseType: "arraybuffer",
+            });
+            return response.data;
+        } catch (error) {
+            console.error("Failed to fetch binary frame from URL:", error);
+            return null;
+        }
+    }
+
     async searchLocations(query: string): Promise<ApiResponse<{ locations: LocationResult[] }>> {
         return this.request<ApiResponse<{ locations: LocationResult[] }>>(
             'GET',

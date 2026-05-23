@@ -16,9 +16,14 @@ export interface AdditionalInitialPayload {
 interface MatrixPreviewProps {
     mode: string;
     additionalPayload?: AdditionalInitialPayload[];
+    additionalBinaryPayload?: ArrayBuffer | null;
 }
 
-export default function MatrixPreview({mode, additionalPayload}: MatrixPreviewProps) {
+export default function MatrixPreview({
+    mode, 
+    additionalPayload,
+    additionalBinaryPayload
+}: MatrixPreviewProps) {
     const wsRef = useRef<WebSocket | null>(null);
     const isFocused = useIsFocused();
 
@@ -132,6 +137,12 @@ export default function MatrixPreview({mode, additionalPayload}: MatrixPreviewPr
             }
         }
     }, [currentModeConfig, isConnected, sendStateUpdate]);
+
+    useEffect(() => {
+        if (isConnected && wsRef.current?.readyState === WebSocket.OPEN && additionalBinaryPayload) {
+            wsRef.current.send(additionalBinaryPayload);
+        }
+    }, [isConnected, additionalBinaryPayload]);
 
     return (
         <View className="items-center justify-center my-4 w-full">

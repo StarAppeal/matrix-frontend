@@ -1,6 +1,7 @@
-import React, {useMemo} from "react";
+import React, {useMemo, useState, useEffect} from "react";
 import {useMatrixStore} from "@/src/stores";
 import {useAuth} from "@/src/stores/authStore";
+import {restService} from "@/src/services/RestService";
 import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 
@@ -20,6 +21,17 @@ export default function MusicScreen() {
         }
     }], []);
 
+    const [binaryBuffer, setBinaryBuffer] = useState<ArrayBuffer | null>(null);
+
+    useEffect(() => {
+        const url = mockMusicData[0].payload.imageUrl;
+        if (url) {
+            restService.getBinaryFrameFromUrl("music", url).then(buffer => {
+                setBinaryBuffer(buffer);
+            });
+        }
+    }, [mockMusicData]);
+
     return (
         <ModeScreenLayout
             mode="music"
@@ -27,6 +39,7 @@ export default function MusicScreen() {
             subtitle="Visualisiere deine Musik"
             icon="music"
             additionalPayload={mockMusicData}
+            additionalBinaryPayload={binaryBuffer}
             disableSave={!hasLastFm}
             warningText={!hasLastFm ? "Verbinde Last.fm in den Einstellungen, um diesen Modus zu nutzen!" : undefined}
             settingsTitle={"Musik-Visualisierung"}

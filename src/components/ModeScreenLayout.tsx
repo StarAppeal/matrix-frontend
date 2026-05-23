@@ -19,6 +19,7 @@ interface ModeScreenLayoutProps {
     warningText?: string;
     settingsTitle?: string;
     settingsDescription?: string;
+    additionalBinaryPayload?: ArrayBuffer | null;
     children?: ReactNode;
 }
 
@@ -33,6 +34,7 @@ export default function ModeScreenLayout({
     warningText,
     settingsTitle = "Einstellungen",
     settingsDescription,
+    additionalBinaryPayload,
     children
 }: ModeScreenLayoutProps) {
     const { colors } = useColors();
@@ -56,7 +58,11 @@ export default function ModeScreenLayout({
 
                         {!hidePreview && (
                             <View className="w-full md:w-[45%] items-center">
-                                <MatrixPreview mode={mode} additionalPayload={additionalPayload} />
+                                <MatrixPreview 
+                                    mode={mode} 
+                                    additionalPayload={additionalPayload}
+                                    additionalBinaryPayload={additionalBinaryPayload}
+                                />
                             </View>
                         )}
 

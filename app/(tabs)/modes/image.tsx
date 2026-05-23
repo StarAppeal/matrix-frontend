@@ -90,12 +90,24 @@ export default function ImageScreen() {
         if (response.ok) fetchStoredFiles();
     };
 
+    const imageConfig = useMatrixStore((s) => s.matrixState.image);
+    const [binaryBuffer, setBinaryBuffer] = useState<ArrayBuffer | null>(null);
+
+    React.useEffect(() => {
+        if (imageConfig.s3_key) {
+            restService.getBinaryFrameFromS3("image", imageConfig.s3_key).then(buffer => {
+                setBinaryBuffer(buffer);
+            });
+        }
+    }, [imageConfig.s3_key]);
+
     return (
         <ModeScreenLayout
             mode="image"
             title="Bilder Modus"
             subtitle="Lade Bilder hoch und zeige sie an"
             icon="image"
+            additionalBinaryPayload={binaryBuffer}
             settingsTitle="Bilder & Animationen"
             settingsDescription="Lade Pixel-Art oder GIFs in die Cloud und sende sie an deine Matrix."
         >
