@@ -19,6 +19,8 @@ export interface UserConfig {
   isAdmin: boolean
 }
 
+export type ImageFitMode = "contain" | "cover" | "fill";
+
 export interface MatrixState {
   global: {
     mode: "image" | "text" | "idle" | "music" | "clock" | "game_of_life" | "tamagotchi";
@@ -34,6 +36,7 @@ export interface MatrixState {
   image: {
     image_url?: string;
     s3_key: string;
+    fit: ImageFitMode;
   };
   clock: {
     color: [number, number, number]; // RGB

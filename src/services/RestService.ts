@@ -1,5 +1,5 @@
 import axios, {AxiosInstance, Method} from 'axios';
-import {MatrixState, User} from "@/src/model/User";
+import {ImageFitMode, MatrixState, User} from "@/src/model/User";
 import {Platform} from "react-native";
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
@@ -203,11 +203,15 @@ class RestService {
         );
     }
 
-    async getBinaryFrameFromS3(mode: string, s3_key: string): Promise<ArrayBuffer | null> {
+    async getBinaryFrameFromS3(mode: string, s3_key: string, fit?: ImageFitMode): Promise<ArrayBuffer | null> {
         try {
-            const response = await this.api.get<ArrayBuffer>(`/preview/s3?mode=${mode}&s3_key=${encodeURIComponent(s3_key)}`, {
-                responseType: "arraybuffer",
-            });
+            const fitQuery = fit ? `&fit=${encodeURIComponent(fit)}` : "";
+            const response = await this.api.get<ArrayBuffer>(
+                `/preview/s3?mode=${mode}&s3_key=${encodeURIComponent(s3_key)}${fitQuery}`,
+                {
+                    responseType: "arraybuffer",
+                }
+            );
             return response.data;
         } catch (error) {
             console.error("Failed to fetch binary frame from S3:", error);
@@ -215,11 +219,15 @@ class RestService {
         }
     }
 
-    async getBinaryFrameFromUrl(mode: string, url: string): Promise<ArrayBuffer | null> {
+    async getBinaryFrameFromUrl(mode: string, url: string, fit?: ImageFitMode): Promise<ArrayBuffer | null> {
         try {
-            const response = await this.api.get<ArrayBuffer>(`/preview/url?mode=${mode}&url=${encodeURIComponent(url)}`, {
-                responseType: "arraybuffer",
-            });
+            const fitQuery = fit ? `&fit=${encodeURIComponent(fit)}` : "";
+            const response = await this.api.get<ArrayBuffer>(
+                `/preview/url?mode=${mode}&url=${encodeURIComponent(url)}${fitQuery}`,
+                {
+                    responseType: "arraybuffer",
+                }
+            );
             return response.data;
         } catch (error) {
             console.error("Failed to fetch binary frame from URL:", error);

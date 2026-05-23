@@ -8,6 +8,8 @@ import {useMatrixStore} from "@/src/stores";
 import CustomImagePicker from "@/src/components/ImagePicker";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
+import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
+import {ImageFitMode} from "@/src/model/User";
 
 export default function ImageScreen() {
     const [uploading, setUploading] = useState(false);
@@ -95,11 +97,15 @@ export default function ImageScreen() {
 
     React.useEffect(() => {
         if (imageConfig.s3_key) {
-            restService.getBinaryFrameFromS3("image", imageConfig.s3_key).then(buffer => {
+            restService.getBinaryFrameFromS3("image", imageConfig.s3_key, imageConfig.fit).then(buffer => {
                 setBinaryBuffer(buffer);
             });
         }
-    }, [imageConfig.s3_key]);
+    }, [imageConfig.s3_key, imageConfig.fit]);
+
+    const handleFitChange = (fit: ImageFitMode) => {
+        updateImageConfig({ fit });
+    };
 
     return (
         <ModeScreenLayout
@@ -127,6 +133,21 @@ export default function ImageScreen() {
                     />
                 </View>
             )}
+
+            <View className="mt-4">
+                <Text className="text-sm font-medium text-onSurface dark:text-onSurface-dark mb-2">
+                    Bildanpassung
+                </Text>
+                <ThemedSegmentedButtons
+                    value={imageConfig.fit}
+                    onValueChange={handleFitChange}
+                    options={{
+                        contain: "Alles sichtbar",
+                        cover: "Kante zu Kante",
+                        fill: "Gestreckt",
+                    }}
+                />
+            </View>
 
             <View className="mt-2">
                 <ThemedButton

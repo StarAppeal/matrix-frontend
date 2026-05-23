@@ -6,7 +6,8 @@ const defaultMatrixState: MatrixState = {
     text: {text: 'Hello World', align: 'center', speed: 50, size: 16, color: [255, 255, 255]},
     image: {
         image_url: 'https://i.imgur.com/DTDKgUb.png',
-        s3_key: ""
+        s3_key: "",
+        fit: "contain",
     },
     clock: {color: [0, 255, 0]},
     music: {fullscreen: false},
@@ -128,4 +129,3 @@ export const useMatrixStore = create<MatrixStore>()((set) => ({
             matrixState: defaultMatrixState,
         })),
 }));
-
