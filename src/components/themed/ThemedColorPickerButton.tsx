@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, View, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 type Props = {
     color: [number, number, number];
@@ -8,7 +9,9 @@ type Props = {
     className?: string;
 };
 
-const ThemedColorPickerButton = ({ color, onPress, title = "Farbe wählen", className }: Props) => {
+const ThemedColorPickerButton = ({ color, onPress, title, className }: Props) => {
+    const { t } = useTranslation();
+    const displayTitle = title || t('common.selectColor');
     const rgbColor = `rgb(${color.join(',')})`;
 
     return (
@@ -24,7 +27,7 @@ const ThemedColorPickerButton = ({ color, onPress, title = "Farbe wählen", clas
                 className="w-8 h-8 rounded-lg border-2 border-white/30"
                 style={{ backgroundColor: rgbColor }}
             />
-            <Text className="text-base font-medium text-onSurface dark:text-onSurface-dark">{title}</Text>
+            <Text className="text-base font-medium text-onSurface dark:text-onSurface-dark">{displayTitle}</Text>
         </Pressable>
     );
 };

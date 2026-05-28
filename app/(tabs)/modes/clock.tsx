@@ -5,6 +5,7 @@ import  {AdditionalInitialPayload} from "@/src/components/MatrixPreview";
 import {useMatrixStore} from "@/src/stores";
 import {useAuth} from "@/src/stores/authStore";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
+import {useTranslation} from "react-i18next";
 
 const mockClockData: AdditionalInitialPayload =
     {
@@ -30,6 +31,7 @@ const mockClockData: AdditionalInitialPayload =
 
 
 export default function ClockScreen() {
+    const {t} = useTranslation();
     const {authenticatedUser} = useAuth();
     const clockConfig = useMatrixStore((s) => s.matrixState.clock);
     const updateClockConfig = useMatrixStore((s) => s.updateClockConfig);
@@ -45,16 +47,16 @@ export default function ClockScreen() {
     return (
         <ModeScreenLayout
             mode="clock"
-            title="Uhr Modus"
-            subtitle="Zeige die Uhrzeit an"
+            title={t('modes.clockScreen.title')}
+            subtitle={t('modes.clockScreen.subtitle')}
             icon="clock"
             additionalPayload={combinedMemoPayload}
-            settingsTitle="Uhr & Wetter"
-            settingsDescription="Wähle die Farbe der digitalen Uhr und verfolge das aktuelle Wetter."
+            settingsTitle={t('modes.clockScreen.settingsTitle')}
+            settingsDescription={t('modes.clockScreen.settingsDescription')}
         >
             <View>
                 <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    Uhrzeitfarbe
+                    {t('modes.clockScreen.clockColor')}
                 </Text>
                 <ColorSelector
                     onSelect={(color) => updateClockConfig({color})}

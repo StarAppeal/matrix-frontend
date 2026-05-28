@@ -9,10 +9,12 @@ import { useAuth } from "@/src/stores/authStore";
 import { View, Text, TextInput, Pressable, ScrollView } from "react-native";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import { useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
 
 export default function SettingsScreen() {
     const { authenticatedUser, logout, refreshUser } = useAuth();
     const router = useRouter();
+    const { t } = useTranslation();
 
     const [locationQuery, setLocationQuery] = useState("");
     const[locationResults, setLocationResults] = useState<LocationResult[]>([]);
@@ -32,17 +34,15 @@ export default function SettingsScreen() {
         try {
             const res = await restService.updateLastFmUsername(lastFmInput.trim());
             if (res.ok) {
-                console.log("Last.fm username saved!");
                 await refreshUser();
-                // does this need to be set to empty string? It should load it from the db initially
                 setLastFmInput("");
             } else {
                 // @ts-ignore - needs to be fixed
                 setLastFmError(res.data?.message || "User not found.");
             }
         } catch (e) {
-            console.error("Fehler beim Speichern von Last.fm:", e);
-            setLastFmError("Ein Netzwerkfehler ist aufgetreten.");
+            console.error("Error saving Last.fm:", e);
+            setLastFmError(t('settings.lastFm.networkError'));
         } finally {
             setIsLastFmLoading(false);
         }
@@ -53,11 +53,10 @@ export default function SettingsScreen() {
         try {
             const res = await restService.removeLastFmUsername();
             if (res.ok) {
-                console.log("Last.fm Login entfernt");
                 await refreshUser();
             }
         } catch (e) {
-            console.error("Fehler beim Entfernen von Last.fm:", e);
+            console.error("Error removing Last.fm:", e);
         } finally {
             setIsLastFmLoading(false);
         }
@@ -98,36 +97,36 @@ export default function SettingsScreen() {
     return (
         <ThemedBackground>
             <View className="flex-1 gap-6">
-                <ThemedHeader subtitle="Verwalte dein Konto und App-Einstellungen">
-                    Hallo, {authenticatedUser?.name}
+                <ThemedHeader subtitle={t('settings.subtitle')}>
+                    {t('settings.hello', { name: authenticatedUser?.name })}
                 </ThemedHeader>
 
                 <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5">
                     <View className="flex-row items-center justify-between">
                         <View>
                             <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-1">
-                                Standort
+                                {t('settings.location.title')}
                             </Text>
                             <Text className="text-sm text-muted dark:text-muted-dark">
-                                Aktueller Standort: {authenticatedUser?.location?.name ?? "nicht gesetzt"}
+                                {authenticatedUser?.location?.name ? t('settings.location.current', { name: authenticatedUser.location.name }) : t('settings.location.notSet')}
                             </Text>
                         </View>
                         <Pressable
                             onPress={() => setIsLocationModalVisible(true)}
                             className="px-3 py-2 rounded-lg bg-primary/10 border border-primary/30"
                         >
-                            <Text className="text-primary font-semibold">✏️ Bearbeiten</Text>
+                            <Text className="text-primary font-semibold">{t('settings.location.edit')}</Text>
                         </Pressable>
                     </View>
                 </View>
 
                 <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5">
                     <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-4">
-                        Erscheinungsbild
+                        {t('settings.appearance.title')}
                     </Text>
                     <View className="flex-row items-center justify-between">
                         <Text className="text-sm text-muted dark:text-muted-dark">
-                            Dark Mode
+                            {t('settings.appearance.darkMode')}
                         </Text>
                         <ThemeToggleButton />
                     </View>
@@ -135,7 +134,7 @@ export default function SettingsScreen() {
 
                 <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5">
                     <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-4">
-                        Konto
+                        {t('settings.account.title')}
                     </Text>
                     <View className="gap-3">
                         <ChangePasswordFeature />
@@ -144,18 +143,18 @@ export default function SettingsScreen() {
 
                 <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5">
                     <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-4">
-                        Musik Integration (Last.fm)
+                        {t('settings.lastFm.title')}
                     </Text>
 
                     <View className="gap-3">
                         {authenticatedUser?.lastFmUsername ? (
                             <View>
                                 <Text className="text-sm text-onSurface dark:text-onSurface-dark mb-3">
-                                    Verbunden als: <Text className="font-bold text-primary">{authenticatedUser.lastFmUsername}</Text>
+                                    {t('settings.lastFm.connectedAs')} <Text className="font-bold text-primary">{authenticatedUser.lastFmUsername}</Text>
                                 </Text>
                                 <ThemedButton
                                     mode="outlined"
-                                    title={isLastFmLoading ? "Trennen..." : "Last.fm trennen"}
+                                    title={isLastFmLoading ? t('settings.lastFm.disconnecting') : t('settings.lastFm.disconnect')}
                                     onPress={handleRemoveLastFm}
                                     disabled={isLastFmLoading}
                                 />
@@ -163,12 +162,12 @@ export default function SettingsScreen() {
                         ) : (
                             <View>
                                 <Text className="text-sm text-muted dark:text-muted-dark mb-2">
-                                    Gib deinen Last.fm Benutzernamen ein, um die aktuell gespielte Musik auf der Matrix anzuzeigen.
+                                    {t('settings.lastFm.description')}
                                 </Text>
 
                                 <TextInput
                                     className="bg-background dark:bg-background-dark text-onSurface dark:text-onSurface-dark border border-outline/30 dark:border-outline-dark/30 rounded-lg px-3 py-2 mb-2"
-                                    placeholder="Last.fm Username"
+                                    placeholder={t('settings.lastFm.placeholder')}
                                     placeholderTextColor="#888"
                                     value={lastFmInput}
                                     onChangeText={(text) => {
@@ -185,7 +184,7 @@ export default function SettingsScreen() {
 
                                 <ThemedButton
                                     mode="contained"
-                                    title={isLastFmLoading ? "Prüfe..." : "Verbinden"}
+                                    title={isLastFmLoading ? t('settings.lastFm.checking') : t('settings.lastFm.connect')}
                                     onPress={handleSaveLastFm}
                                     disabled={isLastFmLoading || !lastFmInput.trim()}
                                 />
@@ -197,9 +196,8 @@ export default function SettingsScreen() {
                 <View className="mt-auto pb-4">
                     <ThemedButton
                         mode="outlined"
-                        title="Abmelden"
+                        title={t('settings.logout')}
                         onPress={() => {
-                            console.log("Button pressed");
                             logout().then(() => {
                                 router.replace("/login");
                             });
@@ -215,16 +213,16 @@ export default function SettingsScreen() {
                     <View>
                         <View className="flex-row items-center justify-between mb-3">
                             <Text className="text-lg font-semibold text-onSurface dark:text-onSurface-dark">
-                                Standort wählen
+                                {t('settings.locationModal.title')}
                             </Text>
                             <Pressable onPress={closeAndResetModal}>
-                                <Text className="text-primary font-semibold">Schließen</Text>
+                                <Text className="text-primary font-semibold">{t('common.close')}</Text>
                             </Pressable>
                         </View>
 
                         <TextInput
                             className="bg-background dark:bg-background-dark text-onSurface dark:text-onSurface-dark rounded-lg px-3 py-2 mb-3"
-                            placeholder="Stadt suchen"
+                            placeholder={t('settings.locationModal.searchPlaceholder')}
                             placeholderTextColor="#888"
                             value={locationQuery}
                             onChangeText={setLocationQuery}
@@ -233,7 +231,7 @@ export default function SettingsScreen() {
                         />
                         <ThemedButton
                             mode="contained"
-                            title={isSearching ? "Suche..." : "Standort suchen"}
+                            title={isSearching ? t('settings.locationModal.searching') : t('settings.locationModal.searchButton')}
                             onPress={searchLocation}
                             disabled={isSearching}
                         />
@@ -251,7 +249,7 @@ export default function SettingsScreen() {
                                         {loc.name}
                                     </Text>
                                     <Text className="text-xs text-muted dark:text-muted-dark">
-                                        {loc.country ?? "Unbekannt"}{loc.state ? `, ${loc.state}` : ""}
+                                        {loc.country ?? t('common.unknown')}{loc.state ? `, ${loc.state}` : ""}
                                     </Text>
                                 </Pressable>
                             ))}
@@ -260,21 +258,21 @@ export default function SettingsScreen() {
                         {locationResults.length > 0 && (
                             <View className="mt-3 p-3 rounded-lg bg-background dark:bg-background-dark border border-outline/60 dark:border-outline-dark/60">
                                 <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-1">
-                                    Details
+                                    {t('settings.locationModal.details')}
                                 </Text>
                                 <Text className="text-xs text-muted dark:text-muted-dark">
                                     {hoveredLocation?.name ?? "—"}
                                 </Text>
                                 <Text className="text-xs text-muted dark:text-muted-dark">
                                     {hoveredLocation
-                                        ? `${hoveredLocation.country ?? "Land unbekannt"}${hoveredLocation.state ? `, ${hoveredLocation.state}` : ""}`
+                                        ? `${hoveredLocation.country ?? t('settings.locationModal.unknownCountry')}${hoveredLocation.state ? `, ${hoveredLocation.state}` : ""}`
                                         : "—"
                                     }
                                 </Text>
                                 <Text className="text-xs text-muted dark:text-muted-dark">
                                     {hoveredLocation
-                                        ? `Koordinaten: ${hoveredLocation.lat.toFixed(4)}, ${hoveredLocation.lon.toFixed(4)}`
-                                        : "Fahre mit der Maus über einen Standort"
+                                        ? t('settings.locationModal.coordinates', { lat: hoveredLocation.lat.toFixed(4), lon: hoveredLocation.lon.toFixed(4) })
+                                        : t('settings.locationModal.hoverHint')
                                     }
                                 </Text>
                             </View>

@@ -4,52 +4,41 @@ import {Feather} from "@expo/vector-icons";
 import {useRouter} from "expo-router";
 import ThemedBackground from "@/src/components/themed/ThemedBackground";
 import ThemedHeader from "@/src/components/themed/ThemedHeader";
+import {useTranslation} from "react-i18next";
 
 const AVAILABLE_MODES = [
     {
         id: "text",
-        title: "Lauftext",
-        description: "Texte auf der Matrix anzeigen",
         icon: "type",
         path: "/modes/text",
         color: "bg-blue-500"
     },
     {
         id: "image",
-        title: "Bilder & GIFs",
-        description: "Pixel-Art hochladen",
         icon: "image",
         path: "/modes/image",
         color: "bg-green-500"
     },
     {
         id: "music",
-        title: "Musik",
-        description: "Spotify / Last.fm Visualisierung",
         icon: "music",
         path: "/modes/music",
         color: "bg-purple-500"
     },
     {
         id: "clock",
-        title: "Uhr & Wetter",
-        description: "Digitale Uhr mit Wetterdaten",
         icon: "clock",
         path: "/modes/clock",
         color: "bg-orange-500"
     },
     {
-        id: "gol",
-        title: "Game of Life",
-        description: "Zellulärer Automat",
+        id: "game_of_life",
         icon: "cpu",
         path: "/modes/game_of_life",
         color: "bg-teal-500"
     },
     {
-        id: "pet",
-        title: "Eigener Tamagotchi",
-        description: "Lass ihn nicht verhungern!",
+        id: "tamagotchi",
         icon: "github",
         path: "/modes/tamagotchi",
         color: "bg-fuchsia-500"
@@ -58,12 +47,13 @@ const AVAILABLE_MODES = [
 
 export default function ModesDashboardScreen() {
     const router = useRouter();
+    const {t} = useTranslation();
 
     return (
         <ThemedBackground>
             <ScrollView className="flex-1 px-4 pt-4" contentContainerStyle={{paddingBottom: 40}}>
-                <ThemedHeader subtitle="Klicke auf einen Modus, um ihn zu bearbeiten">
-                    Verfügbare Modi
+                <ThemedHeader subtitle={t('modes.dashboard.subtitle')}>
+                    {t('modes.dashboard.title')}
                 </ThemedHeader>
 
                 <View className="mt-6">
@@ -79,10 +69,10 @@ export default function ModesDashboardScreen() {
 
                             <View className="flex-1">
                                 <Text className="text-onSurface dark:text-onSurface-dark font-bold text-base mb-1">
-                                    {mode.title}
+                                    {t(`modes.${mode.id}` as any)}
                                 </Text>
                                 <Text className="text-muted dark:text-muted-dark text-xs">
-                                    {mode.description}
+                                    {t(`modes.descriptions.${mode.id}` as any)}
                                 </Text>
                             </View>
 

@@ -4,31 +4,33 @@ import {useMatrixStore} from "@/src/stores";
 import ColorSelector from "@/src/components/themed/ColorSelector";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
+import {useTranslation} from "react-i18next";
 
 export default function GameOfLifeScreen() {
+    const {t} = useTranslation();
     const golConfig = useMatrixStore((s) => s.matrixState.game_of_life);
     const updateGolConfig = useMatrixStore((s) => s.updateGameOfLifeConfig);
 
     return (
         <ModeScreenLayout
             mode="game_of_life"
-            title="Game of Life"
-            subtitle="Conway's zellulärer Automat"
+            title={t('modes.golScreen.title')}
+            subtitle={t('modes.golScreen.subtitle')}
             icon="cpu"
-            settingsTitle="Simulations-Einstellungen"
-            settingsDescription="Beobachte, wie lebende Zellen wachsen und sterben."
+            settingsTitle={t('modes.golScreen.settingsTitle')}
+            settingsDescription={t('modes.golScreen.settingsDescription')}
         >
             <View>
                 <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    Zellengröße
+                    {t('modes.golScreen.cellSize')}
                 </Text>
                 <ThemedSegmentedButtons
                     value={golConfig.cell_size.toString()}
                     onValueChange={(val) => updateGolConfig({cell_size: parseInt(val, 10)})}
                     options={{
-                        '1': '1 Pixel',
-                        '2': '2 Pixel',
-                        '4': '4 Pixel',
+                        '1': t('modes.golScreen.1px'),
+                        '2': t('modes.golScreen.2px'),
+                        '4': t('modes.golScreen.4px'),
                     }}
                     className="my-0"
                 />
@@ -36,15 +38,15 @@ export default function GameOfLifeScreen() {
 
             <View>
                 <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    Geschwindigkeit
+                    {t('modes.golScreen.speed')}
                 </Text>
                 <ThemedSegmentedButtons
                     value={golConfig.speed.toString()}
                     onValueChange={(val) => updateGolConfig({speed: parseInt(val, 10)})}
                     options={{
-                        '2': 'Langsam',
-                        '10': 'Normal',
-                        '30': 'Schnell',
+                        '2': t('modes.golScreen.slow'),
+                        '10': t('modes.golScreen.normal'),
+                        '30': t('modes.golScreen.fast'),
                     }}
                     className="my-0"
                 />
@@ -52,7 +54,7 @@ export default function GameOfLifeScreen() {
 
             <View>
                 <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    Farbe der Zellen
+                    {t('modes.golScreen.cellColor')}
                 </Text>
                 <ColorSelector
                     onSelect={(color) => updateGolConfig({color})}

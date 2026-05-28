@@ -7,19 +7,19 @@ export default function App() {
         try {
             const update = await Updates.checkForUpdateAsync();
             if (update.isAvailable) {
-                console.log("Update verfügbar. Wird heruntergeladen...");
+                console.log("Update available. Downloading...");
                 await Updates.fetchUpdateAsync();
-                await Updates.reloadAsync(); // App neu starten, um Update anzuwenden
+                await Updates.reloadAsync();
             } else {
-                console.log("Keine Updates verfügbar.");
+                console.log("No updates available.");
             }
         } catch (e) {
-            console.error("Fehler beim Prüfen auf Updates:", e);
+            console.error("Error checking for updates:", e);
         }
     };
 
     useEffect(() => {
-        checkForUpdates(); // Nur einmal beim Laden der App ausführen
+        checkForUpdates();
     }, []);
 
     return <Slot />;

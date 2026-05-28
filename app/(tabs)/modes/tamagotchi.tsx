@@ -4,6 +4,7 @@ import {useIsFocused} from "@react-navigation/native";
 import {restService} from "@/src/services/RestService";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedButton from "@/src/components/themed/ThemedButton";
+import {useTranslation} from "react-i18next";
 
 interface TamoStats {
     hunger: number;
@@ -14,6 +15,7 @@ interface TamoStats {
 }
 
 export default function TamagotchiScreen() {
+    const {t} = useTranslation();
     const isFocused = useIsFocused();
     const [stats, setStats] = useState<TamoStats | null>(null);
     const [loadingAction, setLoadingAction] = useState(false);
@@ -73,26 +75,26 @@ export default function TamagotchiScreen() {
     return (
         <ModeScreenLayout
             mode="tamagotchi"
-            title="Tamagotchi"
-            subtitle="Pflege dein digitales Haustier"
+            title={t('modes.tamagotchiScreen.title')}
+            subtitle={t('modes.tamagotchiScreen.subtitle')}
             icon="smile"
             hidePreview={true}
-            settingsTitle="Status & Pflege"
-            settingsDescription="Dein Pet lebt auf dem Server. Die Aktionen steuern sein Wohlbefinden live."
+            settingsTitle={t('modes.tamagotchiScreen.settingsTitle')}
+            settingsDescription={t('modes.tamagotchiScreen.settingsDescription')}
             disableSave={false}
         >
             <View className="mb-4">
-                <ProgressBar label="🍎 Hunger" value={stats?.hunger || 0} colorClass="bg-red-500"/>
-                <ProgressBar label="🎾 Glück" value={stats?.happiness || 0} colorClass="bg-green-400"/>
-                <ProgressBar label="⚡ Energie" value={stats?.energy || 0} colorClass="bg-yellow-400"/>
-                <ProgressBar label="🧽 Hygiene" value={stats?.hygiene || 0} colorClass="bg-cyan-400"/>
+                <ProgressBar label={`🍎 ${t('modes.tamagotchiScreen.hunger')}`} value={stats?.hunger || 0} colorClass="bg-red-500"/>
+                <ProgressBar label={`🎾 ${t('modes.tamagotchiScreen.happiness')}`} value={stats?.happiness || 0} colorClass="bg-green-400"/>
+                <ProgressBar label={`⚡ ${t('modes.tamagotchiScreen.energy')}`} value={stats?.energy || 0} colorClass="bg-yellow-400"/>
+                <ProgressBar label={`🧽 ${t('modes.tamagotchiScreen.hygiene')}`} value={stats?.hygiene || 0} colorClass="bg-cyan-400"/>
             </View>
 
             <View className="flex-row flex-wrap justify-between gap-y-3">
                 <View className="w-[48%]">
                     <ThemedButton
                         mode="contained"
-                        title="Füttern"
+                        title={t('modes.tamagotchiScreen.feed')}
                         icon="food-apple"
                         onPress={() => performAction("feed")}
                         disabled={loadingAction || isDead || isSleeping}
@@ -102,7 +104,7 @@ export default function TamagotchiScreen() {
                 <View className="w-[48%]">
                     <ThemedButton
                         mode="contained"
-                        title="Spielen"
+                        title={t('modes.tamagotchiScreen.play')}
                         icon="tennis-ball"
                         onPress={() => performAction("play")}
                         disabled={loadingAction || isDead || isSleeping}
@@ -112,7 +114,7 @@ export default function TamagotchiScreen() {
                 <View className="w-[48%]">
                     <ThemedButton
                         mode="contained"
-                        title="Putzen"
+                        title={t('modes.tamagotchiScreen.clean')}
                         icon="shower"
                         onPress={() => performAction("clean")}
                         disabled={loadingAction || isDead || isSleeping}
@@ -122,7 +124,7 @@ export default function TamagotchiScreen() {
                 <View className="w-[48%]">
                     <ThemedButton
                         mode="contained"
-                        title={isSleeping ? "Aufwecken" : "Schlafen"}
+                        title={isSleeping ? t('modes.tamagotchiScreen.wakeUp') : t('modes.tamagotchiScreen.sleep')}
                         icon={isSleeping ? "weather-sunny" : "weather-night"}
                         onPress={() => performAction((isSleeping ? "awake" : "sleep"))}
                         disabled={loadingAction || isDead}
@@ -134,7 +136,7 @@ export default function TamagotchiScreen() {
             {isDead && (
                 <View className="mt-4 p-3 bg-red-500/10 rounded-xl border border-red-500/30">
                     <Text className="text-center text-red-500 font-bold">
-                        Dein Tamagotchi ist leider verstorben. R.I.P. 🪦
+                        {t('modes.tamagotchiScreen.dead')}
                     </Text>
                 </View>
             )}

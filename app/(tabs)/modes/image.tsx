@@ -10,8 +10,10 @@ import ThemedButton from "@/src/components/themed/ThemedButton";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
 import {ImageFitMode} from "@/src/model/User";
+import {useTranslation} from "react-i18next";
 
 export default function ImageScreen() {
+    const {t} = useTranslation();
     const [uploading, setUploading] = useState(false);
     const [files, setFiles] = useState<S3File[]>([]);
     const [showFiles, setShowFiles] = useState(false);
@@ -30,7 +32,7 @@ export default function ImageScreen() {
                 setShowFiles(true);
             }
         } catch (error) {
-            console.error("Fehler beim Abrufen der Dateien:", error);
+            console.error("Error fetching files:", error);
         } finally {
             setLoadingFiles(false);
         }
@@ -54,7 +56,7 @@ export default function ImageScreen() {
                     fetchStoredFiles();
                 }
             } catch (error) {
-                console.error("Fehler beim Hochladen:", error);
+                console.error("Error uploading:", error);
             } finally {
                 setUploading(false);
             }
@@ -72,7 +74,7 @@ export default function ImageScreen() {
                 });
             }
         } catch (error) {
-            console.error("Fehler beim Setzen des Bildes:", error);
+            console.error("Error setting image:", error);
         }
     };
 
@@ -83,7 +85,7 @@ export default function ImageScreen() {
                 await Linking.openURL(response.data.url);
             }
         } catch (error) {
-            console.error("Fehler beim Anzeigen:", error);
+            console.error("Error opening image:", error);
         }
     };
 
@@ -110,18 +112,18 @@ export default function ImageScreen() {
     return (
         <ModeScreenLayout
             mode="image"
-            title="Bilder Modus"
-            subtitle="Lade Bilder hoch und zeige sie an"
+            title={t('modes.imageScreen.title')}
+            subtitle={t('modes.imageScreen.subtitle')}
             icon="image"
             additionalBinaryPayload={binaryBuffer}
-            settingsTitle="Bilder & Animationen"
-            settingsDescription="Lade Pixel-Art oder GIFs in die Cloud und sende sie an deine Matrix."
+            settingsTitle={t('modes.imageScreen.settingsTitle')}
+            settingsDescription={t('modes.imageScreen.settingsDescription')}
         >
             {uploading ? (
                 <View className="justify-center items-center py-6">
                     <ActivityIndicator size="large" color={colors.primary}/>
                     <Text className="mt-4 text-base font-medium text-onSurface dark:text-onSurface-dark">
-                        Datei wird hochgeladen...
+                        {t('modes.imageScreen.uploading')}
                     </Text>
                 </View>
             ) : (
@@ -136,15 +138,15 @@ export default function ImageScreen() {
 
             <View className="mt-4">
                 <Text className="text-sm font-medium text-onSurface dark:text-onSurface-dark mb-2">
-                    Bildanpassung
+                    {t('modes.imageScreen.imageFit')}
                 </Text>
                 <ThemedSegmentedButtons
                     value={imageConfig.fit}
                     onValueChange={handleFitChange}
                     options={{
-                        contain: "Alles sichtbar",
-                        cover: "Kante zu Kante",
-                        fill: "Gestreckt",
+                        contain: t('modes.imageScreen.fitContain'),
+                        cover: t('modes.imageScreen.fitCover'),
+                        fill: t('modes.imageScreen.fitFill'),
                     }}
                 />
             </View>
@@ -152,7 +154,7 @@ export default function ImageScreen() {
             <View className="mt-2">
                 <ThemedButton
                     onPress={() => !showFiles ? fetchStoredFiles() : setShowFiles(false)}
-                    title={showFiles ? "Dateien ausblenden" : "Gespeicherte Dateien anzeigen"}
+                    title={showFiles ? t('modes.imageScreen.hideFiles') : t('modes.imageScreen.showFiles')}
                     mode={showFiles ? "outlined" : "contained"}
                     icon={showFiles ? "eye-off" : "folder"}
                 />
@@ -161,7 +163,7 @@ export default function ImageScreen() {
             {showFiles && (
                 <View className="mt-2 border-t border-outline/10 pt-4">
                     <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                        Gespeicherte Dateien
+                        {t('modes.imageScreen.storedFiles')}
                     </Text>
 
                     {loadingFiles && (
@@ -171,7 +173,7 @@ export default function ImageScreen() {
                     {!loadingFiles && files.length === 0 && (
                         <View
                             className="items-center py-8 bg-background dark:bg-background-dark rounded-xl border border-outline/10">
-                            <Text className="text-muted dark:text-muted-dark">Keine Dateien gefunden</Text>
+                            <Text className="text-muted dark:text-muted-dark">{t('modes.imageScreen.noFiles')}</Text>
                         </View>
                     )}
 
@@ -221,18 +223,16 @@ export default function ImageScreen() {
                 <View className="flex-1 justify-center items-center bg-black/60 px-6">
                     <View className="w-full max-w-sm bg-surface dark:bg-surface-dark rounded-2xl p-6">
                         <Text
-                            className="text-lg font-semibold text-center text-onSurface dark:text-onSurface-dark mb-2">Datei
-                            löschen?</Text>
-                        <Text className="text-sm text-center text-muted dark:text-muted-dark mb-6">Diese Aktion kann
-                            nicht rückgängig gemacht werden.</Text>
+                            className="text-lg font-semibold text-center text-onSurface dark:text-onSurface-dark mb-2">{t('modes.imageScreen.deleteConfirmTitle')}</Text>
+                        <Text className="text-sm text-center text-muted dark:text-muted-dark mb-6">{t('modes.imageScreen.deleteConfirmDescription')}</Text>
                         <View className="gap-2">
                             <ThemedButton onPress={() => {
                                 if (deletingFile) {
                                     deleteFile(deletingFile);
                                     setDeletingFile(null);
                                 }
-                            }} title="Ja, löschen" mode="contained" className="bg-error"/>
-                            <ThemedButton onPress={() => setDeletingFile(null)} title="Abbrechen" mode="outlined"/>
+                            }} title={t('common.yesDelete')} mode="contained" className="bg-error"/>
+                            <ThemedButton onPress={() => setDeletingFile(null)} title={t('common.cancel')} mode="outlined"/>
                         </View>
                     </View>
                 </View>

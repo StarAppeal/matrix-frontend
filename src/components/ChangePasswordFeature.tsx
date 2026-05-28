@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import CustomModal from "@/src/components/themed/CustomModal";
 import ThemedButton from "@/src/components/themed/ThemedButton";
-import ChangePasswordForm from "./ChangePasswordForm"; // Unser neues Formular
+import ChangePasswordForm from "./ChangePasswordForm";
 
 export default function ChangePasswordFeature() {
+    const { t } = useTranslation();
     const [isModalVisible, setIsModalVisible] = useState(false);
 
     const closeModal = () => {
@@ -16,7 +18,7 @@ export default function ChangePasswordFeature() {
                 mode="outlined"
                 icon="key-variant"
                 onPress={() => setIsModalVisible(true)}
-                title="Passwort ändern"
+                title={t('password.changePassword')}
             />
 
             <CustomModal

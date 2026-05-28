@@ -4,8 +4,10 @@ import {useAuth} from "@/src/stores/authStore";
 import {restService} from "@/src/services/RestService";
 import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
+import {useTranslation} from "react-i18next";
 
 export default function MusicScreen() {
+    const {t} = useTranslation();
     const {authenticatedUser} = useAuth();
     const musicConfig = useMatrixStore((s) => s.matrixState.music);
     const updateMusicConfig = useMatrixStore((s) => s.updateMusicConfig);
@@ -35,19 +37,19 @@ export default function MusicScreen() {
     return (
         <ModeScreenLayout
             mode="music"
-            title="Musik Modus"
-            subtitle="Visualisiere deine Musik"
+            title={t('modes.musicScreen.title')}
+            subtitle={t('modes.musicScreen.subtitle')}
             icon="music"
             additionalPayload={mockMusicData}
             additionalBinaryPayload={binaryBuffer}
             disableSave={!hasLastFm}
-            warningText={!hasLastFm ? "Verbinde Last.fm in den Einstellungen, um diesen Modus zu nutzen!" : undefined}
-            settingsTitle={"Musik-Visualisierung"}
-            settingsDescription={"Aktiviere den Vollbild-Modus, um das Album-Cover größer darzustellen."}
+            warningText={!hasLastFm ? t('modes.musicScreen.warningText') : undefined}
+            settingsTitle={t('modes.musicScreen.settingsTitle')}
+            settingsDescription={t('modes.musicScreen.settingsDescription')}
         >
             <ThemedCheckbox
-                label="Vollbild-Modus"
-                description="Zeigt das Album-Cover im Vollbild an"
+                label={t('modes.musicScreen.fullscreen')}
+                description={t('modes.musicScreen.fullscreenDescription')}
                 value={musicConfig.fullscreen}
                 onValueChange={(fullscreen) => updateMusicConfig({fullscreen})}
             />

@@ -26,20 +26,27 @@ const getInitialThemeState = () => {
 const zustandStorage = {
     getItem: async (name: string): Promise<string | null> => {
         if (Platform.OS === 'web') {
-            return localStorage.getItem(name);
+            if (typeof localStorage !== 'undefined') {
+                return localStorage.getItem(name);
+            }
+            return null;
         }
         return await SecureStore.getItemAsync(name);
     },
     setItem: async (name: string, value: string): Promise<void> => {
         if (Platform.OS === 'web') {
-            localStorage.setItem(name, value);
+            if (typeof localStorage !== 'undefined') {
+                localStorage.setItem(name, value);
+            }
         } else {
             await SecureStore.setItemAsync(name, value);
         }
     },
     removeItem: async (name: string): Promise<void> => {
         if (Platform.OS === 'web') {
-            localStorage.removeItem(name);
+            if (typeof localStorage !== 'undefined') {
+                localStorage.removeItem(name);
+            }
         } else {
             await SecureStore.deleteItemAsync(name);
         }

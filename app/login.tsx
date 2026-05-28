@@ -9,43 +9,28 @@ import ThemedTextInput from "../src/components/themed/ThemedTextInput";
 
 import {useAuth} from "@/src/stores/authStore";
 import {useRouter} from "expo-router";
+import {useTranslation} from "react-i18next";
 import ThemeToggleButton from "@/src/components/ThemeToggleButton";
 import PasswordInput from "@/src/components/PasswordInput";
 import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
 
 export default function LoginScreen() {
-    const {isAuthenticated, login, logout, error} = useAuth();
+    const {isAuthenticated, login, error} = useAuth();
     const router = useRouter();
+    const {t} = useTranslation();
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [stayLoggedIn, setStayLoggedIn] = useState(false);
 
     useEffect(() => {
-        console.log(isAuthenticated);
-
         if (isAuthenticated) {
-            console.log("User ist eingeloggt, weiterleiten...");
             router.replace("/");
         }
-    }, [isAuthenticated]);
+    }, [isAuthenticated, router]);
 
     const onLoginPressed = async () => {
-        console.log("Login wird ausgeführt...")
         await login(username, password, stayLoggedIn);
     };
-
-    if (isAuthenticated) {
-        return (
-            <ThemedBackground className="items-center justify-center">
-                <Logo size="large" />
-                <ThemedHeader centered>Du bist bereits eingeloggt. Was machst'n hier?</ThemedHeader>
-                <View className="w-full gap-2 mt-4">
-                    <ThemedButton mode="contained" onPress={logout} title={"Logout"} />
-                    <ThemedButton mode="outlined" onPress={() => router.push("/")} title={"Zurück"} />
-                </View>
-            </ThemedBackground>
-        )
-    }
 
     return (
         <ThemedBackground>
@@ -53,14 +38,14 @@ export default function LoginScreen() {
             <View className="flex-1 justify-center">
                 <View className="items-center mb-8">
                     <Logo size="large" />
-                    <ThemedHeader centered subtitle="Melde dich an, um fortzufahren">
-                        Willkommen zurück
+                    <ThemedHeader centered subtitle={t('login.subtitle')}>
+                        {t('login.title')}
                     </ThemedHeader>
                 </View>
 
                 <View className="bg-surface dark:bg-surface-dark rounded-2xl p-6 gap-2">
                     <ThemedTextInput
-                        label="Username"
+                        label={t('login.username')}
                         returnKeyType="next"
                         value={username}
                         onChangeText={setUsername}
@@ -70,7 +55,7 @@ export default function LoginScreen() {
                     />
 
                     <PasswordInput
-                        label="Password"
+                        label={t('login.password')}
                         returnKeyType="done"
                         value={password}
                         onChangeText={setPassword}
@@ -80,8 +65,8 @@ export default function LoginScreen() {
                     />
 
                     <ThemedCheckbox
-                        label="Angemeldet bleiben"
-                        description="Du wirst nicht automatisch ausgeloggt"
+                        label={t('login.stayLoggedIn')}
+                        description={t('login.stayLoggedInDescription')}
                         value={stayLoggedIn}
                         onValueChange={setStayLoggedIn}
                     />
@@ -89,7 +74,7 @@ export default function LoginScreen() {
                     <ThemedButton
                         mode="contained"
                         onPress={onLoginPressed}
-                        title={"Anmelden"}
+                        title={t('login.submit')}
                         className="mt-4"
                     />
                 </View>

@@ -1,0 +1,195 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "back": "Back",
+    "close": "Close",
+    "unknown": "Unknown",
+    "yesDelete": "Yes, delete",
+    "confirm": "Confirm",
+    "sendToMatrix": "Send to Matrix",
+    "saving": "Saving...",
+    "saved": "Saved!",
+    "saveError": "Save failed",
+    "connectionError": "Connection error",
+    "selectColor": "Select Color"
+  },
+  "tabs": {
+    "home": "Home",
+    "modes": "Modes",
+    "settings": "Settings"
+  },
+  "modes": {
+    "text": "Text",
+    "image": "Images",
+    "music": "Music",
+    "clock": "Clock",
+    "game_of_life": "Game of Life",
+    "tamagotchi": "Tamagotchi",
+    "descriptions": {
+      "text": "Show text on the matrix",
+      "image": "Upload pixel art",
+      "music": "Music visualization",
+      "clock": "Digital clock with weather data",
+      "game_of_life": "Cellular automaton",
+      "tamagotchi": "Don't let him starve!"
+    },
+    "dashboard": {
+      "subtitle": "Tap a mode to customize it",
+      "title": "Available Modes"
+    },
+    "textScreen": {
+      "title": "Text Mode",
+      "subtitle": "Show text on your matrix",
+      "settingsTitle": "Text Display",
+      "settingsDescription": "Customize text, color and speed for the matrix.",
+      "yourText": "Your Text",
+      "fontSize": "Font Size",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "speed": "Speed",
+      "slow": "Slow",
+      "normal": "Normal",
+      "fast": "Fast",
+      "alignment": "Alignment",
+      "left": "Left",
+      "center": "Center",
+      "right": "Right",
+      "textColor": "Text Color"
+    },
+    "imageScreen": {
+      "title": "Images Mode",
+      "subtitle": "Upload and display images",
+      "settingsTitle": "Images & Animations",
+      "settingsDescription": "Upload Pixel-Art or GIFs to the cloud and send them to your matrix.",
+      "uploading": "Uploading file...",
+      "imageFit": "Image Fit",
+      "fitContain": "Contain",
+      "fitCover": "Cover",
+      "fitFill": "Stretch",
+      "hideFiles": "Hide files",
+      "showFiles": "Show stored files",
+      "storedFiles": "Saved Files",
+      "noFiles": "No files found",
+      "deleteConfirmTitle": "Delete file?",
+      "deleteConfirmDescription": "This action cannot be undone."
+    },
+    "musicScreen": {
+      "title": "Music Mode",
+      "subtitle": "Visualize your music",
+      "warningText": "Connect Last.fm in settings to use this mode!",
+      "settingsTitle": "Music Visualization",
+      "settingsDescription": "Enable full-screen mode to show the album cover larger.",
+      "fullscreen": "Full-Screen Mode",
+      "fullscreenDescription": "Shows the album cover in full screen"
+    },
+    "clockScreen": {
+      "title": "Clock Mode",
+      "subtitle": "Show the time",
+      "settingsTitle": "Clock & Weather",
+      "settingsDescription": "Choose the color of the digital clock and track the current weather.",
+      "clockColor": "Clock Color"
+    },
+    "golScreen": {
+      "title": "Game of Life",
+      "subtitle": "Conway's cellular automaton",
+      "settingsTitle": "Simulation Settings",
+      "settingsDescription": "Watch as living cells grow and die.",
+      "cellSize": "Cell Size",
+      "1px": "1 Pixel",
+      "2px": "2 Pixels",
+      "4px": "4 Pixels",
+      "speed": "Speed",
+      "slow": "Slow",
+      "normal": "Normal",
+      "fast": "Fast",
+      "cellColor": "Cell Color"
+    },
+    "tamagotchiScreen": {
+      "title": "Tamagotchi",
+      "subtitle": "Care for your digital pet",
+      "settingsTitle": "Status & Care",
+      "settingsDescription": "Your pet lives on the server. Care for its well-being in real time.",
+      "hunger": "Hunger",
+      "happiness": "Happiness",
+      "energy": "Energy",
+      "hygiene": "Hygiene",
+      "feed": "Feed",
+      "play": "Play",
+      "clean": "Clean",
+      "wakeUp": "Wake up",
+      "sleep": "Sleep",
+      "dead": "Your Tamagotchi has sadly passed away. R.I.P. 🪦"
+    }
+  },
+  "login": {
+    "alreadyLoggedIn": "You are already logged in.",
+    "logout": "Logout",
+    "title": "Welcome back",
+    "subtitle": "Sign in to continue",
+    "username": "Username",
+    "password": "Password",
+    "stayLoggedIn": "Stay logged in",
+    "stayLoggedInDescription": "You won't be logged out automatically",
+    "submit": "Sign in"
+  },
+  "home": {
+    "subtitle": "Central Control",
+    "welcome": "Welcome{{name}}!",
+    "quickSettings": "Quick Settings",
+    "saving": "Saving...",
+    "energySaving": "Energy Saving Mode",
+    "energySavingDescription": "Turns the matrix display off immediately"
+  },
+  "password": {
+    "fillAllFields": "Please fill in all fields!",
+    "mismatch": "Passwords do not match!",
+    "changePassword": "Change Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm Password",
+    "confirm": "Confirm"
+  },
+  "settings": {
+    "hello": "Hello, {{name}}",
+    "subtitle": "Manage your account and app settings",
+    "logout": "Sign Out",
+    "location": {
+      "title": "Location",
+      "current": "Current location: {{name}}",
+      "notSet": "not set",
+      "edit": "✏️ Edit"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "darkMode": "Dark Mode"
+    },
+    "account": {
+      "title": "Account"
+    },
+    "lastFm": {
+      "title": "Music Integration (Last.fm)",
+      "networkError": "A network error occurred.",
+      "connectedAs": "Connected as:",
+      "disconnecting": "Disconnecting...",
+      "disconnect": "Disconnect Last.fm",
+      "description": "Enter your Last.fm username to show the currently playing music on the matrix.",
+      "placeholder": "Last.fm Username",
+      "checking": "Checking...",
+      "connect": "Connect"
+    },
+    "locationModal": {
+      "title": "Select Location",
+      "searchPlaceholder": "Search city",
+      "searching": "Searching...",
+      "searchButton": "Search Location",
+      "details": "Details",
+      "unknownCountry": "Unknown country",
+      "coordinates": "Coordinates: {{lat}}, {{lon}}",
+      "hoverHint": "Select a location to view details"
+    }
+  }
+}

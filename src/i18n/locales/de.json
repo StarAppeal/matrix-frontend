@@ -1,0 +1,195 @@
+{
+  "common": {
+    "loading": "Wird geladen...",
+    "error": "Fehler",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "back": "Zurück",
+    "close": "Schließen",
+    "unknown": "Unbekannt",
+    "yesDelete": "Ja, löschen",
+    "confirm": "Bestätigen",
+    "sendToMatrix": "An Matrix senden",
+    "saving": "Speichern...",
+    "saved": "Gespeichert!",
+    "saveError": "Speichern fehlgeschlagen",
+    "connectionError": "Verbindungsfehler",
+    "selectColor": "Farbe wählen"
+  },
+  "tabs": {
+    "home": "Startseite",
+    "modes": "Modi",
+    "settings": "Einstellungen"
+  },
+  "modes": {
+    "text": "Text",
+    "image": "Bilder",
+    "music": "Musik",
+    "clock": "Uhr",
+    "game_of_life": "Game of Life",
+    "tamagotchi": "Tamagotchi",
+    "descriptions": {
+      "text": "Texte auf der Matrix anzeigen",
+      "image": "Pixel-Art hochladen",
+      "music": "Musik Visualisierung",
+      "clock": "Digitale Uhr mit Wetterdaten",
+      "game_of_life": "Zellulärer Automat",
+      "tamagotchi": "Lass ihn nicht verhungern!"
+    },
+    "dashboard": {
+      "subtitle": "Tippe auf einen Modus, um ihn anzupassen",
+      "title": "Verfügbare Modi"
+    },
+    "textScreen": {
+      "title": "Text Modus",
+      "subtitle": "Zeige Text auf deiner Matrix an",
+      "settingsTitle": "Text-Anzeige",
+      "settingsDescription": "Passe Text, Farbe und Geschwindigkeit für die Matrix an.",
+      "yourText": "Dein Text",
+      "fontSize": "Schriftgröße",
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Groß",
+      "speed": "Geschwindigkeit",
+      "slow": "Langsam",
+      "normal": "Normal",
+      "fast": "Schnell",
+      "alignment": "Ausrichtung",
+      "left": "Links",
+      "center": "Mitte",
+      "right": "Rechts",
+      "textColor": "Textfarbe"
+    },
+    "imageScreen": {
+      "title": "Bilder Modus",
+      "subtitle": "Lade Bilder hoch und zeige sie an",
+      "settingsTitle": "Bilder & Animationen",
+      "settingsDescription": "Lade Pixel-Art oder GIFs in die Cloud und sende sie an deine Matrix.",
+      "uploading": "Datei wird hochgeladen...",
+      "imageFit": "Bildanpassung",
+      "fitContain": "Einpassen",
+      "fitCover": "Ausfüllen",
+      "fitFill": "Verzerren",
+      "hideFiles": "Dateien ausblenden",
+      "showFiles": "Gespeicherte Dateien anzeigen",
+      "storedFiles": "Gespeicherte Dateien",
+      "noFiles": "Keine Dateien gefunden",
+      "deleteConfirmTitle": "Datei löschen?",
+      "deleteConfirmDescription": "Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "musicScreen": {
+      "title": "Musik Modus",
+      "subtitle": "Visualisiere deine Musik",
+      "warningText": "Verbinde Last.fm in den Einstellungen, um diesen Modus zu nutzen!",
+      "settingsTitle": "Musik-Visualisierung",
+      "settingsDescription": "Aktiviere den Vollbild-Modus, um das Album-Cover größer darzustellen.",
+      "fullscreen": "Vollbild-Modus",
+      "fullscreenDescription": "Zeigt das Album-Cover im Vollbild an"
+    },
+    "clockScreen": {
+      "title": "Uhr Modus",
+      "subtitle": "Zeige die Uhrzeit an",
+      "settingsTitle": "Uhr & Wetter",
+      "settingsDescription": "Wähle die Farbe der digitalen Uhr und verfolge das aktuelle Wetter.",
+      "clockColor": "Uhrzeitfarbe"
+    },
+    "golScreen": {
+      "title": "Game of Life",
+      "subtitle": "Conway's zellulärer Automat",
+      "settingsTitle": "Simulations-Einstellungen",
+      "settingsDescription": "Beobachte, wie lebende Zellen wachsen und sterben.",
+      "cellSize": "Zellengröße",
+      "1px": "1 Pixel",
+      "2px": "2 Pixel",
+      "4px": "4 Pixel",
+      "speed": "Geschwindigkeit",
+      "slow": "Langsam",
+      "normal": "Normal",
+      "fast": "Schnell",
+      "cellColor": "Farbe der Zellen"
+    },
+    "tamagotchiScreen": {
+      "title": "Tamagotchi",
+      "subtitle": "Pflege dein digitales Haustier",
+      "settingsTitle": "Status & Pflege",
+      "settingsDescription": "Dein Haustier lebt auf dem Server. Kümmere dich live um sein Wohlbefinden.",
+      "hunger": "Hunger",
+      "happiness": "Glück",
+      "energy": "Energie",
+      "hygiene": "Hygiene",
+      "feed": "Füttern",
+      "play": "Spielen",
+      "clean": "Putzen",
+      "wakeUp": "Aufwecken",
+      "sleep": "Schlafen",
+      "dead": "Dein Tamagotchi ist leider verstorben. R.I.P. 🪦"
+    }
+  },
+  "login": {
+    "alreadyLoggedIn": "Du bist bereits eingeloggt!",
+    "logout": "Logout",
+    "title": "Willkommen zurück",
+    "subtitle": "Melde dich an, um fortzufahren",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "stayLoggedIn": "Angemeldet bleiben",
+    "stayLoggedInDescription": "Du wirst nicht automatisch ausgeloggt",
+    "submit": "Anmelden"
+  },
+  "home": {
+    "subtitle": "Zentrale Steuerung",
+    "welcome": "Willkommen{{name}}!",
+    "quickSettings": "Schnelleinstellungen",
+    "saving": "Speichere...",
+    "energySaving": "Energiesparmodus",
+    "energySavingDescription": "Schaltet das Display der Matrix sofort aus"
+  },
+  "password": {
+    "fillAllFields": "Bitte fülle alle Felder aus!",
+    "mismatch": "Passwörter stimmen nicht überein!",
+    "changePassword": "Passwort ändern",
+    "newPassword": "Neues Passwort",
+    "confirmPassword": "Passwort bestätigen",
+    "confirm": "Bestätigen"
+  },
+  "settings": {
+    "hello": "Hallo, {{name}}",
+    "subtitle": "Verwalte dein Konto und App-Einstellungen",
+    "logout": "Abmelden",
+    "location": {
+      "title": "Standort",
+      "current": "Aktueller Standort: {{name}}",
+      "notSet": "nicht gesetzt",
+      "edit": "✏️ Bearbeiten"
+    },
+    "appearance": {
+      "title": "Erscheinungsbild",
+      "darkMode": "Dark Mode"
+    },
+    "account": {
+      "title": "Konto"
+    },
+    "lastFm": {
+      "title": "Musik Integration",
+      "networkError": "Ein Netzwerkfehler ist aufgetreten.",
+      "connectedAs": "Verbunden als:",
+      "disconnecting": "Trennen...",
+      "disconnect": "Last.fm trennen",
+      "description": "Gib deinen Last.fm Benutzernamen ein, um die aktuell gespielte Musik auf der Matrix anzuzeigen.",
+      "placeholder": "Last.fm Username",
+      "checking": "Prüfe...",
+      "connect": "Verbinden"
+    },
+    "locationModal": {
+      "title": "Standort wählen",
+      "searchPlaceholder": "Stadt suchen",
+      "searching": "Suche...",
+      "searchButton": "Standort suchen",
+      "details": "Details",
+      "unknownCountry": "Land unbekannt",
+      "coordinates": "Koordinaten: {{lat}}, {{lon}}",
+      "hoverHint": "Wähle einen Standort aus, um Details anzuzeigen"
+    }
+  }
+}

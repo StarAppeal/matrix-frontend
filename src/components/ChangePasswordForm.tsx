@@ -4,6 +4,7 @@ import { ApiResponse, restService } from "@/src/services/RestService";
 import PasswordInput from "@/src/components/PasswordInput";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import { Text } from "react-native-paper";
+import { useTranslation } from "react-i18next";
 
 
 interface ChangePasswordFormProps {
@@ -12,6 +13,7 @@ interface ChangePasswordFormProps {
 }
 
 export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswordFormProps) {
+    const { t } = useTranslation();
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [apiResponse, setApiResponse] = useState<ApiResponse<{ message: string }> | null>(null);
@@ -20,11 +22,11 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
 
     const handleConfirm = async () => {
         if (!password || !confirmPassword) {
-            setApiResponse({ ok: false, data: { message: "Bitte füllen Sie alle Felder aus!" } });
+            setApiResponse({ ok: false, data: { message: t('password.fillAllFields') } });
             return;
         }
         if (password !== confirmPassword) {
-            setApiResponse({ ok: false, data: { message: "Passwörter stimmen nicht überein!" } });
+            setApiResponse({ ok: false, data: { message: t('password.mismatch') } });
             return;
         }
 
@@ -44,7 +46,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
                 variant="titleMedium"
                 className="text-lg font-semibold mb-4 text-onSurface dark:text-onSurface-dark"
             >
-                Passwort ändern
+                {t('password.changePassword')}
             </Text>
 
             {apiResponse && apiResponse.data?.message && (
@@ -58,7 +60,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
             {!apiResponse?.ok && (
                 <View className="gap-2">
                     <PasswordInput
-                        label="Neues Passwort"
+                        label={t('password.newPassword')}
                         value={password}
                         onChangeText={setPassword}
                         returnKeyType="next"
@@ -67,7 +69,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
                     />
                     <PasswordInput
                         ref={confirmPasswordRef}
-                        label="Passwort bestätigen"
+                        label={t('password.confirmPassword')}
                         value={confirmPassword}
                         onChangeText={setConfirmPassword}
                         returnKeyType="go"
@@ -78,11 +80,11 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
 
             <View className="flex-row justify-end gap-3 mt-5">
                 {apiResponse?.ok ? (
-                    <ThemedButton mode="contained" onPress={onCancel} title="Schließen" className="flex-1" />
+                    <ThemedButton mode="contained" onPress={onCancel} title={t('common.close')} className="flex-1" />
                 ) : (
                     <>
-                        <ThemedButton mode="outlined" onPress={onCancel} title="Abbrechen" />
-                        <ThemedButton mode="contained" onPress={handleConfirm} title="Bestätigen" />
+                        <ThemedButton mode="outlined" onPress={onCancel} title={t('common.cancel')} />
+                        <ThemedButton mode="contained" onPress={handleConfirm} title={t('password.confirm')} />
                     </>
                 )}
             </View>

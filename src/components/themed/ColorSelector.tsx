@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {View, useWindowDimensions} from 'react-native';
 import ColorPicker, {Panel1, Swatches, Preview, HueSlider, ColorFormatsObject} from 'reanimated-color-picker';
+import { useTranslation } from 'react-i18next';
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import ThemedColorPickerButton from "@/src/components/themed/ThemedColorPickerButton";
 import CustomModal from './CustomModal';
@@ -11,6 +12,7 @@ interface ColorSelectorProps {
 }
 
 export default function ColorSelector({ defaultColor = [255, 255, 255], onSelect }: ColorSelectorProps) {
+    const { t } = useTranslation();
 
     const [isModalVisible, setIsModalVisible] = useState(false);
 
@@ -63,7 +65,7 @@ export default function ColorSelector({ defaultColor = [255, 255, 255], onSelect
                         className="mt-5 w-full"
                         mode="contained"
                         onPress={handleConfirm}
-                        title={"Bestätigen"}
+                        title={t('common.confirm')}
                     />
                 </View>
             </CustomModal>

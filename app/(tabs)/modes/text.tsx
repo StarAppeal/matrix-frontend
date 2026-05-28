@@ -5,10 +5,12 @@ import {MatrixState} from '@/src/model/User';
 import {useMatrixStore} from "@/src/stores";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
+import {useTranslation} from "react-i18next";
 
 type TextProps = MatrixState['text'];
 
 export default function TextScreen() {
+    const {t} = useTranslation();
     const textConfig = useMatrixStore((s) => s.matrixState.text);
     const updateTextConfig = useMatrixStore((s) => s.updateTextConfig);
 
@@ -19,14 +21,14 @@ export default function TextScreen() {
     return (
         <ModeScreenLayout
             mode="text"
-            title="Text Modus"
-            subtitle="Zeige Text auf deiner Matrix an"
+            title={t('modes.textScreen.title')}
+            subtitle={t('modes.textScreen.subtitle')}
             icon="type"
-            settingsTitle="Text-Anzeige"
-            settingsDescription="Passe Text, Farbe und Geschwindigkeit für die Matrix an."
+            settingsTitle={t('modes.textScreen.settingsTitle')}
+            settingsDescription={t('modes.textScreen.settingsDescription')}
         >
             <ThemedTextInput
-                label="Dein Text"
+                label={t('modes.textScreen.yourText')}
                 value={textConfig.text}
                 onChangeText={(text) => updateTextProp({text})}
                 className="my-0"
@@ -34,15 +36,15 @@ export default function TextScreen() {
 
             <View>
                 <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    Schriftgröße
+                    {t('modes.textScreen.fontSize')}
                 </Text>
                 <ThemedSegmentedButtons
                     value={textConfig.size.toString()}
                     onValueChange={(val) => updateTextProp({size: parseInt(val, 10)})}
                     options={{
-                        '1': 'Klein',
-                        '2': 'Mittel',
-                        '3': 'Groß',
+                        '1': t('modes.textScreen.small'),
+                        '2': t('modes.textScreen.medium'),
+                        '3': t('modes.textScreen.large'),
                     }}
                     className="my-0"
                 />
@@ -50,15 +52,15 @@ export default function TextScreen() {
 
             <View>
                 <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    Geschwindigkeit
+                    {t('modes.textScreen.speed')}
                 </Text>
                 <ThemedSegmentedButtons
                     value={textConfig.speed.toString()}
                     onValueChange={(val) => updateTextProp({speed: parseInt(val, 10)})}
                     options={{
-                        '3': 'Langsam',
-                        '5': 'Normal',
-                        '10': 'Schnell',
+                        '3': t('modes.textScreen.slow'),
+                        '5': t('modes.textScreen.normal'),
+                        '10': t('modes.textScreen.fast'),
                     }}
                     className="my-0"
                 />
@@ -66,15 +68,15 @@ export default function TextScreen() {
 
             <View>
                 <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    Ausrichtung
+                    {t('modes.textScreen.alignment')}
                 </Text>
                 <ThemedSegmentedButtons
                     value={textConfig.align}
                     onValueChange={(align) => updateTextProp({align: align as 'left' | 'center' | 'right'})}
                     options={{
-                        left: 'Links',
-                        center: 'Mitte',
-                        right: 'Rechts',
+                        left: t('modes.textScreen.left'),
+                        center: t('modes.textScreen.center'),
+                        right: t('modes.textScreen.right'),
                     }}
                     className="my-0"
                 />
@@ -82,7 +84,7 @@ export default function TextScreen() {
 
             <View>
                 <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    Textfarbe
+                    {t('modes.textScreen.textColor')}
                 </Text>
                 <ColorSelector
                     onSelect={(color) => updateTextProp({color})}

@@ -5,13 +5,16 @@ const isWeb = Platform.OS === "web";
 
 export const JWT_TOKEN_KEY = "jwtToken";
 export const THEME_KEY = "theme";
+export const LANGUAGE_KEY = "language";
 
 export const saveInStorage = async (key: string, value: string) => {
     if (isWeb && key === JWT_TOKEN_KEY) {
         return;
     }
     if (isWeb) {
-        localStorage.setItem(key, value);
+        if (typeof localStorage !== "undefined") {
+            localStorage.setItem(key, value);
+        }
     } else {
         await SecureStore.setItemAsync(key, value);
     }
@@ -23,7 +26,10 @@ export const getFromStorage = async (key: string): Promise<string | null> => {
         return null;
     }
     if (isWeb) {
-        return localStorage.getItem(key);
+        if (typeof localStorage !== "undefined") {
+            return localStorage.getItem(key);
+        }
+        return null;
     } else {
         return await SecureStore.getItemAsync(key);
     }
@@ -34,7 +40,9 @@ export const removeFromStorage = async (key: string) => {
         return;
     }
     if (isWeb) {
-        localStorage.removeItem(key); // Web: localStorage
+        if (typeof localStorage !== "undefined") {
+            localStorage.removeItem(key); // Web: localStorage
+        }
     } else {
         await SecureStore.deleteItemAsync(key); // Mobile: SecureStore
     }

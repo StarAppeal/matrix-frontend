@@ -154,7 +154,6 @@ class RestService {
             code: string;
         }
     }>> {
-        console.log("HALLO LOGIN OWO")
         return this.request<ApiResponse<{
             message?: string, token?: string, details?: {
                 field: string;
@@ -297,7 +296,6 @@ class RestService {
     }
 }
 
-// Singleton instance
 const restService = new RestService();
 
 export {RestService, restService};
