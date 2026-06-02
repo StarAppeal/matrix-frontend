@@ -123,7 +123,8 @@
       "clean": "Putzen",
       "wakeUp": "Aufwecken",
       "sleep": "Schlafen",
-      "dead": "Dein Tamagotchi ist leider verstorben. R.I.P. 🪦"
+      "dead": "Dein Tamagotchi ist leider verstorben. R.I.P. 🪦",
+      "revive": "Wiederbeleben",
     }
   },
   "login": {

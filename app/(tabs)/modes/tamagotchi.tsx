@@ -39,7 +39,7 @@ export default function TamagotchiScreen() {
         return () => clearInterval(interval);
     }, [isFocused]);
 
-    const performAction = async (action: "feed" | "play" | "clean" | "sleep" | "awake") => {
+    const performAction = async (action: "feed" | "play" | "clean" | "sleep" | "awake" | "revive") => {
         setLoadingAction(true);
         try {
             let res;
@@ -48,6 +48,7 @@ export default function TamagotchiScreen() {
             else if (action === "clean") res = await restService.cleanTamagotchi();
             else if (action === "sleep") res = await restService.sleepTamagotchi();
             else if (action === "awake") res = await restService.awakeTamagotchi();
+            else if (action === "revive") res = await restService.reviveTamagotchi();
 
             if (res?.ok && res.data) {
                 setStats(res.data);
@@ -134,11 +135,15 @@ export default function TamagotchiScreen() {
             </View>
 
             {isDead && (
+                <>
                 <View className="mt-4 p-3 bg-red-500/10 rounded-xl border border-red-500/30">
                     <Text className="text-center text-red-500 font-bold">
                         {t('modes.tamagotchiScreen.dead')}
                     </Text>
                 </View>
+            <ThemedButton mode="contained" title={t('modes.tamagotchiScreen.revive')} onPress={() => performAction("revive")
+            } />
+                </>
             )}
         </ModeScreenLayout>
     );

@@ -278,6 +278,10 @@ class RestService {
         return this.request("POST", "/tamagotchi/awake");
     }
 
+    async reviveTamagotchi() : Promise<ApiResponse<TamagotchiResponse>> {
+        return this.request("POST", "/tamagotchi/revive");
+    }
+
     private async request<T>(method: Method, url: string, data?: any, headers?: any): Promise<T> {
         try {
             const response = await this.api.request<T>({
