@@ -3,7 +3,6 @@ import {ActivityIndicator, Image, Text, View, Pressable, Modal, TouchableOpacity
 import {Feather} from '@expo/vector-icons';
 import {useMatrixStore} from '@/src/stores';
 import {restService} from '@/src/services/RestService';
-
 import {useIsFocused} from '@react-navigation/native';
 
 const PREVIEW_WS_URL = process.env.EXPO_PUBLIC_PREVIEW_WS_URL!;
@@ -20,23 +19,27 @@ interface MatrixPreviewProps {
 }
 
 export default function MatrixPreview({
-    mode, 
+    mode,
     additionalPayload,
     additionalBinaryPayload
 }: MatrixPreviewProps) {
     const wsRef = useRef<WebSocket | null>(null);
     const isFocused = useIsFocused();
 
+    const webImgRef = useRef<HTMLImageElement | null>(null);
+    const webModalImgRef = useRef<HTMLImageElement | null>(null);
     const latestFrameRef = useRef<string | null>(null);
     const renderScheduledRef = useRef(false);
 
     const [isConnected, setIsConnected] = useState(false);
+    const [hasFirstFrame, setHasFirstFrame] = useState(false);
     const [previewBase64, setPreviewFrame] = useState<string | null>(null);
     const [isFullScreen, setIsFullScreen] = useState(false);
 
     const getFullState = () => useMatrixStore.getState().matrixState;
 
     const sendStateUpdate = useCallback((ws: WebSocket) => {
+        if (ws.readyState !== WebSocket.OPEN) return;
         const fullState = getFullState();
 
         const statePayload = {
@@ -49,10 +52,21 @@ export default function MatrixPreview({
         ws.send(JSON.stringify(statePayload));
     }, [mode]);
 
+    // 1. Wenn Modus wechselt -> Sofort alten Frame ausblenden, damit kein Geisterbild bleibt
+    useEffect(() => {
+        setHasFirstFrame(false);
+        latestFrameRef.current = null;
+        if (webImgRef.current) webImgRef.current.src = '';
+        if (webModalImgRef.current) webModalImgRef.current.src = '';
+    }, [mode]);
+
+    // 2. WebSocket Lifecycle
     useEffect(() => {
         if (!isFocused) {
             setIsConnected(false);
+            setHasFirstFrame(false);
             setPreviewFrame(null);
+            latestFrameRef.current = null;
             return;
         }
 
@@ -78,14 +92,28 @@ export default function MatrixPreview({
                     try {
                         const data = JSON.parse(event.data);
                         if (data.type === "AUTH_SUCCESS") {
-                            setIsConnected(true);
-                            sendStateUpdate(ws!);
+                            if (isMounted) setIsConnected(true);
                         } else if (data.type === "PREVIEW_FRAME" && data.payload) {
                             latestFrameRef.current = data.payload;
+
                             if (!renderScheduledRef.current) {
                                 renderScheduledRef.current = true;
                                 requestAnimationFrame(() => {
-                                    setPreviewFrame(latestFrameRef.current);
+                                    if (!isMounted) return;
+                                    const frame = latestFrameRef.current;
+
+                                    if (Platform.OS === 'web') {
+                                        if (webImgRef.current && frame) {
+                                            webImgRef.current.src = frame;
+                                        }
+                                        if (webModalImgRef.current && frame) {
+                                            webModalImgRef.current.src = frame;
+                                        }
+                                        setHasFirstFrame(true);
+                                    } else {
+                                        setPreviewFrame(frame);
+                                        setHasFirstFrame(true);
+                                    }
                                     renderScheduledRef.current = false;
                                 });
                             }
@@ -96,7 +124,9 @@ export default function MatrixPreview({
                 };
 
                 ws.onclose = () => {
-                    if (isMounted) setIsConnected(false);
+                    if (isMounted) {
+                        setIsConnected(false);
+                    }
                 };
             } catch (e) {
                 console.error("[Preview] Error connecting:", e);
@@ -107,26 +137,37 @@ export default function MatrixPreview({
 
         return () => {
             isMounted = false;
+            renderScheduledRef.current = false;
             if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
                 ws.close();
             }
         };
-    }, [isFocused, sendStateUpdate]);
+    }, [isFocused]);
+
+    // 3. Geordneter State-Sync nach Verbindung
+    useEffect(() => {
+        const ws = wsRef.current;
+        if (isConnected && ws?.readyState === WebSocket.OPEN) {
+            sendStateUpdate(ws);
+        }
+    }, [isConnected, sendStateUpdate]);
 
     useEffect(() => {
-        if (isConnected && wsRef.current?.readyState === WebSocket.OPEN) {
-            sendStateUpdate(wsRef.current);
-
-            if (additionalPayload && additionalPayload.length > 0) {
-                additionalPayload.forEach(payload => {
-                    wsRef.current?.send(JSON.stringify(payload));
-                });
-            }
+        const ws = wsRef.current;
+        if (isConnected && ws?.readyState === WebSocket.OPEN && additionalPayload?.length) {
+            additionalPayload.forEach(payload => ws.send(JSON.stringify(payload)));
         }
-    }, [isConnected, additionalPayload, sendStateUpdate]);
+    }, [isConnected, additionalPayload]);
 
+    useEffect(() => {
+        const ws = wsRef.current;
+        if (isConnected && ws?.readyState === WebSocket.OPEN && additionalBinaryPayload) {
+            ws.send(additionalBinaryPayload);
+        }
+    }, [isConnected, additionalBinaryPayload]);
+
+    // 4. Update bei Store-Änderung (Farben, Slider etc.)
     const currentModeConfig = useMatrixStore((s) => s.matrixState[mode as keyof typeof s.matrixState]);
-
     const previousConfigRef = useRef(currentModeConfig);
 
     useEffect(() => {
@@ -138,22 +179,50 @@ export default function MatrixPreview({
         }
     }, [currentModeConfig, isConnected, sendStateUpdate]);
 
+    // 5. Fix für Modal im Web: Wenn Vollbild geöffnet wird, aktuellen Frame direkt reinkopieren!
     useEffect(() => {
-        if (isConnected && wsRef.current?.readyState === WebSocket.OPEN && additionalBinaryPayload) {
-            wsRef.current.send(additionalBinaryPayload);
+        if (isFullScreen && Platform.OS === 'web' && webModalImgRef.current && latestFrameRef.current) {
+            webModalImgRef.current.src = latestFrameRef.current;
         }
-    }, [isConnected, additionalBinaryPayload]);
+    }, [isFullScreen]);
+
+    const renderMatrixImage = (isModal = false) => {
+        if (Platform.OS === 'web') {
+            return (
+                <img
+                    ref={isModal ? webModalImgRef : webImgRef}
+                    src={latestFrameRef.current || ''}
+                    alt="Matrix Preview"
+                    style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'contain',
+                        imageRendering: 'pixelated',
+                        display: hasFirstFrame ? 'block' : 'none',
+                    }}
+                />
+            );
+        }
+
+        return previewBase64 ? (
+            <Image
+                source={{uri: previewBase64}}
+                className="w-full h-full"
+                resizeMode="contain"
+                fadeDuration={0}
+                accessibilityIgnoresInvertColors
+            />
+        ) : null;
+    };
 
     return (
         <View className="items-center justify-center my-4 w-full">
             <Pressable
-                onPress={() => previewBase64 && setIsFullScreen(true)}
+                onPress={() => hasFirstFrame && setIsFullScreen(true)}
                 className="w-64 h-64 md:w-80 md:h-80 bg-black rounded-3xl border-[12px] border-[#2a2a2a] dark:border-[#1a1a1a] items-center justify-center overflow-hidden relative shadow-2xl"
-                style={{
-                    elevation: 15,
-                }}
+                style={{ elevation: 15 }}
             >
-                {!isConnected && !previewBase64 && (
+                {!hasFirstFrame && (
                     <View className="items-center px-4">
                         <ActivityIndicator size="large" color="#888"/>
                         <Text className="text-gray-500 mt-4 text-center text-xs font-medium uppercase tracking-widest">
@@ -162,20 +231,12 @@ export default function MatrixPreview({
                     </View>
                 )}
 
-                {previewBase64 && (
-                    <>
-                        <Image
-                            source={{uri: previewBase64}}
-                            className="w-full h-full"
-                            resizeMode="contain"
-                            fadeDuration={0}
-                            accessibilityIgnoresInvertColors
-                            style={Platform.OS === 'web' ? { imageRendering: 'pixelated' } as any : {}}
-                        />
-                        <View className="absolute top-3 right-3 bg-black/40 p-2 rounded-full border border-white/5 opacity-50">
-                            <Feather name="maximize-2" size={18} color="rgba(255,255,255,0.6)"/>
-                        </View>
-                    </>
+                {renderMatrixImage(false)}
+
+                {hasFirstFrame && (
+                    <View className="absolute top-3 right-3 bg-black/40 p-2 rounded-full border border-white/5 opacity-50">
+                        <Feather name="maximize-2" size={18} color="rgba(255,255,255,0.6)"/>
+                    </View>
                 )}
             </Pressable>
 
@@ -193,18 +254,8 @@ export default function MatrixPreview({
                         <Feather name="x" size={28} color="white"/>
                     </TouchableOpacity>
 
-                    <View
-                        className="w-full max-w-[80vw] max-h-[80vh] aspect-square bg-black border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
-                        {previewBase64 && (
-                            <Image
-                                source={{uri: previewBase64}}
-                                className="w-full h-full"
-                                resizeMode="contain"
-                                fadeDuration={0}
-                                accessibilityIgnoresInvertColors
-                                style={Platform.OS === 'web' ? { imageRendering: 'pixelated' } as any : {}}
-                            />
-                        )}
+                    <View className="w-full max-w-[80vw] max-h-[80vh] aspect-square bg-black border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+                        {renderMatrixImage(true)}
                     </View>
 
                     <Text className="text-white/50 mt-8 text-sm uppercase tracking-widest font-medium">
