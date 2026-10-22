@@ -3,7 +3,7 @@ import {MatrixState} from '@/src/model/User';
 
 const defaultMatrixState: MatrixState = {
     global: {mode: 'idle', brightness: 100},
-    text: {text: 'Hello World', align: 'center', speed: 50, size: 16, color: [255, 255, 255]},
+    text: { text: 'Hello World', align: 'center', speed: 5, size: 2, color: [255, 255, 255] },
     image: {
         image_url: 'https://i.imgur.com/DTDKgUb.png',
         s3_key: "",
@@ -121,6 +121,7 @@ export const useMatrixStore = create<MatrixStore>()((set) => ({
                 image: {...defaultMatrixState.image, ...(lastState?.image || {})},
                 clock: {...defaultMatrixState.clock, ...(lastState?.clock || {})},
                 music: {...defaultMatrixState.music, ...(lastState?.music || {})},
+                game_of_life: { ...defaultMatrixState.game_of_life, ...(lastState?.game_of_life || {}) },
             },
         })),
 
