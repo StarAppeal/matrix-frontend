@@ -22,8 +22,6 @@ export default function HomeScreen() {
 
         try {
             setGlobalMode(newMode);
-
-            await new Promise(r => setTimeout(r, 50));
             const updatedState = useMatrixStore.getState().matrixState;
             await restService.updateLastState(updatedState);
         } catch (e) {
