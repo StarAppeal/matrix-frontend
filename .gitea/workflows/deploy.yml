@@ -3,40 +3,28 @@ name: Build and Deploy Frontend
 on:
   push:
     branches: [ "main" ]
+  workflow_dispatch:
 
-env:
-  REGISTRY: ghcr.io
-  IMAGE_NAME: starappeal/matrix-frontend
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: heavy
-    permissions:
-      contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
 
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GHCR_PAT }}
+      - name: Build image
+        run: |
+          docker build \
+            --build-arg EXPO_PUBLIC_API_URL=${{ secrets.EXPO_PUBLIC_API_URL }} \
+            --build-arg EXPO_PUBLIC_PREVIEW_WS_URL=${{ secrets.EXPO_PUBLIC_PREVIEW_WS_URL }} \
+            -t ledmatrix/frontend:latest \
+            -t ledmatrix/frontend:${{ github.sha }} .
 
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/build-push-action@v5
-        with:
-          context: .
-          push: true
-          tags: ghcr.io/${{ env.IMAGE_NAME }}:latest
-          build-args: |
-            EXPO_PUBLIC_API_URL=${{ secrets.EXPO_PUBLIC_API_URL }}
-            EXPO_PUBLIC_PREVIEW_WS_URL=${{ secrets.EXPO_PUBLIC_PREVIEW_WS_URL }} 
-
-  deploy:
-    needs: build
-    uses: starappeal/deployment/.github/workflows/deploy.yml@5bd423f41254b8f1e55e16a89127ed4a212016a1
-    with:
-      service: frontend
-      deploy_path:  ${{ vars.DEPLOY_PATH }}
-    secrets: inherit
+      - name: Deploy
+        working-directory: ${{ vars.DEPLOY_PATH }}
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --no-build frontend
+          docker image prune -f

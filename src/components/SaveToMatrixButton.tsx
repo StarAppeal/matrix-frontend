@@ -26,8 +26,6 @@ export default function SaveToMatrixButton({ mode, className, disabled }: SaveTo
         try {
             setGlobalMode(mode);
 
-            await new Promise(resolve => setTimeout(resolve, 50));
-
             const updatedState = useMatrixStore.getState().matrixState;
 
             const response = await restService.updateLastState(updatedState);
