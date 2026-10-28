@@ -32,5 +32,5 @@ jobs:
       - name: Deploy
         working-directory: ${{ vars.DEPLOY_PATH }}
         run: |
-          docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --no-build frontend
+          docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --no-build --no-deps frontend
           docker image prune -f
