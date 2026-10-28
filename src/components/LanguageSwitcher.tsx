@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TouchableOpacity, Text } from 'react-native';
+import { TouchableOpacity, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { saveInStorage, LANGUAGE_KEY } from '../utils/secureStorage';
 

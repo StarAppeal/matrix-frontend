@@ -14,7 +14,7 @@ const getInitialThemeState = () => {
                     return parsed.state.isDark;
                 }
             }
-        } catch (_) {
+        } catch {
         }
 
         return window.matchMedia('(prefers-color-scheme: dark)').matches;

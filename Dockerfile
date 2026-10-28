@@ -1,5 +1,5 @@
 # Development stage für Hot Reload
-FROM node:20-bullseye AS development
+FROM node:24-bookworm AS development
 WORKDIR /app
 
 # Install dependencies
@@ -12,7 +12,7 @@ EXPOSE 9090 8081 19000 19001
 CMD ["npm", "run", "start"]
 
 # Production build stage
-FROM node:20-alpine AS production-builder
+FROM node:24-alpine AS production-builder
 WORKDIR /app
 
 ARG EXPO_PUBLIC_API_URL
@@ -33,12 +33,14 @@ RUN npm run build-web
 RUN npx tsc --project tsconfig.server.json
 
 # Production stage
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /app
 
 COPY package.json package-lock.json ./
 
-RUN npm install --omit=dev
+# server.ts only needs these at runtime; the Expo/React Native toolchain is build-only
+RUN node -e "const p=require('./package.json');const keep=['express','compression','morgan','expo-server'];p.dependencies=Object.fromEntries(keep.map(k=>[k,p.dependencies[k]]));delete p.devDependencies;delete p.overrides;require('fs').writeFileSync('package.json',JSON.stringify(p))" \
+    && npm install --omit=dev
 
 COPY --from=production-builder /app/serve ./serve
 

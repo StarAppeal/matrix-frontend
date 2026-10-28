@@ -3,7 +3,7 @@ import {ActivityIndicator, Image, Text, View, Pressable, Modal, TouchableOpacity
 import {Feather} from '@expo/vector-icons';
 import {useMatrixStore} from '@/src/stores';
 import {restService} from '@/src/services/RestService';
-import {useIsFocused} from '@react-navigation/native';
+import {useIsFocused} from 'expo-router';
 
 const PREVIEW_WS_URL = process.env.EXPO_PUBLIC_PREVIEW_WS_URL!;
 
@@ -16,6 +16,38 @@ interface MatrixPreviewProps {
     mode: string;
     additionalPayload?: AdditionalInitialPayload[];
     additionalBinaryPayload?: ArrayBuffer | null;
+}
+
+function MatrixImage({imgRef, hasFirstFrame, previewBase64}: {
+    imgRef: React.RefObject<HTMLImageElement | null>;
+    hasFirstFrame: boolean;
+    previewBase64: string | null;
+}) {
+    if (Platform.OS === 'web') {
+        return (
+            <img
+                ref={imgRef}
+                alt="Matrix Preview"
+                style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    imageRendering: 'pixelated',
+                    display: hasFirstFrame ? 'block' : 'none',
+                }}
+            />
+        );
+    }
+
+    return previewBase64 ? (
+        <Image
+            source={{uri: previewBase64}}
+            className="w-full h-full"
+            resizeMode="contain"
+            fadeDuration={0}
+            accessibilityIgnoresInvertColors
+        />
+    ) : null;
 }
 
 export default function MatrixPreview({
@@ -53,8 +85,13 @@ export default function MatrixPreview({
     }, [mode]);
 
     // 1. Wenn Modus wechselt -> Sofort alten Frame ausblenden, damit kein Geisterbild bleibt
-    useEffect(() => {
+    const [prevMode, setPrevMode] = useState(mode);
+    if (prevMode !== mode) {
+        setPrevMode(mode);
         setHasFirstFrame(false);
+    }
+
+    useEffect(() => {
         latestFrameRef.current = null;
         if (webImgRef.current) webImgRef.current.src = '';
         if (webModalImgRef.current) webModalImgRef.current.src = '';
@@ -62,13 +99,7 @@ export default function MatrixPreview({
 
     // 2. WebSocket Lifecycle
     useEffect(() => {
-        if (!isFocused) {
-            setIsConnected(false);
-            setHasFirstFrame(false);
-            setPreviewFrame(null);
-            latestFrameRef.current = null;
-            return;
-        }
+        if (!isFocused) return;
 
         let ws: WebSocket | null = null;
         let isMounted = true;
@@ -138,6 +169,10 @@ export default function MatrixPreview({
         return () => {
             isMounted = false;
             renderScheduledRef.current = false;
+            latestFrameRef.current = null;
+            setIsConnected(false);
+            setHasFirstFrame(false);
+            setPreviewFrame(null);
             if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
                 ws.close();
             }
@@ -186,35 +221,6 @@ export default function MatrixPreview({
         }
     }, [isFullScreen]);
 
-    const renderMatrixImage = (isModal = false) => {
-        if (Platform.OS === 'web') {
-            return (
-                <img
-                    ref={isModal ? webModalImgRef : webImgRef}
-                    src={latestFrameRef.current || ''}
-                    alt="Matrix Preview"
-                    style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'contain',
-                        imageRendering: 'pixelated',
-                        display: hasFirstFrame ? 'block' : 'none',
-                    }}
-                />
-            );
-        }
-
-        return previewBase64 ? (
-            <Image
-                source={{uri: previewBase64}}
-                className="w-full h-full"
-                resizeMode="contain"
-                fadeDuration={0}
-                accessibilityIgnoresInvertColors
-            />
-        ) : null;
-    };
-
     return (
         <View className="items-center justify-center my-4 w-full">
             <Pressable
@@ -231,7 +237,7 @@ export default function MatrixPreview({
                     </View>
                 )}
 
-                {renderMatrixImage(false)}
+                <MatrixImage imgRef={webImgRef} hasFirstFrame={hasFirstFrame} previewBase64={previewBase64}/>
 
                 {hasFirstFrame && (
                     <View className="absolute top-3 right-3 bg-black/40 p-2 rounded-full border border-white/5 opacity-50">
@@ -255,7 +261,7 @@ export default function MatrixPreview({
                     </TouchableOpacity>
 
                     <View className="w-full max-w-[80vw] max-h-[80vh] aspect-square bg-black border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
-                        {renderMatrixImage(true)}
+                        <MatrixImage imgRef={webModalImgRef} hasFirstFrame={hasFirstFrame} previewBase64={previewBase64}/>
                     </View>
 
                     <Text className="text-white/50 mt-8 text-sm uppercase tracking-widest font-medium">

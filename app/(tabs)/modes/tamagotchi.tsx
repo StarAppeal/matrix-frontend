@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from "react";
 import {View, Text} from "react-native";
-import {useIsFocused} from "@react-navigation/native";
+import {useIsFocused} from "expo-router";
 import {restService} from "@/src/services/RestService";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedButton from "@/src/components/themed/ThemedButton";
@@ -14,29 +14,47 @@ interface TamoStats {
     status: string;
 }
 
+function ProgressBar({label, value, colorClass}: { label: string, value: number, colorClass: string }) {
+    return (
+        <View className="mb-3">
+            <View className="flex-row justify-between mb-1 px-1">
+                <Text className="text-xs font-semibold text-onSurface dark:text-onSurface-dark">{label}</Text>
+                <Text className="text-xs font-mono text-muted dark:text-muted-dark">{Math.round(value)}%</Text>
+            </View>
+            <View className="h-3 w-full bg-outline/20 dark:bg-outline-dark/20 rounded-full overflow-hidden">
+                <View className={`h-full ${colorClass}`} style={{width: `${Math.max(0, Math.min(100, value))}%`}}/>
+            </View>
+        </View>
+    );
+}
+
 export default function TamagotchiScreen() {
     const {t} = useTranslation();
     const isFocused = useIsFocused();
     const [stats, setStats] = useState<TamoStats | null>(null);
     const [loadingAction, setLoadingAction] = useState(false);
 
-    const fetchStats = async () => {
-        try {
-            const res = await restService.getTamagotchi();
-            if (res.ok && res.data) {
-                setStats(res.data);
-            }
-        } catch (e) {
-            console.error("Failed to fetch Tamagotchi stats", e);
-        }
-    };
-
     useEffect(() => {
         if (!isFocused) return;
 
+        let cancelled = false;
+        const fetchStats = async () => {
+            try {
+                const res = await restService.getTamagotchi();
+                if (!cancelled && res.ok && res.data) {
+                    setStats(res.data);
+                }
+            } catch (e) {
+                console.error("Failed to fetch Tamagotchi stats", e);
+            }
+        };
+
         fetchStats();
         const interval = setInterval(fetchStats, 10 * 1000);
-        return () => clearInterval(interval);
+        return () => {
+            cancelled = true;
+            clearInterval(interval);
+        };
     }, [isFocused]);
 
     const performAction = async (action: "feed" | "play" | "clean" | "sleep" | "awake" | "revive") => {
@@ -57,18 +75,6 @@ export default function TamagotchiScreen() {
             setTimeout(() => setLoadingAction(false), 1000);
         }
     };
-
-    const ProgressBar = ({label, value, colorClass}: { label: string, value: number, colorClass: string }) => (
-        <View className="mb-3">
-            <View className="flex-row justify-between mb-1 px-1">
-                <Text className="text-xs font-semibold text-onSurface dark:text-onSurface-dark">{label}</Text>
-                <Text className="text-xs font-mono text-muted dark:text-muted-dark">{Math.round(value)}%</Text>
-            </View>
-            <View className="h-3 w-full bg-outline/20 dark:bg-outline-dark/20 rounded-full overflow-hidden">
-                <View className={`h-full ${colorClass}`} style={{width: `${Math.max(0, Math.min(100, value))}%`}}/>
-            </View>
-        </View>
-    );
 
     const isDead = stats?.status === "DEAD";
     const isSleeping = stats?.status === "SLEEPING";
