@@ -6,6 +6,8 @@ import {restService} from '@/src/services/RestService';
 import {useIsFocused} from 'expo-router';
 
 const PREVIEW_WS_URL = process.env.EXPO_PUBLIC_PREVIEW_WS_URL!;
+const RECONNECT_BASE_DELAY_MS = 1000;
+const RECONNECT_MAX_DELAY_MS = 30000;
 
 export interface AdditionalInitialPayload {
     type: string;
@@ -103,6 +105,21 @@ export default function MatrixPreview({
 
         let ws: WebSocket | null = null;
         let isMounted = true;
+        let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+        let reconnectAttempt = 0;
+        let authRejected = false;
+
+        // The sidecar closes all sockets when the preview service restarts, so
+        // reconnecting is what brings the preview back after a deploy.
+        const scheduleReconnect = () => {
+            if (!isMounted || authRejected || reconnectTimer) return;
+            const delay = Math.min(RECONNECT_BASE_DELAY_MS * 2 ** reconnectAttempt, RECONNECT_MAX_DELAY_MS);
+            reconnectAttempt += 1;
+            reconnectTimer = setTimeout(() => {
+                reconnectTimer = null;
+                connect();
+            }, delay);
+        };
 
         const connect = async () => {
             try {
@@ -110,7 +127,10 @@ export default function MatrixPreview({
                 if (!isMounted) return;
 
                 const wsToken = res?.data?.token;
-                if (!wsToken) return;
+                if (!wsToken) {
+                    scheduleReconnect();
+                    return;
+                }
 
                 ws = new WebSocket(PREVIEW_WS_URL);
                 wsRef.current = ws;
@@ -123,7 +143,10 @@ export default function MatrixPreview({
                     try {
                         const data = JSON.parse(event.data);
                         if (data.type === "AUTH_SUCCESS") {
+                            reconnectAttempt = 0;
                             if (isMounted) setIsConnected(true);
+                        } else if (data.type === "ERROR") {
+                            authRejected = true;
                         } else if (data.type === "PREVIEW_FRAME" && data.payload) {
                             latestFrameRef.current = data.payload;
 
@@ -157,10 +180,12 @@ export default function MatrixPreview({
                 ws.onclose = () => {
                     if (isMounted) {
                         setIsConnected(false);
+                        scheduleReconnect();
                     }
                 };
             } catch (e) {
                 console.error("[Preview] Error connecting:", e);
+                scheduleReconnect();
             }
         };
 
@@ -168,6 +193,7 @@ export default function MatrixPreview({
 
         return () => {
             isMounted = false;
+            if (reconnectTimer) clearTimeout(reconnectTimer);
             renderScheduledRef.current = false;
             latestFrameRef.current = null;
             setIsConnected(false);

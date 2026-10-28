@@ -96,13 +96,13 @@ class RestService {
         return this.request<ApiResponse<User>>('GET', '/user/me');
     }
 
-    async changeSelfPassword(password: string, passwordConfirmation: string): Promise<ApiResponse<{
+    async changeSelfPassword(currentPassword: string, password: string, passwordConfirmation: string): Promise<ApiResponse<{
         message: string
     }>> {
         return this.request<ApiResponse<{ message: string }>>(
             'PUT',
             '/user/me/password',
-            {password, passwordConfirmation},
+            {currentPassword, password, passwordConfirmation},
             {'Content-Type': 'application/json'}
         );
     }

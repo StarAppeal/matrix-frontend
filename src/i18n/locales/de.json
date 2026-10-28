@@ -150,6 +150,7 @@
     "fillAllFields": "Bitte fülle alle Felder aus!",
     "mismatch": "Passwörter stimmen nicht überein!",
     "changePassword": "Passwort ändern",
+    "currentPassword": "Aktuelles Passwort",
     "newPassword": "Neues Passwort",
     "confirmPassword": "Passwort bestätigen",
     "confirm": "Bestätigen"
