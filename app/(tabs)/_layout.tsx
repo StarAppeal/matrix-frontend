@@ -6,6 +6,9 @@ import AuthenticatedWrapper from "@/src/components/AuthenticatedWrapper";
 import LanguageSwitcher from "@/src/components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 
+// Mode screens stay navigable but get no tab bar entry (`href: null` would mark them hidden and redirect to the first tab).
+const hiddenTab = {tabBarItemStyle: {display: 'none' as const}};
+
 export default function TabLayout() {
     const {theme} = useThemeStore();
     const {t} = useTranslation();
@@ -32,7 +35,7 @@ export default function TabLayout() {
                     name="index"
                     options={{
                         title: t('tabs.home', 'Home'),
-                        tabBarIcon: ({color}) => <Feather size={28} name="home" color={color}/>,
+                        tabBarIcon: ({color}) => <Feather size={28} name="home" color={color as string}/>,
                     }}
                 />
 
@@ -40,7 +43,7 @@ export default function TabLayout() {
                     name="modes/index"
                     options={{
                         title: t('tabs.modes', 'Modes'),
-                        tabBarIcon: ({color}) => <Feather size={28} name="grid" color={color}/>,
+                        tabBarIcon: ({color}) => <Feather size={28} name="grid" color={color as string}/>,
                     }}
                 />
 
@@ -48,16 +51,16 @@ export default function TabLayout() {
                     name="settings"
                     options={{
                         title: t('tabs.settings', 'Settings'),
-                        tabBarIcon: ({color}) => <Feather size={28} name="settings" color={color}/>,
+                        tabBarIcon: ({color}) => <Feather size={28} name="settings" color={color as string}/>,
                     }}
                 />
 
-                <Tabs.Screen name="modes/text" options={{href: null, title: t('modes.text', 'Text')}}/>
-                <Tabs.Screen name="modes/image" options={{href: null, title: t('modes.image', 'Images')}}/>
-                <Tabs.Screen name="modes/music" options={{href: null, title: t('modes.music', 'Music')}}/>
-                <Tabs.Screen name="modes/clock" options={{href: null, title: t('modes.clock', 'Clock')}}/>
-                <Tabs.Screen name="modes/game_of_life" options={{href: null, title: t('modes.game_of_life', 'Game of Life')}}/>
-                <Tabs.Screen name="modes/tamagotchi" options={{href: null, title: t('modes.tamagotchi', 'Tamagotchi')}}/>
+                <Tabs.Screen name="modes/text" options={{...hiddenTab, title: t('modes.text', 'Text')}}/>
+                <Tabs.Screen name="modes/image" options={{...hiddenTab, title: t('modes.image', 'Images')}}/>
+                <Tabs.Screen name="modes/music" options={{...hiddenTab, title: t('modes.music', 'Music')}}/>
+                <Tabs.Screen name="modes/clock" options={{...hiddenTab, title: t('modes.clock', 'Clock')}}/>
+                <Tabs.Screen name="modes/game_of_life" options={{...hiddenTab, title: t('modes.game_of_life', 'Game of Life')}}/>
+                <Tabs.Screen name="modes/tamagotchi" options={{...hiddenTab, title: t('modes.tamagotchi', 'Tamagotchi')}}/>
 
             </Tabs>
         </AuthenticatedWrapper>

@@ -1,5 +1,5 @@
 import React, {useRef, useState} from "react";
-import { TextInput, View } from "react-native";
+import { TextInputInstance, View } from "react-native";
 import { ApiResponse, restService } from "@/src/services/RestService";
 import PasswordInput from "@/src/components/PasswordInput";
 import ThemedButton from "@/src/components/themed/ThemedButton";
@@ -18,7 +18,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
     const [confirmPassword, setConfirmPassword] = useState("");
     const [apiResponse, setApiResponse] = useState<ApiResponse<{ message: string }> | null>(null);
 
-    const confirmPasswordRef = useRef<TextInput>(null);
+    const confirmPasswordRef = useRef<TextInputInstance>(null);
 
     const handleConfirm = async () => {
         if (!password || !confirmPassword) {

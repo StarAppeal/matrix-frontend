@@ -1,12 +1,12 @@
 import React, { useRef, useState } from "react";
-import { TextInput, Platform } from "react-native";
+import { TextInputInstance, Platform } from "react-native";
 import ThemedTextInput, { ThemedTextInputProps } from "@/src/components/themed/ThemedTextInput";
 import { TextInput as PaperTextInput } from "react-native-paper";
 
 export default function PasswordInput(props: ThemedTextInputProps) {
     const [hidePass, setHidePass] = useState(true);
     const [cursorPosition, setCursorPosition] = useState<number | null>(null);
-    const inputRef = useRef<TextInput>(null);
+    const inputRef = useRef<TextInputInstance>(null);
 
     const isWeb = Platform.OS === "web";
 

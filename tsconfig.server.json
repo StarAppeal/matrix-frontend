@@ -4,7 +4,8 @@
     "target": "es2020",
     "outDir": "./dist",
     "esModuleInterop": true,
-    "strict": true
+    "strict": true,
+    "types": ["node"]
   },
   "include": ["server.ts"],
   "exclude": ["node_modules"]

@@ -40,3 +40,6 @@ app-example
 .env
 
 .idea
+
+# npm cache (local)
+.npm
