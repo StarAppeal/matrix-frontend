@@ -36,10 +36,12 @@ export interface TamagotchiResponse {
 
 // Token provider function type - will be set from authStore
 type TokenProvider = () => string | null;
-let tokenProvider: TokenProvider = () => null;
+// Kept in an object: on web the only read is dead-code eliminated, and the minifier then drops a bare
+// `let` but keeps its assignment, causing "tokenProvider is not defined" at runtime.
+const tokenHolder: { provider: TokenProvider } = {provider: () => null};
 
 export const setTokenProvider = (provider: TokenProvider) => {
-    tokenProvider = provider;
+    tokenHolder.provider = provider;
 };
 
 class RestService {
@@ -56,7 +58,7 @@ class RestService {
             (config) => {
                 // Only use token for non-web platforms
                 if (Platform.OS !== 'web') {
-                    const token = tokenProvider();
+                    const token = tokenHolder.provider();
                     if (token) {
                         config.headers.Authorization = `Bearer ${token}`;
                     }
