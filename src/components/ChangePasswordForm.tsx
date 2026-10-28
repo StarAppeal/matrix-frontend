@@ -14,14 +14,16 @@ interface ChangePasswordFormProps {
 
 export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswordFormProps) {
     const { t } = useTranslation();
+    const [currentPassword, setCurrentPassword] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [apiResponse, setApiResponse] = useState<ApiResponse<{ message: string }> | null>(null);
 
+    const newPasswordRef = useRef<TextInputInstance>(null);
     const confirmPasswordRef = useRef<TextInputInstance>(null);
 
     const handleConfirm = async () => {
-        if (!password || !confirmPassword) {
+        if (!currentPassword || !password || !confirmPassword) {
             setApiResponse({ ok: false, data: { message: t('password.fillAllFields') } });
             return;
         }
@@ -30,7 +32,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
             return;
         }
 
-        const response = await restService.changeSelfPassword(password, confirmPassword);
+        const response = await restService.changeSelfPassword(currentPassword, password, confirmPassword);
         setApiResponse(response);
 
         if (response.ok) {
@@ -60,6 +62,15 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
             {!apiResponse?.ok && (
                 <View className="gap-2">
                     <PasswordInput
+                        label={t('password.currentPassword')}
+                        value={currentPassword}
+                        onChangeText={setCurrentPassword}
+                        returnKeyType="next"
+                        onSubmitEditing={() => newPasswordRef.current?.focus()}
+                        submitBehavior="submit"
+                    />
+                    <PasswordInput
+                        ref={newPasswordRef}
                         label={t('password.newPassword')}
                         value={password}
                         onChangeText={setPassword}
