@@ -5,6 +5,7 @@ import PasswordInput from "@/src/components/PasswordInput";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import { Text } from "react-native-paper";
 import { useTranslation } from "react-i18next";
+import { useTimeout } from "@/src/hooks/useTimeout";
 
 
 interface ChangePasswordFormProps {
@@ -18,6 +19,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [apiResponse, setApiResponse] = useState<ApiResponse<{ message: string }> | null>(null);
+    const scheduleSuccess = useTimeout();
 
     const newPasswordRef = useRef<TextInputInstance>(null);
     const confirmPasswordRef = useRef<TextInputInstance>(null);
@@ -43,9 +45,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
         setApiResponse(response);
 
         if (response.ok) {
-            setTimeout(() => {
-                onSuccess();
-            }, 1500);
+            scheduleSuccess(onSuccess, 1500);
         }
     };
 

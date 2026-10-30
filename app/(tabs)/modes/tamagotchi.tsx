@@ -5,6 +5,7 @@ import {restService, TamagotchiResponse} from "@/src/services/RestService";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import ErrorMessage from "@/src/components/ErrorMessage";
+import {useTimeout} from "@/src/hooks/useTimeout";
 import {useTranslation} from "react-i18next";
 
 function ProgressBar({label, value, colorClass}: { label: string, value: number, colorClass: string }) {
@@ -27,6 +28,7 @@ export default function TamagotchiScreen() {
     const [stats, setStats] = useState<TamagotchiResponse | null>(null);
     const [loadingAction, setLoadingAction] = useState(false);
     const [actionError, setActionError] = useState<string | null>(null);
+    const scheduleUnlock = useTimeout();
 
     useEffect(() => {
         if (!isFocused) return;
@@ -72,7 +74,7 @@ export default function TamagotchiScreen() {
             console.error(`Tamagotchi action "${action}" failed`, e);
             setActionError(t('common.connectionError'));
         } finally {
-            setTimeout(() => setLoadingAction(false), 1000);
+            scheduleUnlock(() => setLoadingAction(false), 1000);
         }
     };
 

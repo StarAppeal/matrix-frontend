@@ -5,6 +5,7 @@ import ThemedButton from "@/src/components/themed/ThemedButton";
 import { useMatrixStore } from "@/src/stores";
 import { restService } from "@/src/services/RestService";
 import { MatrixState } from "@/src/model/User";
+import { useTimeout } from "@/src/hooks/useTimeout";
 
 interface SaveToMatrixButtonProps {
     mode: MatrixState['global']['mode'];
@@ -18,6 +19,7 @@ export default function SaveToMatrixButton({ mode, className, disabled }: SaveTo
 
     const [saving, setSaving] = useState(false);
     const [feedback, setFeedback] = useState<{ type: 'success' | 'error', message: string } | null>(null);
+    const scheduleFeedbackReset = useTimeout();
 
     const handleSave = async () => {
         setSaving(true);
@@ -41,7 +43,7 @@ export default function SaveToMatrixButton({ mode, className, disabled }: SaveTo
         } finally {
             setSaving(false);
 
-            setTimeout(() => setFeedback(null), 3000);
+            scheduleFeedbackReset(() => setFeedback(null), 3000);
         }
     };
 
