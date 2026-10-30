@@ -16,14 +16,35 @@ app.use(compression());
 
 app.disable('x-powered-by');
 
+// Bundles under /_expo/static have content hashes in their names, so they never change
+app.use(
+    '/_expo/static',
+    express.static(path.join(CLIENT_BUILD_DIR, '_expo/static'), {
+        maxAge: '1y',
+        immutable: true,
+    })
+);
+
 app.use(
     express.static(CLIENT_BUILD_DIR, {
         maxAge: '1h',
         extensions: ['html'],
+        setHeaders: (res: any, filePath: string) => {
+            // HTML references the hashed bundles and must be revalidated after every deploy
+            if (filePath.endsWith('.html')) {
+                res.setHeader('Cache-Control', 'no-cache');
+            }
+        },
     })
 );
 
 app.use(morgan('tiny'));
+
+// Server-rendered routes are HTML as well
+app.use((req: any, res: any, next: any) => {
+    res.setHeader('Cache-Control', 'no-cache');
+    next();
+});
 
 app.all(
     '*',
