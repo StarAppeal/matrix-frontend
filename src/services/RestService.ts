@@ -44,6 +44,23 @@ export const setTokenProvider = (provider: TokenProvider) => {
     tokenHolder.provider = provider;
 };
 
+// Called when the backend rejects the session (401) - will be set from authStore
+type UnauthorizedHandler = () => void;
+const unauthorizedHolder: { handler: UnauthorizedHandler } = {handler: () => {}};
+
+export const setUnauthorizedHandler = (handler: UnauthorizedHandler) => {
+    unauthorizedHolder.handler = handler;
+};
+
+// A 401 here means wrong credentials or an already invalid session, not an expired one
+const AUTH_ENDPOINTS = ['/auth/login', '/auth/logout'];
+
+const handleUnauthorized = (status: number | undefined, url: string | undefined) => {
+    if (status === 401 && !AUTH_ENDPOINTS.some((endpoint) => url?.startsWith(endpoint))) {
+        unauthorizedHolder.handler();
+    }
+};
+
 class RestService {
     private api: AxiosInstance;
 
@@ -72,9 +89,12 @@ class RestService {
 
         this.api.interceptors.response.use(
             (response) => {
+                // request() accepts 4xx via validateStatus, so 401 usually arrives here
+                handleUnauthorized(response.status, response.config.url);
                 return response;
             },
             (error) => {
+                handleUnauthorized(error.response?.status, error.config?.url);
                 // Only log non-connection errors to avoid spam when backend is down
                 if (error.code !== 'ECONNREFUSED' && error.code !== 'ERR_NETWORK') {
                     console.error('Response Error:', error.response?.data || error.message);

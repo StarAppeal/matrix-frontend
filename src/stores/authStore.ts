@@ -3,7 +3,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import { User } from '@/src/model/User';
-import { restService, setTokenProvider } from '@/src/services/RestService';
+import { restService, setTokenProvider, setUnauthorizedHandler } from '@/src/services/RestService';
 import { useMatrixStore } from './matrixStore';
 
 const authStorage = {
@@ -198,6 +198,14 @@ async function fetchUserAndInitMatrix(): Promise<User | null> {
     }
     return user;
 }
+
+// Session expired or revoked: drop local auth state. checkAuthStatus/login handle their own 401s
+// while isAuthenticated is not yet true, and the guard keeps parallel 401s from logging out twice.
+setUnauthorizedHandler(() => {
+    if (useAuthStore.getState().isAuthenticated) {
+        useAuthStore.getState().logout();
+    }
+});
 
 export const useAuth = useAuthStore;
 
