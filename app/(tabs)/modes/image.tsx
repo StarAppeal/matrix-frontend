@@ -81,19 +81,9 @@ export default function ImageScreen() {
         }
     };
 
-    const selectImageForMatrix = async (objectKey: string) => {
-        try {
-            const response = await restService.getFileUrl(objectKey, "matrix64");
-
-            if (response.ok && response.data.url) {
-                updateModeConfig('image', {
-                    s3_key: objectKey,
-                    image_url: response.data.url
-                });
-            }
-        } catch (error) {
-            console.error("Error setting image:", error);
-        }
+    // The controller loads the image by its key; no URL needed here
+    const selectImageForMatrix = (objectKey: string) => {
+        updateModeConfig('image', { s3_key: objectKey });
     };
 
     const viewFile = async (objectKey: string) => {
