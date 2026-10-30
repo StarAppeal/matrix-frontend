@@ -1,6 +1,5 @@
 import React from "react";
-import { Text } from "react-native-paper";
-import { View } from "react-native";
+import { Text, View } from "react-native";
 
 type Props = {
     children: React.ReactNode;
@@ -9,21 +8,21 @@ type Props = {
     centered?: boolean;
 };
 
-export default function ThemedHeader({ children, className, subtitle, centered = false, ...props }: Props) {
+// Plain RN Text: Paper's Text forces the theme font weight over the className
+export default function ThemedHeader({ children, className, subtitle, centered = false }: Props) {
     return (
         <View className={`mb-2 ${centered ? 'items-center' : ''}`}>
             <Text
-                className={`text-2xl font-bold tracking-tight py-2 text-onSurface dark:text-onSurface-dark ${className || ''}`}
-                {...props}
+                accessibilityRole="header"
+                className={`text-2xl font-semibold tracking-tight text-onSurface dark:text-onSurface-dark ${className || ''}`}
             >
                 {children}
             </Text>
             {subtitle && (
-                <Text className="text-sm text-muted dark:text-muted-dark mt-1">
+                <Text className={`text-sm text-muted dark:text-muted-dark mt-1 ${centered ? 'text-center' : ''}`}>
                     {subtitle}
                 </Text>
             )}
         </View>
     );
 }
-

@@ -171,7 +171,8 @@
     },
     "appearance": {
       "title": "Erscheinungsbild",
-      "darkMode": "Dunkles Design"
+      "darkMode": "Dunkles Design",
+      "language": "Sprache"
     },
     "account": {
       "title": "Konto"

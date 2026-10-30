@@ -3,7 +3,6 @@ import React from "react";
 import {Feather} from "@expo/vector-icons";
 import {useTheme} from "@/src/stores";
 import AuthenticatedWrapper from "@/src/components/AuthenticatedWrapper";
-import LanguageSwitcher from "@/src/components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 
 // Mode screens stay navigable but get no tab bar entry (`href: null` would mark them hidden and redirect to the first tab).
@@ -17,9 +16,8 @@ export default function TabLayout() {
         <AuthenticatedWrapper>
             <Tabs
                 screenOptions={{
-                    headerStyle: {backgroundColor: theme.colors.surface, borderBottomColor: theme.colors.outlineVariant},
-                    headerTitleStyle: {color: theme.colors.onSurface},
-                    headerTitleContainerStyle: {paddingHorizontal: 16},
+                    // Screens render their own title (Screen / ModeScreenLayout)
+                    headerShown: false,
                     tabBarActiveTintColor: theme.colors.primary,
                     //sceneContainerStyle: { backgroundColor: theme.colors.background },
                     tabBarInactiveTintColor: theme.colors.onSurfaceVariant,
@@ -28,7 +26,6 @@ export default function TabLayout() {
                         borderTopColor: theme.colors.outlineVariant,
                         elevation: 0,
                     },
-                    headerRight: () => <LanguageSwitcher />,
                 }}
             >
                 <Tabs.Screen

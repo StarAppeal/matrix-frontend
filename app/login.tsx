@@ -52,7 +52,7 @@ export default function LoginScreen() {
     return (
         <ThemedBackground>
 
-            <View className="flex-1 justify-center">
+            <View className="flex-1 justify-center w-full max-w-sm self-center px-4 py-8">
                 <View className="items-center mb-8">
                     <Logo size="large" />
                     <ThemedHeader centered>
@@ -60,7 +60,7 @@ export default function LoginScreen() {
                     </ThemedHeader>
                 </View>
 
-                <View className="bg-surface dark:bg-surface-dark rounded-xl p-6 gap-2">
+                <View className="bg-surface dark:bg-surface-dark rounded-xl p-6 gap-2 border border-outline dark:border-outline-dark">
                     <ThemedTextInput
                         label={t('login.username')}
                         returnKeyType="next"

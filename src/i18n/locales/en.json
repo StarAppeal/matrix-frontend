@@ -171,7 +171,8 @@
     },
     "appearance": {
       "title": "Appearance",
-      "darkMode": "Dark theme"
+      "darkMode": "Dark theme",
+      "language": "Language"
     },
     "account": {
       "title": "Account"

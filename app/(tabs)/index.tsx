@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { View, Text } from "react-native";
 import { useAuth } from "@/src/stores/authStore";
-import ThemedBackground from "@/src/components/themed/ThemedBackground";
-import ThemedHeader from "@/src/components/themed/ThemedHeader";
+import Screen from "@/src/components/Screen";
 import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
 import { useMatrixStore } from "@/src/stores";
 import { restService } from "@/src/services/RestService";
@@ -49,25 +48,18 @@ export default function HomeScreen() {
     };
 
     return (
-        <ThemedBackground>
-            <View className="flex-1 px-4 pt-4">
-                <ThemedHeader>
-                    {t('home.welcome', { name: authenticatedUser?.name ? `, ${authenticatedUser.name}` : '' })}
-                </ThemedHeader>
-
-                <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 mt-6 border border-outline dark:border-outline-dark">
-                    <Text className="text-left mb-3 font-bold text-base text-onSurface dark:text-onSurface-dark">
-                        {t('home.quickSettings')}
-                    </Text>
-                    <ThemedCheckbox
-                        label={isSaving ? t('home.saving') : t('home.energySaving')}
-                        description={t('home.energySavingDescription')}
-                        value={globalMode === "idle"}
-                        onValueChange={handleIdleToggle}
-                    />
-                </View>
-
+        <Screen title={t('home.welcome', { name: authenticatedUser?.name ? `, ${authenticatedUser.name}` : '' })}>
+            <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark">
+                <Text className="text-left mb-3 font-bold text-base text-onSurface dark:text-onSurface-dark">
+                    {t('home.quickSettings')}
+                </Text>
+                <ThemedCheckbox
+                    label={isSaving ? t('home.saving') : t('home.energySaving')}
+                    description={t('home.energySavingDescription')}
+                    value={globalMode === "idle"}
+                    onValueChange={handleIdleToggle}
+                />
             </View>
-        </ThemedBackground>
+        </Screen>
     );
 }

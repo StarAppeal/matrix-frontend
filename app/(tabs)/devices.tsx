@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { useIsFocused } from "expo-router";
 import { useTranslation } from "react-i18next";
-import ThemedBackground from "@/src/components/themed/ThemedBackground";
-import ThemedHeader from "@/src/components/themed/ThemedHeader";
+import Screen from "@/src/components/Screen";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import CustomModal from "@/src/components/themed/CustomModal";
 import ErrorMessage from "@/src/components/ErrorMessage";
@@ -55,44 +54,36 @@ export default function DevicesScreen() {
     const hasDevices = !!devices && devices.length > 0;
 
     return (
-        <ThemedBackground>
-            <ScrollView className="flex-1 px-4 pt-4" contentContainerStyle={{paddingBottom: 40}}>
-                <View className="gap-4">
-                    <ThemedHeader>
-                        {t('devices.title')}
-                    </ThemedHeader>
+        <Screen title={t('devices.title')}>
+            {loadError ? <ErrorMessage message={loadError} /> : null}
 
-                    {loadError ? <ErrorMessage message={loadError} /> : null}
+            {devices === null && !loadError ? (
+                <Text className="text-sm text-muted dark:text-muted-dark">{t('common.loading')}</Text>
+            ) : null}
 
-                    {devices === null && !loadError ? (
-                        <Text className="text-sm text-muted dark:text-muted-dark">{t('common.loading')}</Text>
-                    ) : null}
-
-                    {devices?.length === 0 ? (
-                        <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark">
-                            <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-2">
-                                {t('devices.empty.title')}
-                            </Text>
-                            <Text className="text-sm text-muted dark:text-muted-dark">
-                                {t('devices.empty.steps')}
-                            </Text>
-                        </View>
-                    ) : null}
-
-                    {devices?.map((device) => (
-                        <DeviceCard key={device.id} device={device} onChanged={reload} />
-                    ))}
-
-                    {devices !== null ? (
-                        <ThemedButton
-                            mode="contained"
-                            icon="plus"
-                            title={t('devices.add.button')}
-                            onPress={() => setIsAdding(true)}
-                        />
-                    ) : null}
+            {devices?.length === 0 ? (
+                <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark">
+                    <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-2">
+                        {t('devices.empty.title')}
+                    </Text>
+                    <Text className="text-sm text-muted dark:text-muted-dark">
+                        {t('devices.empty.steps')}
+                    </Text>
                 </View>
-            </ScrollView>
+            ) : null}
+
+            {devices?.map((device) => (
+                <DeviceCard key={device.id} device={device} onChanged={reload} />
+            ))}
+
+            {devices !== null ? (
+                <ThemedButton
+                    mode="contained"
+                    icon="plus"
+                    title={t('devices.add.button')}
+                    onPress={() => setIsAdding(true)}
+                />
+            ) : null}
 
             <CustomModal isVisible={isAdding} onClose={() => setIsAdding(false)}>
                 <AddDeviceForm
@@ -104,6 +95,6 @@ export default function DevicesScreen() {
                     onCancel={() => setIsAdding(false)}
                 />
             </CustomModal>
-        </ThemedBackground>
+        </Screen>
     );
 }
