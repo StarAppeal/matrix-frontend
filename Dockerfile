@@ -4,7 +4,7 @@ WORKDIR /app
 
 # Install dependencies
 COPY package.json package-lock.json ./
-RUN npm install
+RUN npm ci
 
 # Expose ports for Expo development server
 EXPOSE 9090 8081 19000 19001
@@ -25,7 +25,7 @@ RUN echo "API_URL=$EXPO_PUBLIC_API_URL"
 
 COPY package.json package-lock.json ./
 
-RUN npm install
+RUN npm ci
 
 COPY . .
 
@@ -41,7 +41,8 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 
-# server.ts only needs these at runtime; the Expo/React Native toolchain is build-only
+# server.ts only needs these at runtime; the Expo/React Native toolchain is build-only.
+# npm install instead of npm ci: the pruned package.json no longer matches the lockfile.
 RUN node -e "const p=require('./package.json');const keep=['express','compression','morgan','expo-server'];p.dependencies=Object.fromEntries(keep.map(k=>[k,p.dependencies[k]]));delete p.devDependencies;delete p.overrides;require('fs').writeFileSync('package.json',JSON.stringify(p))" \
     && npm install --omit=dev
 
@@ -49,6 +50,9 @@ COPY --from=production-builder /app/serve ./serve
 
 COPY --from=production-builder /app/dist/server.js ./server.js
 
-EXPOSE 80
+USER node
+
+# server.ts listens on PORT, defaulting to 9090
+EXPOSE 9090
 
 CMD ["node", "server.js"]
