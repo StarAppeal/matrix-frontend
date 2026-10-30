@@ -20,11 +20,10 @@ export default function CustomImagePicker({onSuccess, onFailure, onCanceled}: Pr
     const pickImage = async () => {
         try {
             const result = await ImagePicker.launchImageLibraryAsync({
-                mediaTypes: ['images', 'videos'],
-                allowsEditing: true,
-                aspect: [4, 3],
+                mediaTypes: ['images'],
+                // No cropping: it flattens GIFs on native, and the fit mode already adapts the image to the matrix
+                allowsEditing: false,
                 quality: 1,
-                base64: true,
             });
 
             if (result.canceled) {
