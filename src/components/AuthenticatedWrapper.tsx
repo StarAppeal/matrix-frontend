@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
 import {useAuth} from "@/src/stores/authStore";
 import {useThemeStore} from "@/src/stores/themeStore";
-import NotAuthenticated from "@/src/components/NotAuthenticated";
 import * as SplashScreen from 'expo-splash-screen';
+import { Redirect } from "expo-router";
 import SplashScreenComponent from "@/src/components/SplashScreenComponent";
 import {useShallow} from "zustand/react/shallow";
 
@@ -26,7 +26,7 @@ const AuthenticatedWrapper: React.FC<{ children: React.ReactNode }> = ({children
     }
 
     if (!isAuthenticated || !authenticatedUser) {
-        return <NotAuthenticated />;
+        return <Redirect href="/login" />;
     }
 
     return <>{children}</>;
