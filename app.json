@@ -17,8 +17,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "de.starappeal.ledmatrix",
-      "permissions": [
-        "android.permission.RECORD_AUDIO",
+      "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
       ]
     },
@@ -44,7 +43,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos"
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos",
+          "microphonePermission": false
         }
       ],
       "expo-font",
