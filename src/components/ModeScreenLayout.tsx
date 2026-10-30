@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import ThemedBackground from "@/src/components/themed/ThemedBackground";
 import ThemedHeader from "@/src/components/themed/ThemedHeader";
-import SaveToMatrixButton from "@/src/components/SaveToMatrixButton";
+import SaveToMatrixButton, { useSaveToMatrix } from "@/src/components/SaveToMatrixButton";
 import Banner from "@/src/components/Banner";
 import Card from "@/src/components/Card";
 import MatrixPreview, { AdditionalInitialPayload } from "@/src/components/MatrixPreview";
@@ -44,7 +44,8 @@ export default function ModeScreenLayout({
     // Opened directly via URL there is nothing to go back to
     const goBack = () => (router.canGoBack() ? router.back() : router.replace("/modes"));
 
-    const saveButton = <SaveToMatrixButton mode={mode} disabled={disableSave} />;
+    const saveState = useSaveToMatrix(mode);
+    const saveButton = <SaveToMatrixButton state={saveState} disabled={disableSave} />;
 
     return (
         <ThemedBackground>

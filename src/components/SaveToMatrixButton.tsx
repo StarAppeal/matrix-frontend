@@ -8,21 +8,27 @@ import { restService } from "@/src/services/RestService";
 import { MatrixState } from "@/src/model/User";
 import { useTimeout } from "@/src/hooks/useTimeout";
 
-interface SaveToMatrixButtonProps {
-    mode: MatrixState['global']['mode'];
-    className?: string;
-    disabled?: boolean;
+type Feedback = { type: 'success' | 'error', message: string } | null;
+
+export interface SaveToMatrixState {
+    saving: boolean;
+    feedback: Feedback;
+    save: () => Promise<void>;
 }
 
-export default function SaveToMatrixButton({ mode, className, disabled }: SaveToMatrixButtonProps) {
+/**
+ * Save state for SaveToMatrixButton. Kept in the screen rather than the button, because the button
+ * moves between two places when the window crosses the wide breakpoint and would lose its feedback.
+ */
+export function useSaveToMatrix(mode: MatrixState['global']['mode']): SaveToMatrixState {
     const { t } = useTranslation();
     const setGlobalMode = useMatrixStore((s) => s.setGlobalMode);
 
     const [saving, setSaving] = useState(false);
-    const [feedback, setFeedback] = useState<{ type: 'success' | 'error', message: string } | null>(null);
+    const [feedback, setFeedback] = useState<Feedback>(null);
     const scheduleFeedbackReset = useTimeout();
 
-    const handleSave = async () => {
+    const save = async () => {
         setSaving(true);
         setFeedback(null);
 
@@ -48,12 +54,25 @@ export default function SaveToMatrixButton({ mode, className, disabled }: SaveTo
         }
     };
 
+    return { saving, feedback, save };
+}
+
+interface SaveToMatrixButtonProps {
+    state: SaveToMatrixState;
+    className?: string;
+    disabled?: boolean;
+}
+
+export default function SaveToMatrixButton({ state, className, disabled }: SaveToMatrixButtonProps) {
+    const { t } = useTranslation();
+    const { saving, feedback, save } = state;
+
     return (
         <View className={`gap-2 ${className || ''}`}>
             {feedback && <Banner variant={feedback.type} message={feedback.message} />}
             <ThemedButton
                 mode="contained"
-                onPress={handleSave}
+                onPress={save}
                 title={saving ? t('common.saving') : t('common.sendToMatrix')}
                 icon="send"
                 disabled={saving || disabled}
@@ -61,4 +80,3 @@ export default function SaveToMatrixButton({ mode, className, disabled }: SaveTo
         </View>
     );
 }
-
