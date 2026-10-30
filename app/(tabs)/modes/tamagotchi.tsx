@@ -1,19 +1,11 @@
 import React, {useEffect, useState} from "react";
 import {View, Text} from "react-native";
 import {useIsFocused} from "expo-router";
-import {restService} from "@/src/services/RestService";
+import {restService, TamagotchiResponse} from "@/src/services/RestService";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import ErrorMessage from "@/src/components/ErrorMessage";
 import {useTranslation} from "react-i18next";
-
-interface TamoStats {
-    hunger: number;
-    happiness: number;
-    energy: number;
-    hygiene: number;
-    status: string;
-}
 
 function ProgressBar({label, value, colorClass}: { label: string, value: number, colorClass: string }) {
     return (
@@ -32,7 +24,7 @@ function ProgressBar({label, value, colorClass}: { label: string, value: number,
 export default function TamagotchiScreen() {
     const {t} = useTranslation();
     const isFocused = useIsFocused();
-    const [stats, setStats] = useState<TamoStats | null>(null);
+    const [stats, setStats] = useState<TamagotchiResponse | null>(null);
     const [loadingAction, setLoadingAction] = useState(false);
     const [actionError, setActionError] = useState<string | null>(null);
 
