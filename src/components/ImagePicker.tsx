@@ -4,6 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 import ImageViewer from "@/src/components/ImageViewer";
 import type {ImagePickerSuccessResult} from "expo-image-picker";
 import ThemedButton from "@/src/components/themed/ThemedButton";
+import {useTranslation} from "react-i18next";
 
 export interface Props {
     onSuccess: (result: ImagePickerSuccessResult) => void;
@@ -13,6 +14,7 @@ export interface Props {
 
 
 export default function CustomImagePicker({onSuccess, onFailure, onCanceled}: Props) {
+    const {t} = useTranslation();
     const [image, setImage] = useState<string | null>(null);
 
     const pickImage = async () => {
@@ -44,7 +46,7 @@ export default function CustomImagePicker({onSuccess, onFailure, onCanceled}: Pr
         <View className="flex-1 items-center justify-center gap-4">
             <ThemedButton
                 mode="contained"
-                title="Bild auswählen"
+                title={t('modes.imageScreen.pickImage')}
                 onPress={pickImage}
                 icon="image"
             />

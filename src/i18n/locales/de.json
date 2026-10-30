@@ -15,7 +15,8 @@
     "saved": "Gespeichert!",
     "saveError": "Speichern fehlgeschlagen",
     "connectionError": "Verbindungsfehler",
-    "selectColor": "Farbe wählen"
+    "selectColor": "Farbe wählen",
+    "settings": "Einstellungen"
   },
   "tabs": {
     "home": "Startseite",
@@ -76,7 +77,8 @@
       "storedFiles": "Gespeicherte Dateien",
       "noFiles": "Keine Dateien gefunden",
       "deleteConfirmTitle": "Datei löschen?",
-      "deleteConfirmDescription": "Diese Aktion kann nicht rückgängig gemacht werden."
+      "deleteConfirmDescription": "Diese Aktion kann nicht rückgängig gemacht werden.",
+      "pickImage": "Bild auswählen"
     },
     "musicScreen": {
       "title": "Musik Modus",
@@ -195,5 +197,9 @@
       "coordinates": "Koordinaten: {{lat}}, {{lon}}",
       "hoverHint": "Wähle einen Standort aus, um Details anzuzeigen"
     }
+  },
+  "preview": {
+    "connecting": "Verbinde...",
+    "fullscreen": "Live-Vorschau (Vollbild)"
   }
 }

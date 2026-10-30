@@ -7,6 +7,7 @@ import SaveToMatrixButton from "@/src/components/SaveToMatrixButton";
 import MatrixPreview, { AdditionalInitialPayload } from "@/src/components/MatrixPreview";
 import { useColors } from "@/src/hooks/useColors";
 import { MatrixState } from "@/src/model/User";
+import { useTranslation } from "react-i18next";
 
 interface ModeScreenLayoutProps {
     mode: MatrixState['global']['mode'];
@@ -32,12 +33,13 @@ export default function ModeScreenLayout({
     hidePreview = false,
     disableSave = false,
     warningText,
-    settingsTitle = "Einstellungen",
+    settingsTitle,
     settingsDescription,
     additionalBinaryPayload,
     children
 }: ModeScreenLayoutProps) {
     const { colors } = useColors();
+    const { t } = useTranslation();
 
     return (
         <ThemedBackground>
@@ -74,7 +76,7 @@ export default function ModeScreenLayout({
                                             <Feather name={icon} size={32} color={colors.primary} />
                                         </View>
                                         <Text className="text-base font-medium text-onSurface dark:text-onSurface-dark text-center">
-                                            {settingsTitle}
+                                            {settingsTitle ?? t('common.settings')}
                                         </Text>
                                         {settingsDescription && (
                                             <Text className="text-xs text-muted dark:text-muted-dark text-center mt-1">

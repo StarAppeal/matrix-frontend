@@ -13,7 +13,7 @@ import {ImageFitMode} from "@/src/model/User";
 import {useTranslation} from "react-i18next";
 
 export default function ImageScreen() {
-    const {t} = useTranslation();
+    const {t, i18n} = useTranslation();
     const [uploading, setUploading] = useState(false);
     const [files, setFiles] = useState<S3File[]>([]);
     const [showFiles, setShowFiles] = useState(false);
@@ -215,7 +215,7 @@ export default function ImageScreen() {
                                 </Text>
                                 <Text className="text-xs text-muted dark:text-muted-dark">
                                     {(item.size / 1024).toFixed(1)} KB
-                                    • {new Date(item.lastModified).toLocaleDateString('de-DE')}
+                                    • {new Date(item.lastModified).toLocaleDateString(i18n.language)}
                                 </Text>
                             </View>
 

@@ -4,6 +4,7 @@ import {Feather} from '@expo/vector-icons';
 import {useMatrixStore} from '@/src/stores';
 import {restService} from '@/src/services/RestService';
 import {useIsFocused} from 'expo-router';
+import {useTranslation} from 'react-i18next';
 
 const PREVIEW_WS_URL = process.env.EXPO_PUBLIC_PREVIEW_WS_URL!;
 const RECONNECT_BASE_DELAY_MS = 1000;
@@ -57,6 +58,7 @@ export default function MatrixPreview({
     additionalPayload,
     additionalBinaryPayload
 }: MatrixPreviewProps) {
+    const {t} = useTranslation();
     const wsRef = useRef<WebSocket | null>(null);
     const isFocused = useIsFocused();
 
@@ -258,7 +260,7 @@ export default function MatrixPreview({
                     <View className="items-center px-4">
                         <ActivityIndicator size="large" color="#888"/>
                         <Text className="text-gray-500 mt-4 text-center text-xs font-medium uppercase tracking-widest">
-                            Verbinde...
+                            {t('preview.connecting')}
                         </Text>
                     </View>
                 )}
@@ -291,7 +293,7 @@ export default function MatrixPreview({
                     </View>
 
                     <Text className="text-white/50 mt-8 text-sm uppercase tracking-widest font-medium">
-                        Live Vorschau (Fullscreen)
+                        {t('preview.fullscreen')}
                     </Text>
                 </View>
             </Modal>

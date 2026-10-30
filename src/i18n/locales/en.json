@@ -15,7 +15,8 @@
     "saved": "Saved!",
     "saveError": "Save failed",
     "connectionError": "Connection error",
-    "selectColor": "Select Color"
+    "selectColor": "Select Color",
+    "settings": "Settings"
   },
   "tabs": {
     "home": "Home",
@@ -76,7 +77,8 @@
       "storedFiles": "Saved Files",
       "noFiles": "No files found",
       "deleteConfirmTitle": "Delete file?",
-      "deleteConfirmDescription": "This action cannot be undone."
+      "deleteConfirmDescription": "This action cannot be undone.",
+      "pickImage": "Select image"
     },
     "musicScreen": {
       "title": "Music Mode",
@@ -195,5 +197,9 @@
       "coordinates": "Coordinates: {{lat}}, {{lon}}",
       "hoverHint": "Select a location to view details"
     }
+  },
+  "preview": {
+    "connecting": "Connecting...",
+    "fullscreen": "Live preview (fullscreen)"
   }
 }
