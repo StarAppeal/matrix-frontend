@@ -258,6 +258,8 @@ export default function MatrixPreview({
         <View className="items-center justify-center my-4 w-full">
             <Pressable
                 onPress={() => hasFirstFrame && setIsFullScreen(true)}
+                accessibilityRole="button"
+                accessibilityLabel={t('preview.openFullscreen')}
                 className="w-64 h-64 md:w-80 md:h-80 bg-black rounded-3xl border-[12px] border-[#2a2a2a] dark:border-[#1a1a1a] items-center justify-center overflow-hidden relative shadow-2xl"
                 style={{ elevation: 15 }}
             >
@@ -297,6 +299,8 @@ export default function MatrixPreview({
                 <View className="flex-1 bg-black/95 justify-center items-center">
                     <TouchableOpacity
                         onPress={() => setIsFullScreen(false)}
+                        accessibilityRole="button"
+                        accessibilityLabel={t('common.close')}
                         className="absolute top-12 right-6 bg-white/10 p-3 rounded-full z-10"
                     >
                         <Feather name="x" size={28} color="white"/>

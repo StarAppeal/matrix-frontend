@@ -78,7 +78,9 @@
       "noFiles": "Keine Dateien gefunden",
       "deleteConfirmTitle": "Datei löschen?",
       "deleteConfirmDescription": "Diese Aktion kann nicht rückgängig gemacht werden.",
-      "pickImage": "Bild auswählen"
+      "pickImage": "Bild auswählen",
+      "useOnMatrix": "Auf der Matrix anzeigen",
+      "viewFile": "Datei öffnen"
     },
     "musicScreen": {
       "title": "Musik Modus",
@@ -201,6 +203,7 @@
   "preview": {
     "connecting": "Verbinde...",
     "fullscreen": "Live-Vorschau (Vollbild)",
-    "unavailable": "Vorschau nicht verfügbar"
+    "unavailable": "Vorschau nicht verfügbar",
+    "openFullscreen": "Vorschau im Vollbild öffnen"
   }
 }

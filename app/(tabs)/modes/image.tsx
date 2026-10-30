@@ -223,6 +223,8 @@ export default function ImageScreen() {
                                 <TouchableOpacity
                                     className="w-10 h-10 rounded-xl justify-center items-center bg-green-500"
                                     onPress={() => selectImageForMatrix(item.key)}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={t('modes.imageScreen.useOnMatrix')}
                                 >
                                     <Feather name="check" size={20} color="white"/>
                                 </TouchableOpacity>
@@ -230,6 +232,8 @@ export default function ImageScreen() {
                                 <TouchableOpacity
                                     className="w-10 h-10 rounded-xl justify-center items-center bg-primary"
                                     onPress={() => viewFile(item.key)}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={t('modes.imageScreen.viewFile')}
                                 >
                                     <MaterialIcons name="visibility" size={20} color="white"/>
                                 </TouchableOpacity>
@@ -237,6 +241,8 @@ export default function ImageScreen() {
                                 <TouchableOpacity
                                     className="w-10 h-10 rounded-xl justify-center items-center bg-error"
                                     onPress={() => setDeletingFile(item.key)}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={t('common.delete')}
                                 >
                                     <MaterialIcons name="delete" size={20} color="white"/>
                                 </TouchableOpacity>

@@ -78,7 +78,9 @@
       "noFiles": "No files found",
       "deleteConfirmTitle": "Delete file?",
       "deleteConfirmDescription": "This action cannot be undone.",
-      "pickImage": "Select image"
+      "pickImage": "Select image",
+      "useOnMatrix": "Show on matrix",
+      "viewFile": "Open file"
     },
     "musicScreen": {
       "title": "Music Mode",
@@ -201,6 +203,7 @@
   "preview": {
     "connecting": "Connecting...",
     "fullscreen": "Live preview (fullscreen)",
-    "unavailable": "Preview unavailable"
+    "unavailable": "Preview unavailable",
+    "openFullscreen": "Open preview in fullscreen"
   }
 }
