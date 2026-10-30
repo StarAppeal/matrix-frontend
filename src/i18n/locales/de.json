@@ -182,7 +182,8 @@
       "description": "Gib deinen Last.fm Benutzernamen ein, um die aktuell gespielte Musik auf der Matrix anzuzeigen.",
       "placeholder": "Last.fm Username",
       "checking": "Prüfe...",
-      "connect": "Verbinden"
+      "connect": "Verbinden",
+      "userNotFound": "Last.fm-Benutzer nicht gefunden."
     },
     "locationModal": {
       "title": "Standort wählen",

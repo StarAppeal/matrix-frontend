@@ -182,7 +182,8 @@
       "description": "Enter your Last.fm username to show the currently playing music on the matrix.",
       "placeholder": "Last.fm Username",
       "checking": "Checking...",
-      "connect": "Connect"
+      "connect": "Connect",
+      "userNotFound": "Last.fm user not found."
     },
     "locationModal": {
       "title": "Select Location",

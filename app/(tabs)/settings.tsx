@@ -42,8 +42,7 @@ export default function SettingsScreen() {
                 await refreshUser();
                 setLastFmInput("");
             } else {
-                // @ts-ignore - needs to be fixed
-                setLastFmError(res.data?.message || "User not found.");
+                setLastFmError(res.data.message || t('settings.lastFm.userNotFound'));
             }
         } catch (e) {
             console.error("Error saving Last.fm:", e);

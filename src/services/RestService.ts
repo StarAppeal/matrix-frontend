@@ -4,10 +4,17 @@ import {Platform} from "react-native";
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
-export interface ApiResponse<T> {
-    ok: boolean;
-    data: T;
+export interface ApiError {
+    message: string;
+    details?: {
+        field?: string;
+        code?: string;
+    };
 }
+
+export type ApiResponse<T> =
+    | { ok: true; data: T }
+    | { ok: false; data: ApiError };
 
 export interface S3File {
     key: string;
@@ -170,18 +177,8 @@ class RestService {
         );
     }
 
-    async login(username: string, password: string, stayLoggedIn?: boolean): Promise<ApiResponse<{
-        message?: string, token?: string, details?: {
-            field: string;
-            code: string;
-        }
-    }>> {
-        return this.request<ApiResponse<{
-            message?: string, token?: string, details?: {
-                field: string;
-                code: string;
-            }
-        }>>(
+    async login(username: string, password: string, stayLoggedIn?: boolean): Promise<ApiResponse<{ message?: string, token?: string }>> {
+        return this.request<ApiResponse<{ message?: string, token?: string }>>(
             "POST",
             '/auth/login',
             {username, password, stayLoggedIn},

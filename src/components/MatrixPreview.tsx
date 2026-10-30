@@ -126,7 +126,7 @@ export default function MatrixPreview({
                 const res = await restService.getSelfToken();
                 if (!isMounted) return;
 
-                const wsToken = res?.data?.token;
+                const wsToken = res.ok ? res.data.token : null;
                 if (!wsToken) {
                     scheduleReconnect();
                     return;
