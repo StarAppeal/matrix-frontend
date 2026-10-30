@@ -263,19 +263,20 @@ export default function ImageScreen() {
             <CustomModal
                 isVisible={!!deletingFile}
                 onClose={() => setDeletingFile(null)}
-                className="w-full max-w-sm self-center bg-surface dark:bg-surface-dark p-6"
             >
-                <Text
-                    className="text-lg font-semibold text-center text-onSurface dark:text-onSurface-dark mb-2">{t('modes.imageScreen.deleteConfirmTitle')}</Text>
-                <Text className="text-sm text-center text-muted dark:text-muted-dark mb-6">{t('modes.imageScreen.deleteConfirmDescription')}</Text>
-                <View className="gap-2">
-                    <ThemedButton onPress={() => {
-                        if (deletingFile) {
-                            deleteFile(deletingFile);
-                            setDeletingFile(null);
-                        }
-                    }} title={t('common.yesDelete')} mode="contained" className="bg-error"/>
-                    <ThemedButton onPress={() => setDeletingFile(null)} title={t('common.cancel')} mode="outlined"/>
+                <View className="w-full max-w-sm self-center rounded-2xl bg-surface dark:bg-surface-dark p-6">
+                    <Text
+                        className="text-lg font-semibold text-center text-onSurface dark:text-onSurface-dark mb-2">{t('modes.imageScreen.deleteConfirmTitle')}</Text>
+                    <Text className="text-sm text-center text-muted dark:text-muted-dark mb-6">{t('modes.imageScreen.deleteConfirmDescription')}</Text>
+                    <View className="gap-2">
+                        <ThemedButton onPress={() => {
+                            if (deletingFile) {
+                                deleteFile(deletingFile);
+                                setDeletingFile(null);
+                            }
+                        }} title={t('common.yesDelete')} mode="contained" className="bg-error"/>
+                        <ThemedButton onPress={() => setDeletingFile(null)} title={t('common.cancel')} mode="outlined"/>
+                    </View>
                 </View>
             </CustomModal>
         </ModeScreenLayout>

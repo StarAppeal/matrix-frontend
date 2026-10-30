@@ -5,11 +5,11 @@ import { useTranslation } from "react-i18next";
 export interface Props {
     isVisible: boolean;
     onClose: () => void;
+    // Render your own card; only the card itself blocks backdrop presses
     children: React.ReactNode;
-    className?: string;
 }
 
-const CustomModal = ({ isVisible, onClose, children, className }: Props) => {
+const CustomModal = ({ isVisible, onClose, children }: Props) => {
     const { t } = useTranslation();
 
     return (
@@ -27,7 +27,8 @@ const CustomModal = ({ isVisible, onClose, children, className }: Props) => {
                     accessibilityRole="button"
                     accessibilityLabel={t('common.close')}
                 />
-                <View className={`p-4 rounded-2xl ${className || ''}`}>
+                {/* box-none: the wrapper spans the full width, so presses next to the card must reach the backdrop */}
+                <View style={{ pointerEvents: 'box-none' }}>
                     {children}
                 </View>
             </View>

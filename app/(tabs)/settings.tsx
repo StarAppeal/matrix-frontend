@@ -212,9 +212,8 @@ export default function SettingsScreen() {
                 <CustomModal
                     isVisible={isLocationModalVisible}
                     onClose={closeAndResetModal}
-                    className="bg-surface dark:bg-surface-dark max-w-md w-full self-center"
                 >
-                    <View>
+                    <View className="p-4 rounded-2xl bg-surface dark:bg-surface-dark max-w-md w-full self-center">
                         <View className="flex-row items-center justify-between mb-3">
                             <Text className="text-lg font-semibold text-onSurface dark:text-onSurface-dark">
                                 {t('settings.locationModal.title')}
