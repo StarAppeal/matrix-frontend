@@ -137,7 +137,10 @@
     "quickSettings": "Quick settings",
     "saving": "Saving...",
     "energySaving": "Energy saving",
-    "energySavingDescription": "Turns the matrix display off immediately"
+    "energySavingDescription": "Turns the matrix display off immediately",
+    "currentMode": "Current mode",
+    "displayOff": "Display off",
+    "chooseMode": "Choose mode"
   },
   "password": {
     "fillAllFields": "Please fill in all fields.",

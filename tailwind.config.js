@@ -14,6 +14,9 @@ module.exports = {
       colors,
       fontFamily: {
         sans: ["System", "sans-serif"],
+        // Loaded in app/_layout.tsx; each weight is its own family on native
+        mono: ["JetBrainsMono_500Medium", "monospace"],
+        display: ["JetBrainsMono_600SemiBold", "monospace"],
       },
       spacing: {
         "safe-top": "env(safe-area-inset-top)",

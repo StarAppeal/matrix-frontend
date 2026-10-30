@@ -266,7 +266,7 @@ export default function MatrixPreview({
                 {!hasFirstFrame && isUnavailable && (
                     <View className="items-center px-4">
                         <Feather name="alert-triangle" size={32} color="#A8A29E"/>
-                        <Text className="text-stone-400 mt-4 text-center text-xs font-medium">
+                        <Text className="text-stone-400 mt-4 text-center text-xs font-mono">
                             {t('preview.unavailable')}
                         </Text>
                     </View>
@@ -275,7 +275,7 @@ export default function MatrixPreview({
                 {!hasFirstFrame && !isUnavailable && (
                     <View className="items-center px-4">
                         <ActivityIndicator size="large" color="#A8A29E"/>
-                        <Text className="text-stone-400 mt-4 text-center text-xs font-medium">
+                        <Text className="text-stone-400 mt-4 text-center text-xs font-mono">
                             {t('preview.connecting')}
                         </Text>
                     </View>
@@ -310,7 +310,7 @@ export default function MatrixPreview({
                         <MatrixImage imgRef={webModalImgRef} hasFirstFrame={hasFirstFrame} previewBase64={previewBase64}/>
                     </View>
 
-                    <Text className="text-white/50 mt-8 text-sm font-medium">
+                    <Text className="text-white/50 mt-8 text-sm font-mono">
                         {t('preview.fullscreen')}
                     </Text>
                 </View>

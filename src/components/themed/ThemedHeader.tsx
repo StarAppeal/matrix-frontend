@@ -14,7 +14,7 @@ export default function ThemedHeader({ children, className, subtitle, centered =
         <View className={`mb-2 ${centered ? 'items-center' : ''}`}>
             <Text
                 accessibilityRole="header"
-                className={`text-2xl font-semibold tracking-tight text-onSurface dark:text-onSurface-dark ${className || ''}`}
+                className={`text-2xl font-display text-onSurface dark:text-onSurface-dark ${className || ''}`}
             >
                 {children}
             </Text>

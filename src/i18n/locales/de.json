@@ -137,7 +137,10 @@
     "quickSettings": "Schnelleinstellungen",
     "saving": "Speichere...",
     "energySaving": "Energiesparmodus",
-    "energySavingDescription": "Schaltet das Display der Matrix sofort aus"
+    "energySavingDescription": "Schaltet das Display der Matrix sofort aus",
+    "currentMode": "Aktueller Modus",
+    "displayOff": "Display aus",
+    "chooseMode": "Modus wählen"
   },
   "password": {
     "fillAllFields": "Bitte alle Felder ausfüllen.",

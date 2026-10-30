@@ -2,8 +2,7 @@ import React, {useEffect, useState} from "react";
 import {View} from "react-native";
 
 import ThemedBackground from "../src/components/themed/ThemedBackground";
-import Logo from "../src/components/Logo";
-import ThemedHeader from "../src/components/themed/ThemedHeader";
+import PixelWordmark from "@/src/components/PixelWordmark";
 import ThemedButton from "../src/components/themed/ThemedButton";
 import ThemedTextInput from "../src/components/themed/ThemedTextInput";
 
@@ -56,11 +55,8 @@ export default function LoginScreen() {
         <ThemedBackground>
 
             <View className="flex-1 justify-center w-full max-w-sm self-center px-4 py-8">
-                <View className="items-center mb-8">
-                    <Logo size="large" />
-                    <ThemedHeader centered>
-                        {t('login.title')}
-                    </ThemedHeader>
+                <View className="items-center mb-10">
+                    <PixelWordmark pixel={5} accessibilityLabel={t('login.title')} />
                 </View>
 
                 <View className="bg-surface dark:bg-surface-dark rounded-xl p-6 border border-outline dark:border-outline-dark">
