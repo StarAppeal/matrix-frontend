@@ -1,6 +1,6 @@
 import React, {ReactNode, useEffect} from "react";
 import {Provider as PaperProvider} from "react-native-paper";
-import {useThemeStore} from "@/src/stores/themeStore";
+import {useTheme, useThemeStore} from "@/src/stores/themeStore";
 import {useColorScheme} from "nativewind";
 import SplashScreenComponent from "@/src/components/SplashScreenComponent";
 
@@ -10,7 +10,8 @@ import {useShallow} from "zustand/react/shallow";
 
 
 export const ThemeProvider = ({children}: { children: ReactNode }) => {
-    const { theme, isDark, isHydrated } = useThemeStore(useShallow((s) => ({ theme: s.theme, isDark: s.isDark, isHydrated: s.isHydrated })));
+    const { isDark, isHydrated } = useThemeStore(useShallow((s) => ({ isDark: s.isDark, isHydrated: s.isHydrated })));
+    const theme = useTheme();
     const { setColorScheme } = useColorScheme();
 
     const navigationTheme = isDark ? DarkTheme : DefaultTheme;

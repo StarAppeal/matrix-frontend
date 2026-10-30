@@ -1,7 +1,7 @@
 import {Tabs} from 'expo-router';
 import React from "react";
 import {Feather} from "@expo/vector-icons";
-import {useThemeStore} from "@/src/stores";
+import {useTheme} from "@/src/stores";
 import AuthenticatedWrapper from "@/src/components/AuthenticatedWrapper";
 import LanguageSwitcher from "@/src/components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 const hiddenTab = {tabBarItemStyle: {display: 'none' as const}};
 
 export default function TabLayout() {
-    const theme = useThemeStore((s) => s.theme);
+    const theme = useTheme();
     const {t} = useTranslation();
 
     return (

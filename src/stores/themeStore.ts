@@ -1,6 +1,6 @@
 import {create} from 'zustand';
 import {persist, createJSONStorage} from 'zustand/middleware';
-import {Platform} from 'react-native';
+import {Appearance, Platform} from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import {CustomMD3Theme, darkTheme, lightTheme} from '@/src/core/theme';
 
@@ -20,7 +20,8 @@ const getInitialThemeState = () => {
         return window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
 
-    return false;
+    // Native: start with the system setting until the persisted choice is rehydrated
+    return Appearance.getColorScheme() === 'dark';
 };
 
 const zustandStorage = {
@@ -54,7 +55,6 @@ const zustandStorage = {
 };
 
 interface ThemeState {
-    theme: CustomMD3Theme;
     isDark: boolean;
     isHydrated: boolean;
     toggleTheme: () => void;
@@ -64,19 +64,10 @@ interface ThemeState {
 export const useThemeStore = create<ThemeState>()(
     persist(
         (set, get) => {
-            const initialDark = getInitialThemeState();
-
             return {
-                theme: initialDark ? darkTheme : lightTheme,
-                isDark: initialDark,
+                isDark: getInitialThemeState(),
                 isHydrated: false,
-                toggleTheme: () => {
-                    const newIsDark = !get().isDark;
-                    set({
-                        isDark: newIsDark,
-                        theme: newIsDark ? darkTheme : lightTheme,
-                    });
-                },
+                toggleTheme: () => set({isDark: !get().isDark}),
                 setHydrated: () => set({isHydrated: true}),
             };
         },
@@ -86,7 +77,7 @@ export const useThemeStore = create<ThemeState>()(
             partialize: (state) => ({isDark: state.isDark}),
             onRehydrateStorage: () => (state) => {
                 if (state) {
-                    state.theme = state.isDark ? darkTheme : lightTheme;
+                    // Deferred: on web the storage is sync, so this runs before the store is assigned
                     setTimeout(() => {
                         state.setHydrated();
                     }, 0)
@@ -95,4 +86,7 @@ export const useThemeStore = create<ThemeState>()(
         }
     )
 );
+
+// Derived instead of stored, so it can never get out of sync with isDark
+export const useTheme = (): CustomMD3Theme => useThemeStore((s) => (s.isDark ? darkTheme : lightTheme));
 

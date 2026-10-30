@@ -1,10 +1,10 @@
 import React from "react";
 import {Stack} from "expo-router";
-import {useThemeStore} from "@/src/stores";
+import {useTheme} from "@/src/stores";
 
 
 export default function CustomStack() {
-    const theme = useThemeStore((s) => s.theme);
+    const theme = useTheme();
     return (
         <Stack
             screenOptions={{
