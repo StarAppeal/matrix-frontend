@@ -158,24 +158,6 @@ class RestService {
         )
     }
 
-    async sendPayloadToSocket(userId: string, payload: object): Promise<any> {
-        return this.request(
-            'POST',
-            '/websocket/send-message',
-            {users: [userId], payload},
-            {'Content-Type': 'application/json'}
-        );
-    }
-
-    async broadcast(payload: object): Promise<any> {
-        return this.request(
-            'POST',
-            '/websocket/broadcast',
-            {payload},
-            {'Content-Type': 'application/json'}
-        );
-    }
-
     async login(username: string, password: string, stayLoggedIn?: boolean): Promise<ApiResponse<{ message?: string, token?: string }>> {
         return this.request<ApiResponse<{ message?: string, token?: string }>>(
             "POST",
