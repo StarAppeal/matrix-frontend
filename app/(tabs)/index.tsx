@@ -6,6 +6,7 @@ import { useAuth } from "@/src/stores/authStore";
 import Screen from "@/src/components/Screen";
 import SwitchRow from "@/src/components/SwitchRow";
 import Card from "@/src/components/Card";
+import Banner from "@/src/components/Banner";
 import { useMatrixStore } from "@/src/stores";
 import { Device, restService } from "@/src/services/RestService";
 import ThemedButton from "@/src/components/themed/ThemedButton";
@@ -28,6 +29,7 @@ export default function HomeScreen() {
 
     // undefined = still loading, null = no device paired
     const [device, setDevice] = useState<Device | null | undefined>(undefined);
+    const [loadError, setLoadError] = useState("");
 
     useEffect(() => {
         if (!isFocused) return;
@@ -35,16 +37,23 @@ export default function HomeScreen() {
         let cancelled = false;
         restService.getDevices()
             .then((res) => {
-                if (!cancelled) setDevice(res.ok ? res.data[0] ?? null : null);
+                if (cancelled) return;
+                if (res.ok) {
+                    setDevice(res.data[0] ?? null);
+                    setLoadError("");
+                } else {
+                    // Keep the last known device: a failed request is not the same as "no device"
+                    setLoadError(t('devices.loadError'));
+                }
             })
             .catch((e) => {
                 console.error("Failed to load devices", e);
-                if (!cancelled) setDevice(null);
+                if (!cancelled) setLoadError(t('common.connectionError'));
             });
         return () => {
             cancelled = true;
         };
-    }, [isFocused]);
+    }, [isFocused, t]);
 
     const handleIdleToggle = async (val: boolean) => {
         setIsSaving(true);
@@ -96,19 +105,23 @@ export default function HomeScreen() {
                 />
             ) : (
                 <Card>
-                    <View className="flex-row items-center gap-3">
-                        <View
-                            className={`w-2.5 h-2.5 rounded-full ${device?.online ? 'bg-success dark:bg-success-dark' : 'bg-outlineStrong dark:bg-outlineStrong-dark'}`}
-                        />
-                        <Text className="flex-1 text-sm font-medium text-onSurface dark:text-onSurface-dark" numberOfLines={1}>
-                            {device?.name ?? t('common.loading')}
-                        </Text>
-                        {device ? (
-                            <Text className="text-xs font-mono text-muted dark:text-muted-dark">
-                                {device.online ? t('devices.online') : t('devices.offline')}
+                    {loadError ? (
+                        <Banner message={loadError} />
+                    ) : (
+                        <View className="flex-row items-center gap-3">
+                            <View
+                                className={`w-2.5 h-2.5 rounded-full ${device?.online ? 'bg-success dark:bg-success-dark' : 'bg-outlineStrong dark:bg-outlineStrong-dark'}`}
+                            />
+                            <Text className="flex-1 text-sm font-medium text-onSurface dark:text-onSurface-dark" numberOfLines={1}>
+                                {device?.name ?? t('common.loading')}
                             </Text>
-                        ) : null}
-                    </View>
+                            {device ? (
+                                <Text className="text-xs font-mono text-muted dark:text-muted-dark">
+                                    {device.online ? t('devices.online') : t('devices.offline')}
+                                </Text>
+                            ) : null}
+                        </View>
+                    )}
 
                     <View className="h-px bg-outline dark:bg-outline-dark" />
 
