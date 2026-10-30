@@ -1,5 +1,5 @@
 import React, { ReactNode } from "react";
-import { Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -10,10 +10,8 @@ import Banner from "@/src/components/Banner";
 import Card from "@/src/components/Card";
 import MatrixPreview, { AdditionalInitialPayload } from "@/src/components/MatrixPreview";
 import { useColors } from "@/src/hooks/useColors";
+import { useIsWide } from "@/src/hooks/useIsWide";
 import { MatrixState } from "@/src/model/User";
-
-// Same breakpoint as Tailwind's `md`
-const WIDE_BREAKPOINT = 768;
 
 interface ModeScreenLayoutProps {
     mode: MatrixState['global']['mode'];
@@ -41,8 +39,7 @@ export default function ModeScreenLayout({
     const { colors } = useColors();
     const { t } = useTranslation();
     const router = useRouter();
-    const { width } = useWindowDimensions();
-    const isWide = width >= WIDE_BREAKPOINT;
+    const isWide = useIsWide();
 
     // Opened directly via URL there is nothing to go back to
     const goBack = () => (router.canGoBack() ? router.back() : router.replace("/modes"));

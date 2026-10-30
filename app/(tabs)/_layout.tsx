@@ -1,18 +1,19 @@
 import {Tabs} from 'expo-router';
 import React from "react";
-import {Platform, useWindowDimensions} from "react-native";
+import {Platform} from "react-native";
 import {Feather} from "@expo/vector-icons";
 import {useTheme} from "@/src/stores";
 import AuthenticatedWrapper from "@/src/components/AuthenticatedWrapper";
 import SideNav from "@/src/components/SideNav";
+import {useIsWide} from "@/src/hooks/useIsWide";
 import { useTranslation } from "react-i18next";
 
 
 export default function TabLayout() {
     const theme = useTheme();
     const {t} = useTranslation();
-    // Desktop gets a sidebar instead of a bottom bar (same breakpoint as Tailwind's `md`)
-    const isWide = useWindowDimensions().width >= 768;
+    // Desktop gets a sidebar instead of a bottom bar
+    const isWide = useIsWide();
 
     return (
         <AuthenticatedWrapper>
