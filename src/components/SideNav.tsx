@@ -17,7 +17,8 @@ export default function SideNav({ state, descriptors, emitter, navigateToTab }: 
 
     return (
         <View className="w-64 h-full px-3 pt-6 pb-4 gap-1 bg-surface dark:bg-surface-dark border-r border-outline dark:border-outline-dark">
-            <View className="px-3 pb-8">
+            {/* Narrower inset than the items: the wordmark is 215px wide, px-3 would leave only 208px */}
+            <View className="px-1 pb-8">
                 <PixelWordmark pixel={3} showUnlit={false} />
             </View>
 

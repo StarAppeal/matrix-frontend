@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import {View} from "react-native";
+import {View, useWindowDimensions} from "react-native";
 
 import ThemedBackground from "../src/components/themed/ThemedBackground";
 import PixelWordmark from "@/src/components/PixelWordmark";
@@ -27,6 +27,8 @@ export default function LoginScreen() {
     const [stayLoggedIn, setStayLoggedIn] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [missingFields, setMissingFields] = useState(false);
+    // At 5px the wordmark is 323px wide and overflows phones narrower than ~360px
+    const wordmarkPixel = useWindowDimensions().width < 400 ? 4 : 5;
 
     useEffect(() => {
         if (isAuthenticated) {
@@ -56,7 +58,7 @@ export default function LoginScreen() {
 
             <View className="flex-1 justify-center w-full max-w-sm self-center px-4 py-8">
                 <View className="items-center mb-10">
-                    <PixelWordmark pixel={5} accessibilityLabel={t('login.title')} />
+                    <PixelWordmark pixel={wordmarkPixel} accessibilityLabel={t('login.title')} />
                 </View>
 
                 <View className="bg-surface dark:bg-surface-dark rounded-xl p-6 border border-outline dark:border-outline-dark">
