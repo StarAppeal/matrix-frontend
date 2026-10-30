@@ -22,7 +22,7 @@ export default function ImageScreen() {
     const [actionError, setActionError] = useState<string | null>(null);
     const {colors} =useColors();
 
-    const updateImageConfig = useMatrixStore((s) => s.updateImageConfig);
+    const updateModeConfig = useMatrixStore((s) => s.updateModeConfig);
 
     const fetchStoredFiles = async () => {
         setLoadingFiles(true);
@@ -73,7 +73,7 @@ export default function ImageScreen() {
             const response = await restService.getFileUrl(objectKey, "matrix64");
 
             if (response.ok && response.data.url) {
-                updateImageConfig({
+                updateModeConfig('image', {
                     s3_key: objectKey,
                     image_url: response.data.url
                 });
@@ -128,7 +128,7 @@ export default function ImageScreen() {
     }, [imageConfig.s3_key, imageConfig.fit]);
 
     const handleFitChange = (fit: ImageFitMode) => {
-        updateImageConfig({ fit });
+        updateModeConfig('image', { fit });
     };
 
     return (

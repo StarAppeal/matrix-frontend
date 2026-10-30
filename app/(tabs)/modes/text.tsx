@@ -12,10 +12,10 @@ type TextProps = MatrixState['text'];
 export default function TextScreen() {
     const {t} = useTranslation();
     const textConfig = useMatrixStore((s) => s.matrixState.text);
-    const updateTextConfig = useMatrixStore((s) => s.updateTextConfig);
+    const updateModeConfig = useMatrixStore((s) => s.updateModeConfig);
 
     const updateTextProp = (prop: Partial<TextProps>) => {
-        updateTextConfig(prop);
+        updateModeConfig('text', prop);
     };
 
     return (

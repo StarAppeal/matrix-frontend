@@ -10,7 +10,7 @@ export default function MusicScreen() {
     const {t} = useTranslation();
     const authenticatedUser = useAuth((s) => s.authenticatedUser);
     const musicConfig = useMatrixStore((s) => s.matrixState.music);
-    const updateMusicConfig = useMatrixStore((s) => s.updateMusicConfig);
+    const updateModeConfig = useMatrixStore((s) => s.updateModeConfig);
     const hasLastFm = !!authenticatedUser?.lastFmUsername;
 
     const mockMusicData = useMemo(() => [{
@@ -51,7 +51,7 @@ export default function MusicScreen() {
                 label={t('modes.musicScreen.fullscreen')}
                 description={t('modes.musicScreen.fullscreenDescription')}
                 value={musicConfig.fullscreen}
-                onValueChange={(fullscreen) => updateMusicConfig({fullscreen})}
+                onValueChange={(fullscreen) => updateModeConfig('music', {fullscreen})}
             />
         </ModeScreenLayout>
     );

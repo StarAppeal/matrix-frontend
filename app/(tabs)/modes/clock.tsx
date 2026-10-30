@@ -34,7 +34,7 @@ export default function ClockScreen() {
     const {t} = useTranslation();
     const authenticatedUser = useAuth((s) => s.authenticatedUser);
     const clockConfig = useMatrixStore((s) => s.matrixState.clock);
-    const updateClockConfig = useMatrixStore((s) => s.updateClockConfig);
+    const updateModeConfig = useMatrixStore((s) => s.updateModeConfig);
 
     const combinedMemoPayload: AdditionalInitialPayload[] = useMemo(() => [
         {
@@ -59,7 +59,7 @@ export default function ClockScreen() {
                     {t('modes.clockScreen.clockColor')}
                 </Text>
                 <ColorSelector
-                    onSelect={(color) => updateClockConfig({color})}
+                    onSelect={(color) => updateModeConfig('clock', {color})}
                     defaultColor={clockConfig.color}
                 />
             </View>

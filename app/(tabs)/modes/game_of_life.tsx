@@ -9,7 +9,7 @@ import {useTranslation} from "react-i18next";
 export default function GameOfLifeScreen() {
     const {t} = useTranslation();
     const golConfig = useMatrixStore((s) => s.matrixState.game_of_life);
-    const updateGolConfig = useMatrixStore((s) => s.updateGameOfLifeConfig);
+    const updateModeConfig = useMatrixStore((s) => s.updateModeConfig);
 
     return (
         <ModeScreenLayout
@@ -26,7 +26,7 @@ export default function GameOfLifeScreen() {
                 </Text>
                 <ThemedSegmentedButtons
                     value={golConfig.cell_size.toString()}
-                    onValueChange={(val) => updateGolConfig({cell_size: parseInt(val, 10)})}
+                    onValueChange={(val) => updateModeConfig('game_of_life', {cell_size: parseInt(val, 10)})}
                     options={{
                         '1': t('modes.golScreen.1px'),
                         '2': t('modes.golScreen.2px'),
@@ -42,7 +42,7 @@ export default function GameOfLifeScreen() {
                 </Text>
                 <ThemedSegmentedButtons
                     value={golConfig.speed.toString()}
-                    onValueChange={(val) => updateGolConfig({speed: parseInt(val, 10)})}
+                    onValueChange={(val) => updateModeConfig('game_of_life', {speed: parseInt(val, 10)})}
                     options={{
                         '2': t('modes.golScreen.slow'),
                         '10': t('modes.golScreen.normal'),
@@ -57,7 +57,7 @@ export default function GameOfLifeScreen() {
                     {t('modes.golScreen.cellColor')}
                 </Text>
                 <ColorSelector
-                    onSelect={(color) => updateGolConfig({color})}
+                    onSelect={(color) => updateModeConfig('game_of_life', {color})}
                     defaultColor={golConfig.color}
                 />
             </View>
