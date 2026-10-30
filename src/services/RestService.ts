@@ -40,6 +40,16 @@ export interface TamagotchiResponse {
     status: string,
 }
 
+export interface Device {
+    id: string;
+    name: string;
+    hardwareId?: string;
+    online: boolean;
+    lastSeenAt?: string;
+    firmwareVersion?: string;
+    pairedAt?: string;
+}
+
 // Token provider function type - will be set from authStore
 type TokenProvider = () => string | null;
 // Kept in an object: on web the only read is dead-code eliminated, and the minifier then drops a bare
@@ -280,6 +290,39 @@ class RestService {
 
     async reviveTamagotchi() : Promise<ApiResponse<TamagotchiResponse>> {
         return this.request("POST", "/tamagotchi/revive");
+    }
+
+    async getDevices(): Promise<ApiResponse<Device[]>> {
+        return this.request<ApiResponse<Device[]>>('GET', '/devices');
+    }
+
+    async pairDevice(code: string, name?: string): Promise<ApiResponse<Device>> {
+        return this.request<ApiResponse<Device>>(
+            'POST',
+            '/devices',
+            {code, ...(name ? {name} : {})},
+            {'Content-Type': 'application/json'}
+        );
+    }
+
+    async renameDevice(id: string, name: string): Promise<ApiResponse<Device>> {
+        return this.request<ApiResponse<Device>>(
+            'PATCH',
+            `/devices/${encodeURIComponent(id)}`,
+            {name},
+            {'Content-Type': 'application/json'}
+        );
+    }
+
+    async removeDevice(id: string): Promise<ApiResponse<{ removed: boolean }>> {
+        return this.request<ApiResponse<{ removed: boolean }>>('DELETE', `/devices/${encodeURIComponent(id)}`);
+    }
+
+    async resetDeviceWifi(id: string): Promise<ApiResponse<{ requested: boolean }>> {
+        return this.request<ApiResponse<{ requested: boolean }>>(
+            'POST',
+            `/devices/${encodeURIComponent(id)}/wifi-reset`
+        );
     }
 
     private async request<T>(method: Method, url: string, data?: any, headers?: any): Promise<T> {
