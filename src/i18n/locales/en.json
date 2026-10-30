@@ -158,6 +158,7 @@
     "appearance": {
       "title": "Appearance",
       "darkMode": "Dark theme",
+      "lightMode": "Light theme",
       "language": "Language"
     },
     "account": {

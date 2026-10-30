@@ -106,7 +106,8 @@ export default function LoginScreen() {
                 <View className="items-center mt-8">
                     <IconButton
                         icon={isDark ? "sun" : "moon"}
-                        label={t('settings.appearance.darkMode')}
+                        // Names the theme the button switches to, matching the icon
+                        label={isDark ? t('settings.appearance.lightMode') : t('settings.appearance.darkMode')}
                         onPress={toggleTheme}
                     />
                 </View>

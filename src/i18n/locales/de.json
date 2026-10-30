@@ -158,6 +158,7 @@
     "appearance": {
       "title": "Erscheinungsbild",
       "darkMode": "Dunkles Design",
+      "lightMode": "Helles Design",
       "language": "Sprache"
     },
     "account": {
