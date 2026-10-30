@@ -8,10 +8,14 @@ import {useMatrixStore} from "@/src/stores";
 import CustomImagePicker from "@/src/components/ImagePicker";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import CustomModal from "@/src/components/themed/CustomModal";
+import ErrorMessage from "@/src/components/ErrorMessage";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
 import {ImageFitMode} from "@/src/model/User";
 import {useTranslation} from "react-i18next";
+
+// Must match the backend upload limit (multer fileSize)
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 export default function ImageScreen() {
     const {t, i18n} = useTranslation();
@@ -51,14 +55,21 @@ export default function ImageScreen() {
                     selectedAsset.file as Blob :
                     await fetch(selectedAsset.uri).then(r => r.blob());
 
+                if (fileBlob.size > MAX_UPLOAD_BYTES) {
+                    setActionError(t('modes.imageScreen.fileTooLarge'));
+                    return;
+                }
+
                 const fileName = selectedAsset.fileName || 'upload.jpg';
                 formData.append('image', fileBlob, fileName);
 
                 const response = await restService.uploadFile(formData);
                 if (response.ok) {
                     fetchStoredFiles();
+                } else if (response.data.status === 413) {
+                    setActionError(t('modes.imageScreen.fileTooLarge'));
                 } else {
-                    setActionError(response.data?.message || t('common.error'));
+                    setActionError(response.data.message || t('common.error'));
                 }
             } catch (error) {
                 console.error("Error uploading:", error);
@@ -159,11 +170,7 @@ export default function ImageScreen() {
                 </View>
             )}
 
-            {actionError && (
-                <Text className="text-sm text-error dark:text-error-dark text-center mt-2">
-                    {actionError}
-                </Text>
-            )}
+            {actionError && <ErrorMessage message={actionError} className="mt-2"/>}
 
             <View className="mt-4">
                 <Text className="text-sm font-medium text-onSurface dark:text-onSurface-dark mb-2">

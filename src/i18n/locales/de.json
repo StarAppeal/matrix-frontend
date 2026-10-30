@@ -80,7 +80,8 @@
       "deleteConfirmDescription": "Diese Aktion kann nicht rückgängig gemacht werden.",
       "pickImage": "Bild auswählen",
       "useOnMatrix": "Auf der Matrix anzeigen",
-      "viewFile": "Datei öffnen"
+      "viewFile": "Datei öffnen",
+      "fileTooLarge": "Die Datei ist zu groß (max. 10 MB)."
     },
     "musicScreen": {
       "title": "Musik Modus",
@@ -141,7 +142,8 @@
     "stayLoggedIn": "Angemeldet bleiben",
     "stayLoggedInDescription": "Du wirst nicht automatisch ausgeloggt",
     "submit": "Anmelden",
-    "failed": "Anmeldung fehlgeschlagen. Bitte versuche es erneut."
+    "failed": "Anmeldung fehlgeschlagen. Bitte versuche es erneut.",
+    "fillAllFields": "Bitte Benutzername und Passwort eingeben."
   },
   "home": {
     "subtitle": "Zentrale Steuerung",

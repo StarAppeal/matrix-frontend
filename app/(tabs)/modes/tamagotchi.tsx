@@ -4,6 +4,7 @@ import {useIsFocused} from "expo-router";
 import {restService} from "@/src/services/RestService";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedButton from "@/src/components/themed/ThemedButton";
+import ErrorMessage from "@/src/components/ErrorMessage";
 import {useTranslation} from "react-i18next";
 
 interface TamoStats {
@@ -73,7 +74,7 @@ export default function TamagotchiScreen() {
             if (res?.ok && res.data) {
                 setStats(res.data);
             } else {
-                setActionError(t('common.error'));
+                setActionError((res && !res.ok && res.data.message) || t('common.error'));
             }
         } catch (e) {
             console.error(`Tamagotchi action "${action}" failed`, e);
@@ -147,11 +148,7 @@ export default function TamagotchiScreen() {
                 </View>
             </View>
 
-            {actionError && (
-                <Text className="text-sm text-error dark:text-error-dark text-center mt-2">
-                    {actionError}
-                </Text>
-            )}
+            {actionError && <ErrorMessage message={actionError} className="mt-4"/>}
 
             {isDead && (
                 <>

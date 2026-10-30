@@ -80,7 +80,8 @@
       "deleteConfirmDescription": "This action cannot be undone.",
       "pickImage": "Select image",
       "useOnMatrix": "Show on matrix",
-      "viewFile": "Open file"
+      "viewFile": "Open file",
+      "fileTooLarge": "The file is too large (max. 10 MB)."
     },
     "musicScreen": {
       "title": "Music Mode",
@@ -141,7 +142,8 @@
     "stayLoggedIn": "Stay logged in",
     "stayLoggedInDescription": "You won't be logged out automatically",
     "submit": "Sign in",
-    "failed": "Login failed. Please try again."
+    "failed": "Login failed. Please try again.",
+    "fillAllFields": "Please enter username and password."
   },
   "home": {
     "subtitle": "Central Control",

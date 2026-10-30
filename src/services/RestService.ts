@@ -6,10 +6,9 @@ const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 export interface ApiError {
     message: string;
-    details?: {
-        field?: string;
-        code?: string;
-    };
+    // Shape depends on the endpoint, e.g. {field, code} for login or string[] for validation errors
+    details?: unknown;
+    status?: number;
 }
 
 export type ApiResponse<T> =
@@ -311,7 +310,16 @@ class RestService {
                     validateStatus: (status) => status >= 200 && status < 500,
                 }
             );
-            return response.data;
+            if (response.status < 400) {
+                return response.data;
+            }
+            // Attach the status; proxies (e.g. nginx 413) answer with HTML instead of the API envelope
+            const body = response.data as { data?: Partial<ApiError> } | string;
+            const apiError = typeof body === 'object' && body?.data ? body.data : {};
+            return {
+                ok: false,
+                data: {message: apiError.message ?? '', details: apiError.details, status: response.status},
+            } as T;
         } catch (error) {
             // Silently throw connection errors to avoid log spam
             throw error;

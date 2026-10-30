@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import {Text, View} from "react-native";
+import {View} from "react-native";
 
 import ThemedBackground from "../src/components/themed/ThemedBackground";
 import Logo from "../src/components/Logo";
@@ -13,6 +13,7 @@ import {useTranslation} from "react-i18next";
 import ThemeToggleButton from "@/src/components/ThemeToggleButton";
 import PasswordInput from "@/src/components/PasswordInput";
 import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
+import ErrorMessage from "@/src/components/ErrorMessage";
 import {useShallow} from "zustand/react/shallow";
 
 export default function LoginScreen() {
@@ -23,6 +24,7 @@ export default function LoginScreen() {
     const [password, setPassword] = useState("");
     const [stayLoggedIn, setStayLoggedIn] = useState(false);
     const [submitting, setSubmitting] = useState(false);
+    const [missingFields, setMissingFields] = useState(false);
 
     useEffect(() => {
         if (isAuthenticated) {
@@ -32,6 +34,11 @@ export default function LoginScreen() {
 
     const onLoginPressed = async () => {
         if (submitting) return;
+        if (!username.trim() || !password) {
+            setMissingFields(true);
+            return;
+        }
+        setMissingFields(false);
         setSubmitting(true);
         try {
             await login(username, password, stayLoggedIn);
@@ -81,10 +88,10 @@ export default function LoginScreen() {
                         onValueChange={setStayLoggedIn}
                     />
 
-                    {error && !isFieldError && (
-                        <Text className="text-sm text-error dark:text-error-dark text-center mt-2">
-                            {error.message || t('login.failed')}
-                        </Text>
+                    {missingFields ? (
+                        <ErrorMessage message={t('login.fillAllFields')} className="mt-2"/>
+                    ) : error && !isFieldError && (
+                        <ErrorMessage message={error.message || t('login.failed')} className="mt-2"/>
                     )}
 
                     <ThemedButton

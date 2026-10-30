@@ -105,10 +105,11 @@ export const useAuthStore = create<AuthState>()(
                     const response = await restService.login(username, password, stayLoggedIn);
 
                     if (!response.ok) {
-                        console.error("Login failed:", response.data);
+                        // Expected for wrong credentials, so no console.error (it pops up the dev LogBox)
+                        const details = response.data.details as { field?: string } | undefined;
                         set({
                             error: {
-                                field: response.data.details?.field ?? 'general',
+                                field: details?.field ?? 'general',
                                 message: response.data.message ?? '',
                             },
                             isAuthenticated: false,
