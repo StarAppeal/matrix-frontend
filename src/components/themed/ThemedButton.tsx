@@ -1,6 +1,7 @@
 import React from "react";
 import { Button as PaperButton } from "react-native-paper";
-import { IconSource } from "react-native-paper/src/components/Icon";
+
+type IconSource = React.ComponentProps<typeof PaperButton>["icon"];
 
 type Props = {
     mode: "text" | "outlined" | "contained" | "elevated" | "contained-tonal";

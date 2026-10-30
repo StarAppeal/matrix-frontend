@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import { View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import ImageViewer from "@/src/components/ImageViewer";
-import {ImagePickerSuccessResult} from "expo-image-picker/src/ImagePicker.types";
+import type {ImagePickerSuccessResult} from "expo-image-picker";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 
 export interface Props {
