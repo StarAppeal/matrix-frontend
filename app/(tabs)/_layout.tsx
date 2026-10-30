@@ -1,27 +1,36 @@
 import {Tabs} from 'expo-router';
 import React from "react";
+import {Platform, useWindowDimensions} from "react-native";
 import {Feather} from "@expo/vector-icons";
 import {useTheme} from "@/src/stores";
 import AuthenticatedWrapper from "@/src/components/AuthenticatedWrapper";
+import SideNav from "@/src/components/SideNav";
 import { useTranslation } from "react-i18next";
 
 
 export default function TabLayout() {
     const theme = useTheme();
     const {t} = useTranslation();
+    // Desktop gets a sidebar instead of a bottom bar (same breakpoint as Tailwind's `md`)
+    const isWide = useWindowDimensions().width >= 768;
 
     return (
         <AuthenticatedWrapper>
             <Tabs
+                tabBar={isWide ? (props) => <SideNav {...props}/> : undefined}
                 screenOptions={{
                     // Screens render their own title (Screen / ModeScreenLayout)
                     headerShown: false,
                     tabBarActiveTintColor: theme.colors.primary,
                     tabBarInactiveTintColor: theme.colors.onSurfaceVariant,
+                    tabBarPosition: isWide ? 'left' : 'bottom',
+                    tabBarLabelStyle: {fontSize: 11, fontWeight: '600'},
                     tabBarStyle: {
                         backgroundColor: theme.colors.surface,
                         borderTopColor: theme.colors.outlineVariant,
                         elevation: 0,
+                        // Web has no safe-area inset here, and the default height clips the labels
+                        ...(Platform.OS === 'web' ? {height: 64, paddingTop: 4, paddingBottom: 4} : null),
                     },
                 }}
             >

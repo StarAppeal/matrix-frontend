@@ -1,5 +1,5 @@
 import React from "react";
-import {View, Text, TouchableOpacity} from "react-native";
+import {View, Text, Pressable} from "react-native";
 import {Feather} from "@expo/vector-icons";
 import {useRouter} from "expo-router";
 import Screen from "@/src/components/Screen";
@@ -45,13 +45,14 @@ export default function ModesDashboardScreen() {
     const {colors} = useColors();
 
     return (
-        <Screen title={t('modes.dashboard.title')}>
-            <View>
+        <Screen title={t('modes.dashboard.title')} width="wide">
+            <View className="gap-3 md:flex-row md:flex-wrap">
                 {AVAILABLE_MODES.map((mode) => (
-                    <TouchableOpacity
+                    <Pressable
                         key={mode.id}
                         onPress={() => router.push(mode.path as any)}
-                        className="flex-row items-center bg-surface dark:bg-surface-dark rounded-xl p-4 mb-3 border border-outline dark:border-outline-dark"
+                        accessibilityRole="link"
+                        className="flex-row items-center bg-surface dark:bg-surface-dark rounded-xl p-4 border border-outline dark:border-outline-dark md:w-[calc(50%_-_6px)] lg:w-[calc(33.333%_-_8px)] hover:border-outlineStrong dark:hover:border-outlineStrong-dark active:opacity-80"
                     >
                         <View className="w-11 h-11 rounded-lg bg-surfaceVariant dark:bg-surfaceVariant-dark items-center justify-center mr-4">
                             <Feather name={mode.icon as any} size={20} color={colors.accent}/>
@@ -67,7 +68,7 @@ export default function ModesDashboardScreen() {
                         </View>
 
                         <Feather name="chevron-right" size={20} color={colors.muted}/>
-                    </TouchableOpacity>
+                    </Pressable>
                 ))}
             </View>
         </Screen>
