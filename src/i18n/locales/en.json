@@ -5,9 +5,7 @@
     "save": "Save",
     "cancel": "Cancel",
     "delete": "Delete",
-    "back": "Back",
     "close": "Close",
-    "unknown": "Unknown",
     "yesDelete": "Yes, delete",
     "confirm": "Confirm",
     "sendToMatrix": "Send to Matrix",
@@ -15,8 +13,7 @@
     "saved": "Saved",
     "saveError": "Save failed",
     "connectionError": "Connection error",
-    "selectColor": "Pick color",
-    "settings": "Settings"
+    "selectColor": "Pick color"
   },
   "tabs": {
     "home": "Home",
@@ -121,8 +118,6 @@
     }
   },
   "login": {
-    "alreadyLoggedIn": "You are already logged in.",
-    "logout": "Sign out",
     "title": "LED Matrix",
     "username": "Username",
     "password": "Password",
