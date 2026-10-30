@@ -9,7 +9,7 @@ export default function ImageViewer({ imgSource, className }: Props) {
     return (
         <Image
             source={imgSource}
-            className={`w-80 h-[440px] rounded-2xl ${className || ''}`}
+            className={`w-80 h-[440px] rounded-xl ${className || ''}`}
         />
     );
 }

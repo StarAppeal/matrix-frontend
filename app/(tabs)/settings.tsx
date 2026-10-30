@@ -11,6 +11,7 @@ import ThemedButton from "@/src/components/themed/ThemedButton";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import {useShallow} from "zustand/react/shallow";
+import { useColors } from "@/src/hooks/useColors";
 
 export default function SettingsScreen() {
     const { authenticatedUser, logout, refreshUser } = useAuth(useShallow((s) => ({
@@ -20,6 +21,7 @@ export default function SettingsScreen() {
     })));
     const router = useRouter();
     const { t } = useTranslation();
+    const { colors } = useColors();
 
     const [locationQuery, setLocationQuery] = useState("");
     const[locationResults, setLocationResults] = useState<LocationResult[]>([]);
@@ -105,7 +107,7 @@ export default function SettingsScreen() {
                     {t('settings.title')}
                 </ThemedHeader>
 
-                <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5">
+                <View className="bg-surface dark:bg-surface-dark rounded-xl p-5">
                     <View className="flex-row items-center justify-between">
                         <View>
                             <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-1">
@@ -117,14 +119,14 @@ export default function SettingsScreen() {
                         </View>
                         <Pressable
                             onPress={() => setIsLocationModalVisible(true)}
-                            className="px-3 py-2 rounded-lg bg-primary/10 border border-primary/30"
+                            className="px-3 py-2 rounded-lg border border-outlineStrong dark:border-outlineStrong-dark"
                         >
-                            <Text className="text-primary font-semibold">{t('settings.location.edit')}</Text>
+                            <Text className="text-accent dark:text-accent-dark font-semibold">{t('settings.location.edit')}</Text>
                         </Pressable>
                     </View>
                 </View>
 
-                <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5">
+                <View className="bg-surface dark:bg-surface-dark rounded-xl p-5">
                     <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-4">
                         {t('settings.appearance.title')}
                     </Text>
@@ -136,7 +138,7 @@ export default function SettingsScreen() {
                     </View>
                 </View>
 
-                <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5">
+                <View className="bg-surface dark:bg-surface-dark rounded-xl p-5">
                     <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-4">
                         {t('settings.account.title')}
                     </Text>
@@ -145,7 +147,7 @@ export default function SettingsScreen() {
                     </View>
                 </View>
 
-                <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5">
+                <View className="bg-surface dark:bg-surface-dark rounded-xl p-5">
                     <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-4">
                         {t('settings.lastFm.title')}
                     </Text>
@@ -154,7 +156,7 @@ export default function SettingsScreen() {
                         {authenticatedUser?.lastFmUsername ? (
                             <View>
                                 <Text className="text-sm text-onSurface dark:text-onSurface-dark mb-3">
-                                    {t('settings.lastFm.connectedAs')} <Text className="font-bold text-primary">{authenticatedUser.lastFmUsername}</Text>
+                                    {t('settings.lastFm.connectedAs')} <Text className="font-semibold text-accent dark:text-accent-dark">{authenticatedUser.lastFmUsername}</Text>
                                 </Text>
                                 <ThemedButton
                                     mode="outlined"
@@ -170,9 +172,9 @@ export default function SettingsScreen() {
                                 </Text>
 
                                 <TextInput
-                                    className="bg-background dark:bg-background-dark text-onSurface dark:text-onSurface-dark border border-outline/30 dark:border-outline-dark/30 rounded-lg px-3 py-2 mb-2"
+                                    className="bg-surface dark:bg-surface-dark text-onSurface dark:text-onSurface-dark border border-outlineStrong dark:border-outlineStrong-dark rounded-lg px-3 py-2 mb-2"
                                     placeholder={t('settings.lastFm.placeholder')}
-                                    placeholderTextColor="#888"
+                                    placeholderTextColor={colors.muted}
                                     value={lastFmInput}
                                     onChangeText={(text) => {
                                         setLastFmInput(text);
@@ -183,7 +185,7 @@ export default function SettingsScreen() {
                                 />
 
                                 {lastFmError ? (
-                                    <Text className="text-red-500 text-xs mb-2">{lastFmError}</Text>
+                                    <Text className="text-error dark:text-error-dark text-xs mb-2">{lastFmError}</Text>
                                 ) : null}
 
                                 <ThemedButton
@@ -213,20 +215,20 @@ export default function SettingsScreen() {
                     isVisible={isLocationModalVisible}
                     onClose={closeAndResetModal}
                 >
-                    <View className="p-4 rounded-2xl bg-surface dark:bg-surface-dark max-w-md w-full self-center">
+                    <View className="p-4 rounded-xl bg-surface dark:bg-surface-dark max-w-md w-full self-center">
                         <View className="flex-row items-center justify-between mb-3">
                             <Text className="text-lg font-semibold text-onSurface dark:text-onSurface-dark">
                                 {t('settings.locationModal.title')}
                             </Text>
                             <Pressable onPress={closeAndResetModal}>
-                                <Text className="text-primary font-semibold">{t('common.close')}</Text>
+                                <Text className="text-accent dark:text-accent-dark font-semibold">{t('common.close')}</Text>
                             </Pressable>
                         </View>
 
                         <TextInput
-                            className="bg-background dark:bg-background-dark text-onSurface dark:text-onSurface-dark rounded-lg px-3 py-2 mb-3"
+                            className="bg-surface dark:bg-surface-dark text-onSurface dark:text-onSurface-dark border border-outlineStrong dark:border-outlineStrong-dark rounded-lg px-3 py-2 mb-3"
                             placeholder={t('settings.locationModal.searchPlaceholder')}
-                            placeholderTextColor="#888"
+                            placeholderTextColor={colors.muted}
                             value={locationQuery}
                             onChangeText={setLocationQuery}
                             onSubmitEditing={searchLocation}
@@ -259,7 +261,7 @@ export default function SettingsScreen() {
                         </ScrollView>
 
                         {locationResults.length > 0 && (
-                            <View className="mt-3 p-3 rounded-lg bg-background dark:bg-background-dark border border-outline/60 dark:border-outline-dark/60">
+                            <View className="mt-3 p-3 rounded-lg bg-surfaceVariant dark:bg-surfaceVariant-dark">
                                 <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-1">
                                     {t('settings.locationModal.details')}
                                 </Text>

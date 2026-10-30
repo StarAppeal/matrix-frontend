@@ -20,7 +20,8 @@ const ThemedTextInput = forwardRef<any, ThemedTextInputProps>(
                 <Input
                     underlineColor="transparent"
                     mode="outlined"
-                    className="rounded-xl bg-surface dark:bg-surface-dark"
+                    className="bg-surface dark:bg-surface-dark"
+                    outlineStyle={{ borderRadius: 8 }}
                     {...props}
                     ref={ref}
                 />

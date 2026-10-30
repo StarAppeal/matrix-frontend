@@ -55,7 +55,7 @@ export default function HomeScreen() {
                     {t('home.welcome', { name: authenticatedUser?.name ? `, ${authenticatedUser.name}` : '' })}
                 </ThemedHeader>
 
-                <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5 mt-6 border border-outline/10">
+                <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 mt-6 border border-outline dark:border-outline-dark">
                     <Text className="text-left mb-3 font-bold text-base text-onSurface dark:text-onSurface-dark">
                         {t('home.quickSettings')}
                     </Text>

@@ -70,10 +70,10 @@ export default function ModeScreenLayout({
 
                         <View className={`w-full ${hidePreview ? 'md:w-[60%]' : 'md:w-[55%]'}`}>
                             {children && (
-                                <View className="bg-surface dark:bg-surface-dark rounded-2xl p-6 shadow-sm border border-outline/10 gap-6">
+                                <View className="bg-surface dark:bg-surface-dark rounded-xl p-6 border border-outline dark:border-outline-dark gap-6">
                                     <View className="items-center mb-2">
-                                        <View className="w-16 h-16 rounded-full bg-primary/10 dark:bg-primary-light/10 items-center justify-center mb-3">
-                                            <Feather name={icon} size={32} color={colors.primary} />
+                                        <View className="w-16 h-16 rounded-full bg-accentContainer dark:bg-accentContainer-dark items-center justify-center mb-3">
+                                            <Feather name={icon} size={32} color={colors.accent} />
                                         </View>
                                         <Text className="text-base font-medium text-onSurface dark:text-onSurface-dark text-center">
                                             {settingsTitle ?? t('common.settings')}
@@ -84,7 +84,7 @@ export default function ModeScreenLayout({
                                             </Text>
                                         )}
                                         {warningText && (
-                                            <Text className="text-sm text-error dark:text-error-dark text-center mt-2">
+                                            <Text className="text-sm text-warning dark:text-warning-dark text-center mt-2">
                                                 {warningText}
                                             </Text>
                                         )}

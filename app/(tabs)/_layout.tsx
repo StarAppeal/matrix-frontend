@@ -17,16 +17,16 @@ export default function TabLayout() {
         <AuthenticatedWrapper>
             <Tabs
                 screenOptions={{
-                    headerStyle: {backgroundColor: theme.colors.primaryContainer},
-                    headerTitleStyle: {color: theme.colors.onPrimaryContainer},
+                    headerStyle: {backgroundColor: theme.colors.surface, borderBottomColor: theme.colors.outlineVariant},
+                    headerTitleStyle: {color: theme.colors.onSurface},
                     headerTitleContainerStyle: {paddingHorizontal: 16},
                     tabBarActiveTintColor: theme.colors.primary,
                     //sceneContainerStyle: { backgroundColor: theme.colors.background },
                     tabBarInactiveTintColor: theme.colors.onSurfaceVariant,
                     tabBarStyle: {
                         backgroundColor: theme.colors.surface,
-                        borderTopColor: theme.colors.outline,
-                        elevation: 4,
+                        borderTopColor: theme.colors.outlineVariant,
+                        elevation: 0,
                     },
                     headerRight: () => <LanguageSwitcher />,
                 }}

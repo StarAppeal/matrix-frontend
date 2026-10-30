@@ -48,7 +48,7 @@ export default function AddDeviceForm({ hasPairedDevice, onPaired, onCancel }: P
     };
 
     return (
-        <View className="p-6 rounded-2xl self-center w-full max-w-[400px] bg-surface dark:bg-surface-dark">
+        <View className="p-6 rounded-xl self-center w-full max-w-[400px] bg-surface dark:bg-surface-dark">
             <Text className="text-lg font-semibold mb-2 text-onSurface dark:text-onSurface-dark">
                 {t('devices.add.title')}
             </Text>

@@ -197,7 +197,7 @@ export default function ImageScreen() {
             </View>
 
             {showFiles && (
-                <View className="mt-2 border-t border-outline/10 pt-4">
+                <View className="mt-2 border-t border-outline dark:border-outline-dark pt-4">
                     <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-3">
                         {t('modes.imageScreen.storedFiles')}
                     </Text>
@@ -208,14 +208,14 @@ export default function ImageScreen() {
 
                     {!loadingFiles && files.length === 0 && (
                         <View
-                            className="items-center py-8 bg-background dark:bg-background-dark rounded-xl border border-outline/10">
+                            className="items-center py-8 bg-surfaceVariant dark:bg-surfaceVariant-dark rounded-lg">
                             <Text className="text-muted dark:text-muted-dark">{t('modes.imageScreen.noFiles')}</Text>
                         </View>
                     )}
 
                     {!loadingFiles && files.map((item) => (
                         <View key={item.key}
-                              className="p-4 my-1.5 rounded-xl bg-background dark:bg-background-dark border border-outline/30 shadow-sm relative">
+                              className="p-4 my-1.5 rounded-lg bg-surfaceVariant dark:bg-surfaceVariant-dark relative">
                             <View className="pr-36">
                                 <Text className="font-semibold text-onSurface dark:text-onSurface-dark mb-1"
                                       numberOfLines={1}>
@@ -229,30 +229,30 @@ export default function ImageScreen() {
 
                             <View className="flex-row absolute top-3 right-3 gap-2">
                                 <TouchableOpacity
-                                    className="w-10 h-10 rounded-xl justify-center items-center bg-green-500"
+                                    className="w-10 h-10 rounded-lg justify-center items-center bg-surface dark:bg-surface-dark border border-outline dark:border-outline-dark"
                                     onPress={() => selectImageForMatrix(item.key)}
                                     accessibilityRole="button"
                                     accessibilityLabel={t('modes.imageScreen.useOnMatrix')}
                                 >
-                                    <Feather name="check" size={20} color="white"/>
+                                    <Feather name="check" size={20} color={colors.accent}/>
                                 </TouchableOpacity>
 
                                 <TouchableOpacity
-                                    className="w-10 h-10 rounded-xl justify-center items-center bg-primary"
+                                    className="w-10 h-10 rounded-lg justify-center items-center bg-surface dark:bg-surface-dark border border-outline dark:border-outline-dark"
                                     onPress={() => viewFile(item.key)}
                                     accessibilityRole="button"
                                     accessibilityLabel={t('modes.imageScreen.viewFile')}
                                 >
-                                    <MaterialIcons name="visibility" size={20} color="white"/>
+                                    <MaterialIcons name="visibility" size={20} color={colors.onSurface}/>
                                 </TouchableOpacity>
 
                                 <TouchableOpacity
-                                    className="w-10 h-10 rounded-xl justify-center items-center bg-error"
+                                    className="w-10 h-10 rounded-lg justify-center items-center bg-surface dark:bg-surface-dark border border-outline dark:border-outline-dark"
                                     onPress={() => setDeletingFile(item.key)}
                                     accessibilityRole="button"
                                     accessibilityLabel={t('common.delete')}
                                 >
-                                    <MaterialIcons name="delete" size={20} color="white"/>
+                                    <MaterialIcons name="delete" size={20} color={colors.error}/>
                                 </TouchableOpacity>
                             </View>
                         </View>
@@ -264,7 +264,7 @@ export default function ImageScreen() {
                 isVisible={!!deletingFile}
                 onClose={() => setDeletingFile(null)}
             >
-                <View className="w-full max-w-sm self-center rounded-2xl bg-surface dark:bg-surface-dark p-6">
+                <View className="w-full max-w-sm self-center rounded-xl bg-surface dark:bg-surface-dark p-6">
                     <Text
                         className="text-lg font-semibold text-center text-onSurface dark:text-onSurface-dark mb-2">{t('modes.imageScreen.deleteConfirmTitle')}</Text>
                     <Text className="text-sm text-center text-muted dark:text-muted-dark mb-6">{t('modes.imageScreen.deleteConfirmDescription')}</Text>
@@ -274,7 +274,7 @@ export default function ImageScreen() {
                                 deleteFile(deletingFile);
                                 setDeletingFile(null);
                             }
-                        }} title={t('common.yesDelete')} mode="contained" className="bg-error"/>
+                        }} title={t('common.yesDelete')} mode="contained" destructive/>
                         <ThemedButton onPress={() => setDeletingFile(null)} title={t('common.cancel')} mode="outlined"/>
                     </View>
                 </View>

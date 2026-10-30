@@ -14,7 +14,7 @@ export default function ErrorMessage({ message, className }: Props) {
 
     return (
         <View
-            className={`flex-row items-center justify-center gap-2 p-3 rounded-xl bg-error/20 ${className || ''}`}
+            className={`flex-row items-center justify-center gap-2 p-3 rounded-xl bg-error/10 ${className || ''}`}
             accessibilityRole="alert"
         >
             <Feather name="alert-circle" size={16} color={colors.error} />

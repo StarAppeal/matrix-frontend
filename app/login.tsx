@@ -60,7 +60,7 @@ export default function LoginScreen() {
                     </ThemedHeader>
                 </View>
 
-                <View className="bg-surface dark:bg-surface-dark rounded-2xl p-6 gap-2">
+                <View className="bg-surface dark:bg-surface-dark rounded-xl p-6 gap-2">
                     <ThemedTextInput
                         label={t('login.username')}
                         returnKeyType="next"

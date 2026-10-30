@@ -69,7 +69,7 @@ export default function DevicesScreen() {
                     ) : null}
 
                     {devices?.length === 0 ? (
-                        <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5 border border-outline/10">
+                        <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark">
                             <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-2">
                                 {t('devices.empty.title')}
                             </Text>

@@ -19,7 +19,7 @@ export default function ConfirmDialog({ isVisible, title, description, confirmLa
 
     return (
         <CustomModal isVisible={isVisible} onClose={onCancel}>
-            <View className="w-full max-w-sm self-center rounded-2xl bg-surface dark:bg-surface-dark p-6">
+            <View className="w-full max-w-sm self-center rounded-xl bg-surface dark:bg-surface-dark p-6">
                 <Text className="text-lg font-semibold text-center text-onSurface dark:text-onSurface-dark mb-2">
                     {title}
                 </Text>
@@ -31,7 +31,7 @@ export default function ConfirmDialog({ isVisible, title, description, confirmLa
                         onPress={onConfirm}
                         title={confirmLabel}
                         mode="contained"
-                        className={destructive ? "bg-error" : undefined}
+                        destructive={destructive}
                     />
                     <ThemedButton onPress={onCancel} title={t('common.cancel')} mode="outlined" />
                 </View>

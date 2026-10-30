@@ -17,7 +17,7 @@ export default function Logo({ className, size = "medium" }: Props) {
         <View className={`items-center justify-center mb-4 ${className || ''}`}>
             <Image
                 source={require("../../assets/items/logo.png")}
-                className={`${sizeClasses[size]} rounded-3xl shadow-glow`}
+                className={`${sizeClasses[size]} rounded-xl`}
                 resizeMode="contain"
             />
         </View>

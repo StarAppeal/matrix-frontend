@@ -70,7 +70,7 @@ export default function DeviceCard({ device, onChanged }: Props) {
     const remove = () => run(() => restService.removeDevice(device.id), onChanged);
 
     return (
-        <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5 border border-outline/10">
+        <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark">
             <View className="flex-row items-center gap-3">
                 <View
                     className={`w-3 h-3 rounded-full ${device.online ? 'bg-success' : 'bg-muted dark:bg-muted-dark'}`}
@@ -90,7 +90,7 @@ export default function DeviceCard({ device, onChanged }: Props) {
 
             {error ? <ErrorMessage message={error} className="mt-3" /> : null}
             {notice ? (
-                <View className="mt-3 p-3 rounded-xl bg-success/20">
+                <View className="mt-3 p-3 rounded-xl bg-success/10">
                     <Text className="text-sm text-center font-medium text-onSurface dark:text-onSurface-dark">
                         {notice}
                     </Text>
@@ -133,7 +133,7 @@ export default function DeviceCard({ device, onChanged }: Props) {
             ) : null}
 
             <CustomModal isVisible={dialog === "rename"} onClose={() => setDialog(null)}>
-                <View className="p-6 rounded-2xl self-center w-full max-w-[400px] bg-surface dark:bg-surface-dark">
+                <View className="p-6 rounded-xl self-center w-full max-w-[400px] bg-surface dark:bg-surface-dark">
                     <Text className="text-lg font-semibold mb-2 text-onSurface dark:text-onSurface-dark">
                         {t('devices.rename.title')}
                     </Text>

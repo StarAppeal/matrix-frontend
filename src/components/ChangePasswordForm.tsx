@@ -50,7 +50,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
     };
 
     return (
-        <View className="p-6 rounded-2xl self-center w-full max-w-[400px] bg-surface dark:bg-surface-dark">
+        <View className="p-6 rounded-xl self-center w-full max-w-[400px] bg-surface dark:bg-surface-dark">
             <Text
                 variant="titleMedium"
                 className="text-lg font-semibold mb-4 text-onSurface dark:text-onSurface-dark"
@@ -59,8 +59,8 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
             </Text>
 
             {apiResponse && apiResponse.data?.message && (
-                <View className={`my-3 p-4 rounded-xl ${apiResponse.ok ? 'bg-success' : 'bg-error'}`}>
-                    <Text variant="bodyMedium" className="text-white font-medium">
+                <View className={`my-3 p-3 rounded-lg ${apiResponse.ok ? 'bg-success/10' : 'bg-error/10'}`}>
+                    <Text variant="bodyMedium" className={`text-center font-medium ${apiResponse.ok ? 'text-success dark:text-success-dark' : 'text-error dark:text-error-dark'}`}>
                         {apiResponse.data.message}
                     </Text>
                 </View>

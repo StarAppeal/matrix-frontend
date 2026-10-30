@@ -50,8 +50,8 @@ export default function SaveToMatrixButton({ mode, className, disabled }: SaveTo
     return (
         <View className={`gap-2 ${className || ''}`}>
             {feedback && (
-                <View className={`p-3 rounded-xl ${feedback.type === 'success' ? 'bg-success/20' : 'bg-error/20'}`}>
-                    <Text className={`text-center text-sm font-medium ${feedback.type === 'success' ? 'text-success' : 'text-error'}`}>
+                <View className={`p-3 rounded-xl ${feedback.type === 'success' ? 'bg-success/10' : 'bg-error/10'}`}>
+                    <Text className={`text-center text-sm font-medium ${feedback.type === 'success' ? 'text-success dark:text-success-dark' : 'text-error dark:text-error-dark'}`}>
                         {feedback.message}
                     </Text>
                 </View>
