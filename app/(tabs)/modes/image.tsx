@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {View, ActivityIndicator, Text, TouchableOpacity, Linking, Modal} from "react-native";
+import {View, ActivityIndicator, Text, TouchableOpacity, Linking} from "react-native";
 import {ImagePickerSuccessResult} from "expo-image-picker";
 import {MaterialIcons, Feather} from '@expo/vector-icons';
 import {S3File, restService} from "@/src/services/RestService";
@@ -7,6 +7,7 @@ import {useColors} from "@/src/hooks/useColors";
 import {useMatrixStore} from "@/src/stores";
 import CustomImagePicker from "@/src/components/ImagePicker";
 import ThemedButton from "@/src/components/themed/ThemedButton";
+import CustomModal from "@/src/components/themed/CustomModal";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
 import {ImageFitMode} from "@/src/model/User";
@@ -252,25 +253,24 @@ export default function ImageScreen() {
                 </View>
             )}
 
-            <Modal animationType="fade" transparent={true} visible={!!deletingFile}
-                   onRequestClose={() => setDeletingFile(null)}>
-                <View className="flex-1 justify-center items-center bg-black/60 px-6">
-                    <View className="w-full max-w-sm bg-surface dark:bg-surface-dark rounded-2xl p-6">
-                        <Text
-                            className="text-lg font-semibold text-center text-onSurface dark:text-onSurface-dark mb-2">{t('modes.imageScreen.deleteConfirmTitle')}</Text>
-                        <Text className="text-sm text-center text-muted dark:text-muted-dark mb-6">{t('modes.imageScreen.deleteConfirmDescription')}</Text>
-                        <View className="gap-2">
-                            <ThemedButton onPress={() => {
-                                if (deletingFile) {
-                                    deleteFile(deletingFile);
-                                    setDeletingFile(null);
-                                }
-                            }} title={t('common.yesDelete')} mode="contained" className="bg-error"/>
-                            <ThemedButton onPress={() => setDeletingFile(null)} title={t('common.cancel')} mode="outlined"/>
-                        </View>
-                    </View>
+            <CustomModal
+                isVisible={!!deletingFile}
+                onClose={() => setDeletingFile(null)}
+                className="w-full max-w-sm self-center bg-surface dark:bg-surface-dark p-6"
+            >
+                <Text
+                    className="text-lg font-semibold text-center text-onSurface dark:text-onSurface-dark mb-2">{t('modes.imageScreen.deleteConfirmTitle')}</Text>
+                <Text className="text-sm text-center text-muted dark:text-muted-dark mb-6">{t('modes.imageScreen.deleteConfirmDescription')}</Text>
+                <View className="gap-2">
+                    <ThemedButton onPress={() => {
+                        if (deletingFile) {
+                            deleteFile(deletingFile);
+                            setDeletingFile(null);
+                        }
+                    }} title={t('common.yesDelete')} mode="contained" className="bg-error"/>
+                    <ThemedButton onPress={() => setDeletingFile(null)} title={t('common.cancel')} mode="outlined"/>
                 </View>
-            </Modal>
+            </CustomModal>
         </ModeScreenLayout>
     );
 }
