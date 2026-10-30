@@ -31,6 +31,22 @@ const buildBitmap = (text: string): boolean[][] => {
     return rows;
 };
 
+type Run = { on: boolean; start: number; length: number };
+
+// Lit pixels stay single runs (each is its own dot), unlit neighbours are merged
+const toRuns = (row: boolean[]): Run[] => {
+    const runs: Run[] = [];
+    row.forEach((on, c) => {
+        const last = runs[runs.length - 1];
+        if (!on && last && !last.on) {
+            last.length++;
+        } else {
+            runs.push({ on, start: c, length: 1 });
+        }
+    });
+    return runs;
+};
+
 type Props = {
     text?: string;
     // Edge length of one pixel in px
@@ -45,21 +61,28 @@ export default function PixelWordmark({ text = "LED MATRIX", pixel = 4, showUnli
     const bitmap = buildBitmap(text);
     const gap = Math.max(1, Math.round(pixel / 4));
 
+    const dot = (key: number, on: boolean) => (
+        <View
+            key={key}
+            style={{
+                width: pixel,
+                height: pixel,
+                borderRadius: pixel / 2,
+                backgroundColor: on ? colors.primary : colors.outline,
+            }}
+        />
+    );
+
     return (
         <View accessibilityRole="image" accessibilityLabel={accessibilityLabel ?? text} style={{ gap }}>
             {bitmap.map((row, r) => (
                 <View key={r} style={{ flexDirection: "row", gap }}>
-                    {row.map((on, c) => (
-                        <View
-                            key={c}
-                            style={{
-                                width: pixel,
-                                height: pixel,
-                                borderRadius: pixel / 2,
-                                backgroundColor: on ? colors.primary : showUnlit ? colors.outline : "transparent",
-                            }}
-                        />
-                    ))}
+                    {showUnlit
+                        ? row.map((on, c) => dot(c, on))
+                        : toRuns(row).map(({ on, start, length }) =>
+                            // One spacer per run of unlit pixels instead of a transparent view each
+                            on ? dot(start, true) : <View key={start} style={{ width: length * pixel + (length - 1) * gap }} />
+                        )}
                 </View>
             ))}
         </View>
