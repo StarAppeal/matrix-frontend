@@ -13,6 +13,7 @@ type Props = {
     icon?: IconSource;
     className?: string;
     compact?: boolean;
+    loading?: boolean;
 };
 
 export default function ThemedButton({ mode, style, title, icon, className, compact, disabled, ...props }: Props) {

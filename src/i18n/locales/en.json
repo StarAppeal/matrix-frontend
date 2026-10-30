@@ -136,7 +136,8 @@
     "password": "Password",
     "stayLoggedIn": "Stay logged in",
     "stayLoggedInDescription": "You won't be logged out automatically",
-    "submit": "Sign in"
+    "submit": "Sign in",
+    "failed": "Login failed. Please try again."
   },
   "home": {
     "subtitle": "Central Control",

@@ -136,7 +136,8 @@
     "password": "Passwort",
     "stayLoggedIn": "Angemeldet bleiben",
     "stayLoggedInDescription": "Du wirst nicht automatisch ausgeloggt",
-    "submit": "Anmelden"
+    "submit": "Anmelden",
+    "failed": "Anmeldung fehlgeschlagen. Bitte versuche es erneut."
   },
   "home": {
     "subtitle": "Zentrale Steuerung",

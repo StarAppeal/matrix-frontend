@@ -106,9 +106,11 @@ export const useAuthStore = create<AuthState>()(
 
                     if (!response.ok) {
                         console.error("Login failed:", response.data);
-                        const message = response.data.message!;
                         set({
-                            error: { field: response.data.details?.field!, message },
+                            error: {
+                                field: response.data.details?.field ?? 'general',
+                                message: response.data.message ?? '',
+                            },
                             isAuthenticated: false,
                             loading: false,
                         });
@@ -132,7 +134,7 @@ export const useAuthStore = create<AuthState>()(
                     });
                 } catch {
                     set({
-                        error: { field: 'general', message: 'Login failed' },
+                        error: { field: 'general', message: '' },
                         isAuthenticated: false,
                         loading: false,
                     });

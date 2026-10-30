@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import {View} from "react-native";
+import {Text, View} from "react-native";
 
 import ThemedBackground from "../src/components/themed/ThemedBackground";
 import Logo from "../src/components/Logo";
@@ -21,6 +21,7 @@ export default function LoginScreen() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [stayLoggedIn, setStayLoggedIn] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
 
     useEffect(() => {
         if (isAuthenticated) {
@@ -29,8 +30,16 @@ export default function LoginScreen() {
     }, [isAuthenticated, router]);
 
     const onLoginPressed = async () => {
-        await login(username, password, stayLoggedIn);
+        if (submitting) return;
+        setSubmitting(true);
+        try {
+            await login(username, password, stayLoggedIn);
+        } finally {
+            setSubmitting(false);
+        }
     };
+
+    const isFieldError = error?.field === "username" || error?.field === "password";
 
     return (
         <ThemedBackground>
@@ -71,11 +80,19 @@ export default function LoginScreen() {
                         onValueChange={setStayLoggedIn}
                     />
 
+                    {error && !isFieldError && (
+                        <Text className="text-sm text-error dark:text-error-dark text-center mt-2">
+                            {error.message || t('login.failed')}
+                        </Text>
+                    )}
+
                     <ThemedButton
                         mode="contained"
                         onPress={onLoginPressed}
                         title={t('login.submit')}
                         className="mt-4"
+                        disabled={submitting}
+                        loading={submitting}
                     />
                 </View>
 
