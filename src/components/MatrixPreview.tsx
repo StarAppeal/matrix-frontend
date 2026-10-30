@@ -5,6 +5,7 @@ import {useMatrixStore} from '@/src/stores';
 import {restService} from '@/src/services/RestService';
 import {useIsFocused} from 'expo-router';
 import {useTranslation} from 'react-i18next';
+import {MatrixState} from '@/src/model/User';
 
 const PREVIEW_WS_URL = process.env.EXPO_PUBLIC_PREVIEW_WS_URL!;
 const RECONNECT_BASE_DELAY_MS = 1000;
@@ -16,7 +17,7 @@ export interface AdditionalInitialPayload {
 }
 
 interface MatrixPreviewProps {
-    mode: string;
+    mode: MatrixState['global']['mode'];
     additionalPayload?: AdditionalInitialPayload[];
     additionalBinaryPayload?: ArrayBuffer | null;
 }
@@ -71,6 +72,7 @@ export default function MatrixPreview({
     const [hasFirstFrame, setHasFirstFrame] = useState(false);
     const [previewBase64, setPreviewFrame] = useState<string | null>(null);
     const [isFullScreen, setIsFullScreen] = useState(false);
+    const [isUnavailable, setIsUnavailable] = useState(false);
 
     const getFullState = () => useMatrixStore.getState().matrixState;
 
@@ -148,7 +150,9 @@ export default function MatrixPreview({
                             reconnectAttempt = 0;
                             if (isMounted) setIsConnected(true);
                         } else if (data.type === "ERROR") {
+                            // Sidecar rejected the token; reconnecting would fail the same way
                             authRejected = true;
+                            if (isMounted) setIsUnavailable(true);
                         } else if (data.type === "PREVIEW_FRAME" && data.payload) {
                             latestFrameRef.current = data.payload;
 
@@ -199,6 +203,7 @@ export default function MatrixPreview({
             renderScheduledRef.current = false;
             latestFrameRef.current = null;
             setIsConnected(false);
+            setIsUnavailable(false);
             setHasFirstFrame(false);
             setPreviewFrame(null);
             if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
@@ -256,7 +261,16 @@ export default function MatrixPreview({
                 className="w-64 h-64 md:w-80 md:h-80 bg-black rounded-3xl border-[12px] border-[#2a2a2a] dark:border-[#1a1a1a] items-center justify-center overflow-hidden relative shadow-2xl"
                 style={{ elevation: 15 }}
             >
-                {!hasFirstFrame && (
+                {!hasFirstFrame && isUnavailable && (
+                    <View className="items-center px-4">
+                        <Feather name="alert-triangle" size={32} color="#888"/>
+                        <Text className="text-gray-500 mt-4 text-center text-xs font-medium uppercase tracking-widest">
+                            {t('preview.unavailable')}
+                        </Text>
+                    </View>
+                )}
+
+                {!hasFirstFrame && !isUnavailable && (
                     <View className="items-center px-4">
                         <ActivityIndicator size="large" color="#888"/>
                         <Text className="text-gray-500 mt-4 text-center text-xs font-medium uppercase tracking-widest">

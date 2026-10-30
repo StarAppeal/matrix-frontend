@@ -200,6 +200,7 @@
   },
   "preview": {
     "connecting": "Connecting...",
-    "fullscreen": "Live preview (fullscreen)"
+    "fullscreen": "Live preview (fullscreen)",
+    "unavailable": "Preview unavailable"
   }
 }

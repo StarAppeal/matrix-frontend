@@ -200,6 +200,7 @@
   },
   "preview": {
     "connecting": "Verbinde...",
-    "fullscreen": "Live-Vorschau (Vollbild)"
+    "fullscreen": "Live-Vorschau (Vollbild)",
+    "unavailable": "Vorschau nicht verfügbar"
   }
 }
