@@ -101,8 +101,8 @@ export default function SettingsScreen() {
     return (
         <ThemedBackground>
             <View className="flex-1 gap-6">
-                <ThemedHeader subtitle={t('settings.subtitle')}>
-                    {t('settings.hello', { name: authenticatedUser?.name })}
+                <ThemedHeader>
+                    {t('settings.title')}
                 </ThemedHeader>
 
                 <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5">

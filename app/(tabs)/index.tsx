@@ -51,7 +51,7 @@ export default function HomeScreen() {
     return (
         <ThemedBackground>
             <View className="flex-1 px-4 pt-4">
-                <ThemedHeader subtitle={t('home.subtitle')}>
+                <ThemedHeader>
                     {t('home.welcome', { name: authenticatedUser?.name ? `, ${authenticatedUser.name}` : '' })}
                 </ThemedHeader>
 

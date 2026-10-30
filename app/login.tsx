@@ -55,7 +55,7 @@ export default function LoginScreen() {
             <View className="flex-1 justify-center">
                 <View className="items-center mb-8">
                     <Logo size="large" />
-                    <ThemedHeader centered subtitle={t('login.subtitle')}>
+                    <ThemedHeader centered>
                         {t('login.title')}
                     </ThemedHeader>
                 </View>

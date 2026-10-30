@@ -93,10 +93,10 @@ export default function TamagotchiScreen() {
             disableSave={false}
         >
             <View className="mb-4">
-                <ProgressBar label={`🍎 ${t('modes.tamagotchiScreen.hunger')}`} value={stats?.hunger || 0} colorClass="bg-red-500"/>
-                <ProgressBar label={`⚡ ${t('modes.tamagotchiScreen.energy')}`} value={stats?.energy || 0} colorClass="bg-yellow-400"/>
-                <ProgressBar label={`🎾 ${t('modes.tamagotchiScreen.happiness')}`} value={stats?.happiness || 0} colorClass="bg-green-400"/>
-                <ProgressBar label={`🧽 ${t('modes.tamagotchiScreen.hygiene')}`} value={stats?.hygiene || 0} colorClass="bg-cyan-400"/>
+                <ProgressBar label={t('modes.tamagotchiScreen.hunger')} value={stats?.hunger || 0} colorClass="bg-red-500"/>
+                <ProgressBar label={t('modes.tamagotchiScreen.energy')} value={stats?.energy || 0} colorClass="bg-yellow-400"/>
+                <ProgressBar label={t('modes.tamagotchiScreen.happiness')} value={stats?.happiness || 0} colorClass="bg-green-400"/>
+                <ProgressBar label={t('modes.tamagotchiScreen.hygiene')} value={stats?.hygiene || 0} colorClass="bg-cyan-400"/>
             </View>
 
             <View className="flex-row flex-wrap justify-between gap-y-3">

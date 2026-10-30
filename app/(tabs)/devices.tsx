@@ -58,7 +58,7 @@ export default function DevicesScreen() {
         <ThemedBackground>
             <ScrollView className="flex-1 px-4 pt-4" contentContainerStyle={{paddingBottom: 40}}>
                 <View className="gap-4">
-                    <ThemedHeader subtitle={t('devices.subtitle')}>
+                    <ThemedHeader>
                         {t('devices.title')}
                     </ThemedHeader>
 

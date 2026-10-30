@@ -52,7 +52,7 @@ export default function ModesDashboardScreen() {
     return (
         <ThemedBackground>
             <ScrollView className="flex-1 px-4 pt-4" contentContainerStyle={{paddingBottom: 40}}>
-                <ThemedHeader subtitle={t('modes.dashboard.subtitle')}>
+                <ThemedHeader>
                     {t('modes.dashboard.title')}
                 </ThemedHeader>
 
