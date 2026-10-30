@@ -113,11 +113,18 @@ export default function ImageScreen() {
     const [binaryBuffer, setBinaryBuffer] = useState<ArrayBuffer | null>(null);
 
     React.useEffect(() => {
-        if (imageConfig.s3_key) {
-            restService.getBinaryFrameFromS3("image", imageConfig.s3_key, imageConfig.fit).then(buffer => {
+        if (!imageConfig.s3_key) return;
+
+        // Ignore responses that arrive after s3_key/fit changed again
+        let cancelled = false;
+        restService.getBinaryFrameFromS3("image", imageConfig.s3_key, imageConfig.fit).then(buffer => {
+            if (!cancelled) {
                 setBinaryBuffer(buffer);
-            });
-        }
+            }
+        });
+        return () => {
+            cancelled = true;
+        };
     }, [imageConfig.s3_key, imageConfig.fit]);
 
     const handleFitChange = (fit: ImageFitMode) => {
