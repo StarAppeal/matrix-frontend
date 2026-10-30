@@ -28,7 +28,7 @@ const CustomModal = ({ isVisible, onClose, children }: Props) => {
                     accessibilityLabel={t('common.close')}
                 />
                 {/* box-none: the wrapper spans the full width, so presses next to the card must reach the backdrop */}
-                <View style={{ pointerEvents: 'box-none' }}>
+                <View pointerEvents="box-none">
                     {children}
                 </View>
             </View>
