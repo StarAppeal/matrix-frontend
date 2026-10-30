@@ -4,7 +4,7 @@ import {useThemeStore} from "@/src/stores";
 
 
 export default function CustomStack() {
-    const { theme } = useThemeStore();
+    const theme = useThemeStore((s) => s.theme);
     return (
         <Stack
             screenOptions={{

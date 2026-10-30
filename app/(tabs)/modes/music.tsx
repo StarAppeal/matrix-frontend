@@ -8,7 +8,7 @@ import {useTranslation} from "react-i18next";
 
 export default function MusicScreen() {
     const {t} = useTranslation();
-    const {authenticatedUser} = useAuth();
+    const authenticatedUser = useAuth((s) => s.authenticatedUser);
     const musicConfig = useMatrixStore((s) => s.matrixState.music);
     const updateMusicConfig = useMatrixStore((s) => s.updateMusicConfig);
     const hasLastFm = !!authenticatedUser?.lastFmUsername;

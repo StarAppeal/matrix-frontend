@@ -13,9 +13,10 @@ import {useTranslation} from "react-i18next";
 import ThemeToggleButton from "@/src/components/ThemeToggleButton";
 import PasswordInput from "@/src/components/PasswordInput";
 import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
+import {useShallow} from "zustand/react/shallow";
 
 export default function LoginScreen() {
-    const {isAuthenticated, login, error} = useAuth();
+    const {isAuthenticated, login, error} = useAuth(useShallow((s) => ({isAuthenticated: s.isAuthenticated, login: s.login, error: s.error})));
     const router = useRouter();
     const {t} = useTranslation();
     const [username, setUsername] = useState("");

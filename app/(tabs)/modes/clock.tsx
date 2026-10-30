@@ -32,7 +32,7 @@ const mockClockData: AdditionalInitialPayload =
 
 export default function ClockScreen() {
     const {t} = useTranslation();
-    const {authenticatedUser} = useAuth();
+    const authenticatedUser = useAuth((s) => s.authenticatedUser);
     const clockConfig = useMatrixStore((s) => s.matrixState.clock);
     const updateClockConfig = useMatrixStore((s) => s.updateClockConfig);
 

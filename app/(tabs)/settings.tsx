@@ -10,9 +10,14 @@ import { View, Text, TextInput, Pressable, ScrollView } from "react-native";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
+import {useShallow} from "zustand/react/shallow";
 
 export default function SettingsScreen() {
-    const { authenticatedUser, logout, refreshUser } = useAuth();
+    const { authenticatedUser, logout, refreshUser } = useAuth(useShallow((s) => ({
+        authenticatedUser: s.authenticatedUser,
+        logout: s.logout,
+        refreshUser: s.refreshUser,
+    })));
     const router = useRouter();
     const { t } = useTranslation();
 

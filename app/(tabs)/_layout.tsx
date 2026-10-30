@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 const hiddenTab = {tabBarItemStyle: {display: 'none' as const}};
 
 export default function TabLayout() {
-    const {theme} = useThemeStore();
+    const theme = useThemeStore((s) => s.theme);
     const {t} = useTranslation();
 
     return (

@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import { MatrixState } from "@/src/model/User";
 
 export default function HomeScreen() {
-    const { authenticatedUser } = useAuth();
+    const authenticatedUser = useAuth((s) => s.authenticatedUser);
     const { t } = useTranslation();
     const globalMode = useMatrixStore(s => s.matrixState.global.mode);
     const setGlobalMode = useMatrixStore(s => s.setGlobalMode);

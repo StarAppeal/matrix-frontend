@@ -6,10 +6,11 @@ import SplashScreenComponent from "@/src/components/SplashScreenComponent";
 
 import { ThemeProvider as NavThemeProvider, DarkTheme, DefaultTheme } from 'expo-router';
 import {View} from "react-native";
+import {useShallow} from "zustand/react/shallow";
 
 
 export const ThemeProvider = ({children}: { children: ReactNode }) => {
-    const { theme, isDark, isHydrated } = useThemeStore();
+    const { theme, isDark, isHydrated } = useThemeStore(useShallow((s) => ({ theme: s.theme, isDark: s.isDark, isHydrated: s.isHydrated })));
     const { setColorScheme } = useColorScheme();
 
     const navigationTheme = isDark ? DarkTheme : DefaultTheme;

@@ -2,9 +2,10 @@ import React from "react";
 import {useThemeStore} from "@/src/stores/themeStore";
 import SwitchWithIcons from "react-native-switch-with-icons";
 import {darkTheme, lightTheme} from "@/src/core/theme";
+import {useShallow} from "zustand/react/shallow";
 
 export default function ThemeToggleButton() {
-    const {isDark, toggleTheme} = useThemeStore();
+    const {isDark, toggleTheme} = useThemeStore(useShallow((s) => ({isDark: s.isDark, toggleTheme: s.toggleTheme})));
 
     return (
         <SwitchWithIcons
