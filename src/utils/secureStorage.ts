@@ -6,6 +6,7 @@ const isWeb = Platform.OS === "web";
 export const JWT_TOKEN_KEY = "jwtToken";
 export const THEME_KEY = "theme";
 export const LANGUAGE_KEY = "language";
+export const MODE_BEFORE_IDLE_KEY = "modeBeforeIdle";
 
 export const saveInStorage = async (key: string, value: string) => {
     if (isWeb && key === JWT_TOKEN_KEY) {

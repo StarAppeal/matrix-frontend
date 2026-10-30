@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { View, Text } from "react-native";
 import { useAuth } from "@/src/stores/authStore";
 import ThemedBackground from "@/src/components/themed/ThemedBackground";
@@ -8,6 +8,7 @@ import { useMatrixStore } from "@/src/stores";
 import { restService } from "@/src/services/RestService";
 import { useTranslation } from "react-i18next";
 import { MatrixState } from "@/src/model/User";
+import { getFromStorage, MODE_BEFORE_IDLE_KEY, saveInStorage } from "@/src/utils/secureStorage";
 
 export default function HomeScreen() {
     const authenticatedUser = useAuth((s) => s.authenticatedUser);
@@ -16,18 +17,23 @@ export default function HomeScreen() {
     const setGlobalMode = useMatrixStore(s => s.setGlobalMode);
 
     const [isSaving, setIsSaving] = useState(false);
-    // Mode to restore when energy saving is turned off; unknown after a reload, so fall back to "text"
-    const modeBeforeIdle = useRef<MatrixState['global']['mode']>("text");
 
     const handleIdleToggle = async (val: boolean) => {
         setIsSaving(true);
         const previousMode = globalMode;
-        if (val && previousMode !== "idle") {
-            modeBeforeIdle.current = previousMode;
-        }
-        const newMode = val ? "idle" : modeBeforeIdle.current;
 
         try {
+            let newMode: MatrixState['global']['mode'] = "idle";
+            if (val) {
+                // Persisted so turning energy saving off restores the mode even after a reload
+                if (previousMode !== "idle") {
+                    await saveInStorage(MODE_BEFORE_IDLE_KEY, previousMode);
+                }
+            } else {
+                const savedMode = await getFromStorage(MODE_BEFORE_IDLE_KEY);
+                newMode = savedMode && savedMode !== "idle" ? savedMode as MatrixState['global']['mode'] : "text";
+            }
+
             setGlobalMode(newMode);
             const updatedState = useMatrixStore.getState().matrixState;
             const response = await restService.updateLastState(updatedState);
