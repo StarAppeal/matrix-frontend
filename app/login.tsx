@@ -10,16 +10,19 @@ import ThemedTextInput from "../src/components/themed/ThemedTextInput";
 import {useAuth} from "@/src/stores/authStore";
 import {useRouter} from "expo-router";
 import {useTranslation} from "react-i18next";
-import ThemeToggleButton from "@/src/components/ThemeToggleButton";
+import IconButton from "@/src/components/IconButton";
+import {useThemeStore} from "@/src/stores/themeStore";
 import PasswordInput from "@/src/components/PasswordInput";
 import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
-import ErrorMessage from "@/src/components/ErrorMessage";
+import Banner from "@/src/components/Banner";
 import {useShallow} from "zustand/react/shallow";
 
 export default function LoginScreen() {
     const {isAuthenticated, login, error} = useAuth(useShallow((s) => ({isAuthenticated: s.isAuthenticated, login: s.login, error: s.error})));
     const router = useRouter();
     const {t} = useTranslation();
+    const isDark = useThemeStore((s) => s.isDark);
+    const toggleTheme = useThemeStore((s) => s.toggleTheme);
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [stayLoggedIn, setStayLoggedIn] = useState(false);
@@ -60,7 +63,7 @@ export default function LoginScreen() {
                     </ThemedHeader>
                 </View>
 
-                <View className="bg-surface dark:bg-surface-dark rounded-xl p-6 gap-2 border border-outline dark:border-outline-dark">
+                <View className="bg-surface dark:bg-surface-dark rounded-xl p-6 border border-outline dark:border-outline-dark">
                     <ThemedTextInput
                         label={t('login.username')}
                         returnKeyType="next"
@@ -89,9 +92,9 @@ export default function LoginScreen() {
                     />
 
                     {missingFields ? (
-                        <ErrorMessage message={t('login.fillAllFields')} className="mt-2"/>
+                        <Banner message={t('login.fillAllFields')} className="mt-2"/>
                     ) : error && !isFieldError && (
-                        <ErrorMessage message={error.message || t('login.failed')} className="mt-2"/>
+                        <Banner message={error.message || t('login.failed')} className="mt-2"/>
                     )}
 
                     <ThemedButton
@@ -105,7 +108,11 @@ export default function LoginScreen() {
                 </View>
 
                 <View className="items-center mt-8">
-                    <ThemeToggleButton />
+                    <IconButton
+                        icon={isDark ? "sun" : "moon"}
+                        label={t('settings.appearance.darkMode')}
+                        onPress={toggleTheme}
+                    />
                 </View>
             </View>
         </ThemedBackground>

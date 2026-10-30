@@ -50,7 +50,7 @@ export default function ColorSelector({ defaultColor = [255, 255, 255], onSelect
                 isVisible={isModalVisible}
                 onClose={closeModal}
             >
-                <View className={`p-5 rounded-xl self-center items-center bg-surface dark:bg-surface-dark ${isSmallScreen ? 'w-[90%]' : 'w-[350px]'}`}>
+                <View className={`p-5 rounded-xl self-center items-center bg-surface dark:bg-surface-dark border border-outline dark:border-outline-dark ${isSmallScreen ? 'w-full' : 'w-[350px]'}`}>
                     <ColorPicker
                         value={initialHex}
                         onChange={(color: ColorFormatsObject) => setSelectedHex(color.hex)}

@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { Text, View } from "react-native";
+import { Text } from "react-native";
 import { useTranslation } from "react-i18next";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import ThemedTextInput from "@/src/components/themed/ThemedTextInput";
-import ErrorMessage from "@/src/components/ErrorMessage";
+import Banner from "@/src/components/Banner";
+import DialogCard from "@/src/components/DialogCard";
 import { Device, restService } from "@/src/services/RestService";
 import { isCompletePairingCode } from "@/src/utils/pairingCode";
 
@@ -48,13 +49,23 @@ export default function AddDeviceForm({ hasPairedDevice, onPaired, onCancel }: P
     };
 
     return (
-        <View className="p-6 rounded-xl self-center w-full max-w-[400px] bg-surface dark:bg-surface-dark">
-            <Text className="text-lg font-semibold mb-2 text-onSurface dark:text-onSurface-dark">
-                {t('devices.add.title')}
-            </Text>
-            <Text className="text-sm text-muted dark:text-muted-dark mb-2">
-                {t('devices.add.description')}
-            </Text>
+        <DialogCard
+            title={t('devices.add.title')}
+            description={t('devices.add.description')}
+            actions={
+                <>
+                    <ThemedButton mode="text" onPress={onCancel} title={t('common.cancel')} className="my-0" />
+                    <ThemedButton
+                        mode="contained"
+                        onPress={handlePair}
+                        disabled={!canSubmit}
+                        loading={isPairing}
+                        title={t('devices.add.submit')}
+                        className="my-0"
+                    />
+                </>
+            }
+        >
 
             <ThemedTextInput
                 label={t('devices.add.codeLabel')}
@@ -82,23 +93,12 @@ export default function AddDeviceForm({ hasPairedDevice, onPaired, onCancel }: P
             />
 
             {hasPairedDevice && (
-                <Text className="text-xs text-muted dark:text-muted-dark mt-1">
+                <Text className="text-sm text-muted dark:text-muted-dark mt-1">
                     {t('devices.add.replacesExisting')}
                 </Text>
             )}
 
-            {error ? <ErrorMessage message={error} className="mt-3" /> : null}
-
-            <View className="flex-row justify-end gap-3 mt-5">
-                <ThemedButton mode="outlined" onPress={onCancel} title={t('common.cancel')} />
-                <ThemedButton
-                    mode="contained"
-                    onPress={handlePair}
-                    disabled={!canSubmit}
-                    loading={isPairing}
-                    title={t('devices.add.submit')}
-                />
-            </View>
-        </View>
+            {error ? <Banner message={error} className="mt-3" /> : null}
+        </DialogCard>
     );
 }

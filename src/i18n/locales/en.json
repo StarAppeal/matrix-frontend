@@ -194,10 +194,7 @@
       "searchPlaceholder": "Search city",
       "searching": "Searching...",
       "searchButton": "Search",
-      "details": "Details",
-      "unknownCountry": "Unknown country",
-      "coordinates": "Coordinates: {{lat}}, {{lon}}",
-      "hoverHint": "Select a location to view details"
+      "unknownCountry": "Unknown country"
     }
   },
   "preview": {

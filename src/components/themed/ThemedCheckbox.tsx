@@ -17,16 +17,16 @@ const ThemedCheckbox = ({ label, value, onValueChange, className, description }:
     return (
         <Pressable
             onPress={() => onValueChange(!value)}
-            className={`flex-row items-center my-2 py-3 rounded-lg active:opacity-80 ${className || ''}`}
+            className={`flex-row items-center gap-3 my-2 py-2 active:opacity-80 ${className || ''}`}
         >
             <Checkbox
-                className="mr-3 w-6 h-6 rounded-md"
+                style={{ borderRadius: 4 }}
                 value={value}
                 onValueChange={onValueChange}
                 color={value ? colors.accent : undefined}
             />
             <View className="flex-1">
-                <Text className="text-base font-medium text-onSurface dark:text-onSurface-dark">
+                <Text className="text-sm font-medium text-onSurface dark:text-onSurface-dark">
                     {label}
                 </Text>
                 {description && (

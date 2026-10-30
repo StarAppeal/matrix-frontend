@@ -1,8 +1,8 @@
 import React from "react";
-import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import CustomModal from "@/src/components/themed/CustomModal";
 import ThemedButton from "@/src/components/themed/ThemedButton";
+import DialogCard from "@/src/components/DialogCard";
 
 interface Props {
     isVisible: boolean;
@@ -19,23 +19,22 @@ export default function ConfirmDialog({ isVisible, title, description, confirmLa
 
     return (
         <CustomModal isVisible={isVisible} onClose={onCancel}>
-            <View className="w-full max-w-sm self-center rounded-xl bg-surface dark:bg-surface-dark p-6">
-                <Text className="text-lg font-semibold text-center text-onSurface dark:text-onSurface-dark mb-2">
-                    {title}
-                </Text>
-                <Text className="text-sm text-center text-muted dark:text-muted-dark mb-6">
-                    {description}
-                </Text>
-                <View className="gap-2">
-                    <ThemedButton
-                        onPress={onConfirm}
-                        title={confirmLabel}
-                        mode="contained"
-                        destructive={destructive}
-                    />
-                    <ThemedButton onPress={onCancel} title={t('common.cancel')} mode="outlined" />
-                </View>
-            </View>
+            <DialogCard
+                title={title}
+                description={description}
+                actions={
+                    <>
+                        <ThemedButton onPress={onCancel} title={t('common.cancel')} mode="text" className="my-0" />
+                        <ThemedButton
+                            onPress={onConfirm}
+                            title={confirmLabel}
+                            mode="contained"
+                            destructive={destructive}
+                            className="my-0"
+                        />
+                    </>
+                }
+            />
         </CustomModal>
     );
 }

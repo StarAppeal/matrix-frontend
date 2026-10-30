@@ -194,10 +194,7 @@
       "searchPlaceholder": "Stadt suchen",
       "searching": "Suche...",
       "searchButton": "Standort suchen",
-      "details": "Details",
-      "unknownCountry": "Land unbekannt",
-      "coordinates": "Koordinaten: {{lat}}, {{lon}}",
-      "hoverHint": "Wähle einen Standort aus, um Details anzuzeigen"
+      "unknownCountry": "Land unbekannt"
     }
   },
   "preview": {

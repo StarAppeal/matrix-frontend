@@ -2,16 +2,19 @@ import React, { useState } from "react";
 import Screen from "@/src/components/Screen";
 import LanguageSwitcher from "@/src/components/LanguageSwitcher";
 import ChangePasswordFeature from "@/src/components/ChangePasswordFeature";
-import ThemeToggleButton from "@/src/components/ThemeToggleButton";
+import Card from "@/src/components/Card";
+import SwitchRow from "@/src/components/SwitchRow";
+import DialogCard from "@/src/components/DialogCard";
+import ThemedTextInput from "@/src/components/themed/ThemedTextInput";
 import { restService, LocationResult } from "@/src/services/RestService";
 import CustomModal from "@/src/components/themed/CustomModal";
 import { useAuth } from "@/src/stores/authStore";
-import { View, Text, TextInput, Pressable, ScrollView } from "react-native";
+import { View, Text, Pressable, ScrollView } from "react-native";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import {useShallow} from "zustand/react/shallow";
-import { useColors } from "@/src/hooks/useColors";
+import { useThemeStore } from "@/src/stores/themeStore";
 
 export default function SettingsScreen() {
     const { authenticatedUser, logout, refreshUser } = useAuth(useShallow((s) => ({
@@ -21,17 +24,17 @@ export default function SettingsScreen() {
     })));
     const router = useRouter();
     const { t } = useTranslation();
-    const { colors } = useColors();
+    const isDark = useThemeStore((s) => s.isDark);
+    const toggleTheme = useThemeStore((s) => s.toggleTheme);
 
     const [locationQuery, setLocationQuery] = useState("");
-    const[locationResults, setLocationResults] = useState<LocationResult[]>([]);
+    const [locationResults, setLocationResults] = useState<LocationResult[]>([]);
     const [isSearching, setIsSearching] = useState(false);
     const [isLocationModalVisible, setIsLocationModalVisible] = useState(false);
-    const[hoveredLocation, setHoveredLocation] = useState<LocationResult | null>(null);
 
     const [lastFmInput, setLastFmInput] = useState("");
-    const[isLastFmLoading, setIsLastFmLoading] = useState(false);
-    const[lastFmError, setLastFmError] = useState("");
+    const [isLastFmLoading, setIsLastFmLoading] = useState(false);
+    const [lastFmError, setLastFmError] = useState("");
 
     const handleSaveLastFm = async () => {
         if (!lastFmInput.trim()) return;
@@ -74,7 +77,7 @@ export default function SettingsScreen() {
         try {
             const res = await restService.searchLocations(locationQuery.trim());
             if (res.ok) {
-                setLocationResults(res.data.locations ||[]);
+                setLocationResults(res.data.locations || []);
             }
         } catch (e) {
             console.error("Location search failed", e);
@@ -96,112 +99,86 @@ export default function SettingsScreen() {
     const closeAndResetModal = () => {
         setIsLocationModalVisible(false);
         setLocationResults([]);
-        setHoveredLocation(null);
         setLocationQuery("");
     };
 
     return (
         <Screen title={t('settings.title')}>
-
-            <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark">
-                <View className="flex-row items-center justify-between">
-                    <View>
-                        <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-1">
-                            {t('settings.location.title')}
-                        </Text>
-                        <Text className="text-sm text-muted dark:text-muted-dark">
-                            {authenticatedUser?.location?.name ? t('settings.location.current', { name: authenticatedUser.location.name }) : t('settings.location.notSet')}
-                        </Text>
-                    </View>
-                    <Pressable
+            <Card
+                title={t('settings.location.title')}
+                description={authenticatedUser?.location?.name ? t('settings.location.current', { name: authenticatedUser.location.name }) : t('settings.location.notSet')}
+                action={
+                    <ThemedButton
+                        mode="outlined"
+                        compact
+                        className="my-0"
+                        title={t('settings.location.edit')}
                         onPress={() => setIsLocationModalVisible(true)}
-                        className="px-3 py-2 rounded-lg border border-outlineStrong dark:border-outlineStrong-dark"
-                    >
-                        <Text className="text-accent dark:text-accent-dark font-semibold">{t('settings.location.edit')}</Text>
-                    </Pressable>
-                </View>
-            </View>
+                    />
+                }
+            />
 
-            <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark">
-                <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-4">
-                    {t('settings.appearance.title')}
-                </Text>
-                <View className="gap-4">
-                    <View className="flex-row items-center justify-between">
+            <Card title={t('settings.appearance.title')}>
+                <SwitchRow
+                    label={t('settings.appearance.darkMode')}
+                    value={isDark}
+                    onValueChange={toggleTheme}
+                />
+                <View className="flex-row items-center justify-between">
+                    <Text className="text-sm font-medium text-onSurface dark:text-onSurface-dark">
+                        {t('settings.appearance.language')}
+                    </Text>
+                    <LanguageSwitcher />
+                </View>
+            </Card>
+
+            <Card title={t('settings.account.title')}>
+                <ChangePasswordFeature />
+            </Card>
+
+            <Card
+                title={t('settings.lastFm.title')}
+                description={authenticatedUser?.lastFmUsername ? undefined : t('settings.lastFm.description')}
+            >
+                {authenticatedUser?.lastFmUsername ? (
+                    <View className="gap-1">
                         <Text className="text-sm text-onSurface dark:text-onSurface-dark">
-                            {t('settings.appearance.darkMode')}
+                            {t('settings.lastFm.connectedAs')} <Text className="font-semibold text-accent dark:text-accent-dark">{authenticatedUser.lastFmUsername}</Text>
                         </Text>
-                        <ThemeToggleButton />
+                        <ThemedButton
+                            mode="outlined"
+                            title={isLastFmLoading ? t('settings.lastFm.disconnecting') : t('settings.lastFm.disconnect')}
+                            onPress={handleRemoveLastFm}
+                            disabled={isLastFmLoading}
+                        />
                     </View>
-                    <View className="flex-row items-center justify-between">
-                        <Text className="text-sm text-onSurface dark:text-onSurface-dark">
-                            {t('settings.appearance.language')}
-                        </Text>
-                        <LanguageSwitcher />
+                ) : (
+                    <View>
+                        <ThemedTextInput
+                            label={t('settings.lastFm.placeholder')}
+                            value={lastFmInput}
+                            onChangeText={(text) => {
+                                setLastFmInput(text);
+                                setLastFmError("");
+                            }}
+                            error={!!lastFmError}
+                            errorText={lastFmError}
+                            autoCapitalize="none"
+                            autoCorrect={false}
+                            returnKeyType="done"
+                            onSubmitEditing={handleSaveLastFm}
+                            className="my-0"
+                        />
+                        <ThemedButton
+                            mode="contained"
+                            title={isLastFmLoading ? t('settings.lastFm.checking') : t('settings.lastFm.connect')}
+                            onPress={handleSaveLastFm}
+                            disabled={isLastFmLoading || !lastFmInput.trim()}
+                            className="mt-3"
+                        />
                     </View>
-                </View>
-            </View>
-
-            <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark">
-                <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-4">
-                    {t('settings.account.title')}
-                </Text>
-                <View className="gap-3">
-                    <ChangePasswordFeature />
-                </View>
-            </View>
-
-            <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark">
-                <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-4">
-                    {t('settings.lastFm.title')}
-                </Text>
-
-                <View className="gap-3">
-                    {authenticatedUser?.lastFmUsername ? (
-                        <View>
-                            <Text className="text-sm text-onSurface dark:text-onSurface-dark mb-3">
-                                {t('settings.lastFm.connectedAs')} <Text className="font-semibold text-accent dark:text-accent-dark">{authenticatedUser.lastFmUsername}</Text>
-                            </Text>
-                            <ThemedButton
-                                mode="outlined"
-                                title={isLastFmLoading ? t('settings.lastFm.disconnecting') : t('settings.lastFm.disconnect')}
-                                onPress={handleRemoveLastFm}
-                                disabled={isLastFmLoading}
-                            />
-                        </View>
-                    ) : (
-                        <View>
-                            <Text className="text-sm text-muted dark:text-muted-dark mb-2">
-                                {t('settings.lastFm.description')}
-                            </Text>
-
-                            <TextInput
-                                className="bg-surface dark:bg-surface-dark text-onSurface dark:text-onSurface-dark border border-outlineStrong dark:border-outlineStrong-dark rounded-lg px-3 py-2 mb-2"
-                                placeholder={t('settings.lastFm.placeholder')}
-                                placeholderTextColor={colors.muted}
-                                value={lastFmInput}
-                                onChangeText={(text) => {
-                                    setLastFmInput(text);
-                                    setLastFmError("");
-                                }}
-                                autoCapitalize="none"
-                                autoCorrect={false}
-                            />
-
-                            {lastFmError ? (
-                                <Text className="text-error dark:text-error-dark text-xs mb-2">{lastFmError}</Text>
-                            ) : null}
-
-                            <ThemedButton
-                                mode="contained"
-                                title={isLastFmLoading ? t('settings.lastFm.checking') : t('settings.lastFm.connect')}
-                                onPress={handleSaveLastFm}
-                                disabled={isLastFmLoading || !lastFmInput.trim()}
-                            />
-                        </View>
-                    )}
-                </View>
-            </View>
+                )}
+            </Card>
 
             <View className="mt-auto pt-4">
                 <ThemedButton
@@ -219,74 +196,55 @@ export default function SettingsScreen() {
                 isVisible={isLocationModalVisible}
                 onClose={closeAndResetModal}
             >
-                <View className="p-4 rounded-xl bg-surface dark:bg-surface-dark max-w-md w-full self-center">
-                    <View className="flex-row items-center justify-between mb-3">
-                        <Text className="text-lg font-semibold text-onSurface dark:text-onSurface-dark">
-                            {t('settings.locationModal.title')}
-                        </Text>
-                        <Pressable onPress={closeAndResetModal}>
-                            <Text className="text-accent dark:text-accent-dark font-semibold">{t('common.close')}</Text>
-                        </Pressable>
+                <DialogCard
+                    title={t('settings.locationModal.title')}
+                    actions={<ThemedButton mode="text" title={t('common.close')} onPress={closeAndResetModal} />}
+                >
+                    <View className="flex-row items-center gap-2">
+                        <View className="flex-1">
+                            <ThemedTextInput
+                                label={t('settings.locationModal.searchPlaceholder')}
+                                value={locationQuery}
+                                onChangeText={setLocationQuery}
+                                onSubmitEditing={searchLocation}
+                                returnKeyType="search"
+                                autoFocus
+                                className="my-0"
+                            />
+                        </View>
+                        <ThemedButton
+                            mode="contained"
+                            title={isSearching ? t('settings.locationModal.searching') : t('settings.locationModal.searchButton')}
+                            onPress={searchLocation}
+                            disabled={isSearching || !locationQuery.trim()}
+                            className="my-0"
+                        />
                     </View>
 
-                    <TextInput
-                        className="bg-surface dark:bg-surface-dark text-onSurface dark:text-onSurface-dark border border-outlineStrong dark:border-outlineStrong-dark rounded-lg px-3 py-2 mb-3"
-                        placeholder={t('settings.locationModal.searchPlaceholder')}
-                        placeholderTextColor={colors.muted}
-                        value={locationQuery}
-                        onChangeText={setLocationQuery}
-                        onSubmitEditing={searchLocation}
-                        returnKeyType="search"
-                    />
-                    <ThemedButton
-                        mode="contained"
-                        title={isSearching ? t('settings.locationModal.searching') : t('settings.locationModal.searchButton')}
-                        onPress={searchLocation}
-                        disabled={isSearching}
-                    />
-
-                    <ScrollView className="mt-4 max-h-64">
-                        {locationResults.map((loc, idx) => (
-                            <Pressable
-                                key={`${loc.name}-${idx}`}
-                                onPress={() => applyLocation(loc)}
-                                onHoverIn={() => setHoveredLocation(loc)}
-                                onHoverOut={() => setHoveredLocation(null)}
-                                className="border border-outline dark:border-outline-dark rounded-lg p-3 mb-2"
-                            >
-                                <Text className="text-onSurface dark:text-onSurface-dark font-semibold">
-                                    {loc.name}
-                                </Text>
-                                <Text className="text-xs text-muted dark:text-muted-dark">
-                                    {loc.country ?? t('common.unknown')}{loc.state ? `, ${loc.state}` : ""}
-                                </Text>
-                            </Pressable>
-                        ))}
-                    </ScrollView>
-
-                    {locationResults.length > 0 && (
-                        <View className="mt-3 p-3 rounded-lg bg-surfaceVariant dark:bg-surfaceVariant-dark">
-                            <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-1">
-                                {t('settings.locationModal.details')}
-                            </Text>
-                            <Text className="text-xs text-muted dark:text-muted-dark">
-                                {hoveredLocation?.name ?? "—"}
-                            </Text>
-                            <Text className="text-xs text-muted dark:text-muted-dark">
-                                {hoveredLocation
-                                    ? `${hoveredLocation.country ?? t('settings.locationModal.unknownCountry')}${hoveredLocation.state ? `, ${hoveredLocation.state}` : ""}`
-                                    : "—"
-                                }
-                            </Text>
-                            <Text className="text-xs text-muted dark:text-muted-dark">
-                                {hoveredLocation
-                                    ? t('settings.locationModal.coordinates', { lat: hoveredLocation.lat.toFixed(4), lon: hoveredLocation.lon.toFixed(4) })
-                                    : t('settings.locationModal.hoverHint')
-                                }
-                            </Text>
-                        </View>
-                    )}
-                </View>
+                    {locationResults.length > 0 ? (
+                        <ScrollView className="mt-4 max-h-72">
+                            <View className="gap-2">
+                                {locationResults.map((loc, idx) => (
+                                    <Pressable
+                                        key={`${loc.name}-${idx}`}
+                                        onPress={() => applyLocation(loc)}
+                                        accessibilityRole="button"
+                                        className="rounded-lg p-3 bg-surfaceVariant dark:bg-surfaceVariant-dark hover:bg-accentContainer dark:hover:bg-accentContainer-dark active:opacity-80"
+                                    >
+                                        <Text className="text-sm text-onSurface dark:text-onSurface-dark font-semibold">
+                                            {loc.name}
+                                        </Text>
+                                        <Text className="text-xs text-muted dark:text-muted-dark mt-0.5">
+                                            {loc.country ?? t('settings.locationModal.unknownCountry')}{loc.state ? `, ${loc.state}` : ""}
+                                            {" · "}
+                                            <Text className="font-mono">{loc.lat.toFixed(2)}, {loc.lon.toFixed(2)}</Text>
+                                        </Text>
+                                    </Pressable>
+                                ))}
+                            </View>
+                        </ScrollView>
+                    ) : null}
+                </DialogCard>
             </CustomModal>
         </Screen>
     );

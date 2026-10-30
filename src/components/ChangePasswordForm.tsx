@@ -3,7 +3,8 @@ import { TextInputInstance, View } from "react-native";
 import { ApiResponse, restService } from "@/src/services/RestService";
 import PasswordInput from "@/src/components/PasswordInput";
 import ThemedButton from "@/src/components/themed/ThemedButton";
-import { Text } from "react-native-paper";
+import DialogCard from "@/src/components/DialogCard";
+import Banner from "@/src/components/Banner";
 import { useTranslation } from "react-i18next";
 import { useTimeout } from "@/src/hooks/useTimeout";
 
@@ -50,24 +51,27 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
     };
 
     return (
-        <View className="p-6 rounded-xl self-center w-full max-w-[400px] bg-surface dark:bg-surface-dark">
-            <Text
-                variant="titleMedium"
-                className="text-lg font-semibold mb-4 text-onSurface dark:text-onSurface-dark"
-            >
-                {t('password.changePassword')}
-            </Text>
-
+        <DialogCard
+            title={t('password.changePassword')}
+            actions={apiResponse?.ok ? (
+                <ThemedButton mode="contained" onPress={onCancel} title={t('common.close')} className="my-0" />
+            ) : (
+                <>
+                    <ThemedButton mode="text" onPress={onCancel} title={t('common.cancel')} className="my-0" />
+                    <ThemedButton mode="contained" onPress={handleConfirm} title={t('password.confirm')} className="my-0" />
+                </>
+            )}
+        >
             {apiResponse && apiResponse.data?.message && (
-                <View className={`my-3 p-3 rounded-lg ${apiResponse.ok ? 'bg-success/10' : 'bg-error/10'}`}>
-                    <Text variant="bodyMedium" className={`text-center font-medium ${apiResponse.ok ? 'text-success dark:text-success-dark' : 'text-error dark:text-error-dark'}`}>
-                        {apiResponse.data.message}
-                    </Text>
-                </View>
+                <Banner
+                    variant={apiResponse.ok ? "success" : "error"}
+                    message={apiResponse.data.message}
+                    className="mb-2"
+                />
             )}
 
             {!apiResponse?.ok && (
-                <View className="gap-2">
+                <View>
                     <PasswordInput
                         label={t('password.currentPassword')}
                         value={currentPassword}
@@ -95,18 +99,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
                     />
                 </View>
             )}
-
-            <View className="flex-row justify-end gap-3 mt-5">
-                {apiResponse?.ok ? (
-                    <ThemedButton mode="contained" onPress={onCancel} title={t('common.close')} className="flex-1" />
-                ) : (
-                    <>
-                        <ThemedButton mode="outlined" onPress={onCancel} title={t('common.cancel')} />
-                        <ThemedButton mode="contained" onPress={handleConfirm} title={t('password.confirm')} />
-                    </>
-                )}
-            </View>
-        </View>
+        </DialogCard>
     );
 }
 

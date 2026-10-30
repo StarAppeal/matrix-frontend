@@ -1,14 +1,15 @@
 import React, {useState} from "react";
-import {View, ActivityIndicator, Text, TouchableOpacity, Linking} from "react-native";
+import {View, ActivityIndicator, Text, Linking} from "react-native";
 import {ImagePickerSuccessResult} from "expo-image-picker";
-import {MaterialIcons, Feather} from '@expo/vector-icons';
 import {S3File, restService} from "@/src/services/RestService";
 import {useColors} from "@/src/hooks/useColors";
 import {useMatrixStore} from "@/src/stores";
 import CustomImagePicker from "@/src/components/ImagePicker";
 import ThemedButton from "@/src/components/themed/ThemedButton";
-import CustomModal from "@/src/components/themed/CustomModal";
-import ErrorMessage from "@/src/components/ErrorMessage";
+import ConfirmDialog from "@/src/components/ConfirmDialog";
+import IconButton from "@/src/components/IconButton";
+import FieldLabel from "@/src/components/FieldLabel";
+import Banner from "@/src/components/Banner";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
 import {ImageFitMode} from "@/src/model/User";
@@ -170,12 +171,10 @@ export default function ImageScreen() {
                 </View>
             )}
 
-            {actionError && <ErrorMessage message={actionError} className="mt-2"/>}
+            {actionError && <Banner message={actionError} className="mt-2"/>}
 
             <View className="mt-4">
-                <Text className="text-sm font-medium text-onSurface dark:text-onSurface-dark mb-2">
-                    {t('modes.imageScreen.imageFit')}
-                </Text>
+                <FieldLabel>{t('modes.imageScreen.imageFit')}</FieldLabel>
                 <ThemedSegmentedButtons
                     value={imageConfig.fit}
                     onValueChange={handleFitChange}
@@ -221,64 +220,50 @@ export default function ImageScreen() {
                                       numberOfLines={1}>
                                     {item.originalName}
                                 </Text>
-                                <Text className="text-xs text-muted dark:text-muted-dark">
+                                <Text className="text-xs font-mono text-muted dark:text-muted-dark">
                                     {(item.size / 1024).toFixed(1)} KB
                                     • {new Date(item.lastModified).toLocaleDateString(i18n.language)}
                                 </Text>
                             </View>
 
                             <View className="flex-row absolute top-3 right-3 gap-2">
-                                <TouchableOpacity
-                                    className="w-10 h-10 rounded-lg justify-center items-center bg-surface dark:bg-surface-dark border border-outline dark:border-outline-dark"
+                                <IconButton
+                                    icon="check"
+                                    tone="accent"
+                                    label={t('modes.imageScreen.useOnMatrix')}
                                     onPress={() => selectImageForMatrix(item.key)}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={t('modes.imageScreen.useOnMatrix')}
-                                >
-                                    <Feather name="check" size={20} color={colors.accent}/>
-                                </TouchableOpacity>
-
-                                <TouchableOpacity
-                                    className="w-10 h-10 rounded-lg justify-center items-center bg-surface dark:bg-surface-dark border border-outline dark:border-outline-dark"
+                                />
+                                <IconButton
+                                    icon="external-link"
+                                    label={t('modes.imageScreen.viewFile')}
                                     onPress={() => viewFile(item.key)}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={t('modes.imageScreen.viewFile')}
-                                >
-                                    <MaterialIcons name="visibility" size={20} color={colors.onSurface}/>
-                                </TouchableOpacity>
-
-                                <TouchableOpacity
-                                    className="w-10 h-10 rounded-lg justify-center items-center bg-surface dark:bg-surface-dark border border-outline dark:border-outline-dark"
+                                />
+                                <IconButton
+                                    icon="trash-2"
+                                    tone="error"
+                                    label={t('common.delete')}
                                     onPress={() => setDeletingFile(item.key)}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={t('common.delete')}
-                                >
-                                    <MaterialIcons name="delete" size={20} color={colors.error}/>
-                                </TouchableOpacity>
+                                />
                             </View>
                         </View>
                     ))}
                 </View>
             )}
 
-            <CustomModal
+            <ConfirmDialog
                 isVisible={!!deletingFile}
-                onClose={() => setDeletingFile(null)}
-            >
-                <View className="w-full max-w-sm self-center rounded-xl bg-surface dark:bg-surface-dark p-6">
-                    <Text
-                        className="text-lg font-semibold text-center text-onSurface dark:text-onSurface-dark mb-2">{t('modes.imageScreen.deleteConfirmTitle')}</Text>
-                    <Text className="text-sm text-center text-muted dark:text-muted-dark mb-6">{t('modes.imageScreen.deleteConfirmDescription')}</Text>
-                    <View className="gap-2">
-                        <ThemedButton onPress={() => {
-                            if (deletingFile) {
-                                deleteFile(deletingFile);
-                                setDeletingFile(null);
-                            }
-                        }} title={t('common.yesDelete')} mode="contained" destructive/>
-                        <ThemedButton onPress={() => setDeletingFile(null)} title={t('common.cancel')} mode="outlined"/>
-                    </View>
-                </View>
-            </CustomModal>
+                title={t('modes.imageScreen.deleteConfirmTitle')}
+                description={t('modes.imageScreen.deleteConfirmDescription')}
+                confirmLabel={t('common.yesDelete')}
+                destructive
+                onConfirm={() => {
+                    if (deletingFile) {
+                        deleteFile(deletingFile);
+                        setDeletingFile(null);
+                    }
+                }}
+                onCancel={() => setDeletingFile(null)}
+            />
         </ModeScreenLayout>
     );
 }

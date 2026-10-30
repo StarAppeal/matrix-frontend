@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { View, Text } from "react-native";
+import { View } from "react-native";
+import Banner from "@/src/components/Banner";
 import { useTranslation } from "react-i18next";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import { useMatrixStore } from "@/src/stores";
@@ -49,13 +50,7 @@ export default function SaveToMatrixButton({ mode, className, disabled }: SaveTo
 
     return (
         <View className={`gap-2 ${className || ''}`}>
-            {feedback && (
-                <View className={`p-3 rounded-xl ${feedback.type === 'success' ? 'bg-success/10' : 'bg-error/10'}`}>
-                    <Text className={`text-center text-sm font-medium ${feedback.type === 'success' ? 'text-success dark:text-success-dark' : 'text-error dark:text-error-dark'}`}>
-                        {feedback.message}
-                    </Text>
-                </View>
-            )}
+            {feedback && <Banner variant={feedback.type} message={feedback.message} />}
             <ThemedButton
                 mode="contained"
                 onPress={handleSave}

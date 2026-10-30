@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { View, Text } from "react-native";
 import { useAuth } from "@/src/stores/authStore";
 import Screen from "@/src/components/Screen";
-import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
+import SwitchRow from "@/src/components/SwitchRow";
+import Card from "@/src/components/Card";
 import { useMatrixStore } from "@/src/stores";
 import { restService } from "@/src/services/RestService";
 import { useTranslation } from "react-i18next";
@@ -49,17 +49,15 @@ export default function HomeScreen() {
 
     return (
         <Screen title={t('home.welcome', { name: authenticatedUser?.name ? `, ${authenticatedUser.name}` : '' })}>
-            <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark">
-                <Text className="text-left mb-3 font-bold text-base text-onSurface dark:text-onSurface-dark">
-                    {t('home.quickSettings')}
-                </Text>
-                <ThemedCheckbox
-                    label={isSaving ? t('home.saving') : t('home.energySaving')}
-                    description={t('home.energySavingDescription')}
+            <Card title={t('home.quickSettings')}>
+                <SwitchRow
+                    label={t('home.energySaving')}
+                    description={isSaving ? t('home.saving') : t('home.energySavingDescription')}
                     value={globalMode === "idle"}
                     onValueChange={handleIdleToggle}
+                    disabled={isSaving}
                 />
-            </View>
+            </Card>
         </Screen>
     );
 }

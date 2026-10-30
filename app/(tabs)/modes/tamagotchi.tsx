@@ -4,7 +4,7 @@ import {useIsFocused} from "expo-router";
 import {restService, TamagotchiResponse} from "@/src/services/RestService";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedButton from "@/src/components/themed/ThemedButton";
-import ErrorMessage from "@/src/components/ErrorMessage";
+import Banner from "@/src/components/Banner";
 import {useTimeout} from "@/src/hooks/useTimeout";
 import {useTranslation} from "react-i18next";
 
@@ -140,15 +140,11 @@ export default function TamagotchiScreen() {
                 </View>
             </View>
 
-            {actionError && <ErrorMessage message={actionError} className="mt-4"/>}
+            {actionError && <Banner message={actionError} className="mt-4"/>}
 
             {isDead && (
                 <>
-                <View className="mt-4 p-3 bg-error/10 rounded-lg">
-                    <Text className="text-center text-error dark:text-error-dark font-semibold">
-                        {t('modes.tamagotchiScreen.dead')}
-                    </Text>
-                </View>
+                <Banner message={t('modes.tamagotchiScreen.dead')} className="mt-4"/>
             <ThemedButton mode="contained" title={t('modes.tamagotchiScreen.revive')} onPress={() => performAction("revive")
             } />
                 </>

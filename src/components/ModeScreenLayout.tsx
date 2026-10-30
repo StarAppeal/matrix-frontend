@@ -4,6 +4,7 @@ import { Feather } from "@expo/vector-icons";
 import ThemedBackground from "@/src/components/themed/ThemedBackground";
 import ThemedHeader from "@/src/components/themed/ThemedHeader";
 import SaveToMatrixButton from "@/src/components/SaveToMatrixButton";
+import Banner from "@/src/components/Banner";
 import MatrixPreview, { AdditionalInitialPayload } from "@/src/components/MatrixPreview";
 import { useColors } from "@/src/hooks/useColors";
 import { MatrixState } from "@/src/model/User";
@@ -84,9 +85,7 @@ export default function ModeScreenLayout({
                                             </Text>
                                         )}
                                         {warningText && (
-                                            <Text className="text-sm text-warning dark:text-warning-dark text-center mt-2">
-                                                {warningText}
-                                            </Text>
+                                            <Banner variant="warning" message={warningText} className="mt-3" />
                                         )}
                                     </View>
 
