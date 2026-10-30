@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {View, ActivityIndicator, Text, Linking} from "react-native";
+import {View, ActivityIndicator, Text, Linking, Platform} from "react-native";
 import {ImagePickerSuccessResult} from "expo-image-picker";
 import {S3File, restService} from "@/src/services/RestService";
 import {useColors} from "@/src/hooks/useColors";
@@ -52,17 +52,30 @@ export default function ImageScreen() {
                 setUploading(true);
                 setActionError(null);
                 const formData = new FormData();
-                const fileBlob = ('file' in selectedAsset && selectedAsset.file) ?
-                    selectedAsset.file as Blob :
-                    await fetch(selectedAsset.uri).then(r => r.blob());
-
-                if (fileBlob.size > MAX_UPLOAD_BYTES) {
-                    setActionError(t('modes.imageScreen.fileTooLarge'));
-                    return;
-                }
-
                 const fileName = selectedAsset.fileName || 'upload.jpg';
-                formData.append('image', fileBlob, fileName);
+
+                if (Platform.OS === 'web') {
+                    const fileBlob = ('file' in selectedAsset && selectedAsset.file) ?
+                        selectedAsset.file as Blob :
+                        await fetch(selectedAsset.uri).then(r => r.blob());
+
+                    if (fileBlob.size > MAX_UPLOAD_BYTES) {
+                        setActionError(t('modes.imageScreen.fileTooLarge'));
+                        return;
+                    }
+                    formData.append('image', fileBlob, fileName);
+                } else {
+                    // React Native's FormData sends files from a {uri, name, type} descriptor, not from a Blob
+                    if (selectedAsset.fileSize && selectedAsset.fileSize > MAX_UPLOAD_BYTES) {
+                        setActionError(t('modes.imageScreen.fileTooLarge'));
+                        return;
+                    }
+                    formData.append('image', {
+                        uri: selectedAsset.uri,
+                        name: fileName,
+                        type: selectedAsset.mimeType ?? 'image/jpeg',
+                    } as unknown as Blob);
+                }
 
                 const response = await restService.uploadFile(formData);
                 if (response.ok) {
