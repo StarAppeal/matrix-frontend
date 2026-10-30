@@ -9,7 +9,7 @@ export default function Root({ children }: PropsWithChildren) {
     const { htmlAttributes, bodyAttributes, headNodes, bodyNodes } = useServerDocumentContext();
 
     return (
-        <html lang="de" {...htmlAttributes}>
+        <html lang="en" {...htmlAttributes}>
         <head>
             <meta charSet="utf-8" />
             <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
