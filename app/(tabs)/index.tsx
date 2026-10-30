@@ -7,6 +7,7 @@ import Screen from "@/src/components/Screen";
 import SwitchRow from "@/src/components/SwitchRow";
 import Card from "@/src/components/Card";
 import Banner from "@/src/components/Banner";
+import StatusDot from "@/src/components/devices/StatusDot";
 import { useMatrixStore } from "@/src/stores";
 import { Device, restService } from "@/src/services/RestService";
 import ThemedButton from "@/src/components/themed/ThemedButton";
@@ -109,9 +110,7 @@ export default function HomeScreen() {
                         <Banner message={loadError} />
                     ) : (
                         <View className="flex-row items-center gap-3">
-                            <View
-                                className={`w-2.5 h-2.5 rounded-full ${device?.online ? 'bg-success dark:bg-success-dark' : 'bg-outlineStrong dark:bg-outlineStrong-dark'}`}
-                            />
+                            <StatusDot online={!!device?.online} />
                             <Text className="flex-1 text-sm font-medium text-onSurface dark:text-onSurface-dark" numberOfLines={1}>
                                 {device?.name ?? t('common.loading')}
                             </Text>

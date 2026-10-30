@@ -7,6 +7,7 @@ import CustomModal from "@/src/components/themed/CustomModal";
 import ConfirmDialog from "@/src/components/ConfirmDialog";
 import Banner from "@/src/components/Banner";
 import DialogCard from "@/src/components/DialogCard";
+import StatusDot from "@/src/components/devices/StatusDot";
 import { ApiResponse, Device, restService } from "@/src/services/RestService";
 
 type Dialog = "rename" | "wifiReset" | "remove" | null;
@@ -73,10 +74,7 @@ export default function DeviceCard({ device, onChanged }: Props) {
     return (
         <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark gap-1">
             <View className="flex-row items-center gap-3">
-                <View
-                    className={`w-3 h-3 rounded-full ${device.online ? 'bg-success' : 'bg-muted dark:bg-muted-dark'}`}
-                    accessibilityLabel={device.online ? t('devices.online') : t('devices.offline')}
-                />
+                <StatusDot online={device.online} label={device.online ? t('devices.online') : t('devices.offline')} />
                 <Text className="flex-1 text-base font-semibold text-onSurface dark:text-onSurface-dark">
                     {device.name}
                 </Text>
