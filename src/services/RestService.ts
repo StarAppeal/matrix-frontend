@@ -210,14 +210,14 @@ class RestService {
         const query = `?variant=${encodeURIComponent(variant)}`;
         return this.request<ApiResponse<{ url: string }>>(
             'GET',
-            `/storage/files/${objectKey}/url${query}`
+            `/storage/files/${encodeURIComponent(objectKey)}/url${query}`
         );
     }
 
     async deleteFile(objectKey: string): Promise<ApiResponse<{ message: string }>> {
         return this.request<ApiResponse<{ message: string }>>(
             'DELETE',
-            `/storage/files/${objectKey}`
+            `/storage/files/${encodeURIComponent(objectKey)}`
         );
     }
 
@@ -225,7 +225,7 @@ class RestService {
         try {
             const fitQuery = fit ? `&fit=${encodeURIComponent(fit)}` : "";
             const response = await this.api.get<ArrayBuffer>(
-                `/preview/s3?mode=${mode}&s3_key=${encodeURIComponent(s3_key)}${fitQuery}`,
+                `/preview/s3?mode=${encodeURIComponent(mode)}&s3_key=${encodeURIComponent(s3_key)}${fitQuery}`,
                 {
                     responseType: "arraybuffer",
                 }
@@ -241,7 +241,7 @@ class RestService {
         try {
             const fitQuery = fit ? `&fit=${encodeURIComponent(fit)}` : "";
             const response = await this.api.get<ArrayBuffer>(
-                `/preview/url?mode=${mode}&url=${encodeURIComponent(url)}${fitQuery}`,
+                `/preview/url?mode=${encodeURIComponent(mode)}&url=${encodeURIComponent(url)}${fitQuery}`,
                 {
                     responseType: "arraybuffer",
                 }
