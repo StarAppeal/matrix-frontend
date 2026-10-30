@@ -19,6 +19,7 @@ export default function ImageScreen() {
     const [showFiles, setShowFiles] = useState(false);
     const [loadingFiles, setLoadingFiles] = useState(false);
     const [deletingFile, setDeletingFile] = useState<string | null>(null);
+    const [actionError, setActionError] = useState<string | null>(null);
     const {colors} =useColors();
 
     const updateImageConfig = useMatrixStore((s) => s.updateImageConfig);
@@ -43,6 +44,7 @@ export default function ImageScreen() {
             const selectedAsset = result.assets[0];
             try {
                 setUploading(true);
+                setActionError(null);
                 const formData = new FormData();
                 const fileBlob = ('file' in selectedAsset && selectedAsset.file) ?
                     selectedAsset.file as Blob :
@@ -54,9 +56,12 @@ export default function ImageScreen() {
                 const response = await restService.uploadFile(formData);
                 if (response.ok) {
                     fetchStoredFiles();
+                } else {
+                    setActionError(response.data?.message || t('common.error'));
                 }
             } catch (error) {
                 console.error("Error uploading:", error);
+                setActionError(t('common.connectionError'));
             } finally {
                 setUploading(false);
             }
@@ -90,8 +95,18 @@ export default function ImageScreen() {
     };
 
     const deleteFile = async (objectKey: string) => {
-        const response = await restService.deleteFile(objectKey);
-        if (response.ok) fetchStoredFiles();
+        setActionError(null);
+        try {
+            const response = await restService.deleteFile(objectKey);
+            if (response.ok) {
+                fetchStoredFiles();
+            } else {
+                setActionError(response.data?.message || t('common.error'));
+            }
+        } catch (error) {
+            console.error("Error deleting file:", error);
+            setActionError(t('common.connectionError'));
+        }
     };
 
     const imageConfig = useMatrixStore((s) => s.matrixState.image);
@@ -134,6 +149,12 @@ export default function ImageScreen() {
                         onCanceled={() => console.log("Canceled")}
                     />
                 </View>
+            )}
+
+            {actionError && (
+                <Text className="text-sm text-error dark:text-error-dark text-center mt-2">
+                    {actionError}
+                </Text>
             )}
 
             <View className="mt-4">

@@ -32,7 +32,14 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
             return;
         }
 
-        const response = await restService.changeSelfPassword(currentPassword, password, confirmPassword);
+        let response: ApiResponse<{ message: string }>;
+        try {
+            response = await restService.changeSelfPassword(currentPassword, password, confirmPassword);
+        } catch (e) {
+            console.error("Error changing password:", e);
+            setApiResponse({ ok: false, data: { message: t('common.connectionError') } });
+            return;
+        }
         setApiResponse(response);
 
         if (response.ok) {

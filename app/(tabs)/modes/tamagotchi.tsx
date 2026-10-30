@@ -33,6 +33,7 @@ export default function TamagotchiScreen() {
     const isFocused = useIsFocused();
     const [stats, setStats] = useState<TamoStats | null>(null);
     const [loadingAction, setLoadingAction] = useState(false);
+    const [actionError, setActionError] = useState<string | null>(null);
 
     useEffect(() => {
         if (!isFocused) return;
@@ -59,6 +60,7 @@ export default function TamagotchiScreen() {
 
     const performAction = async (action: "feed" | "play" | "clean" | "sleep" | "awake" | "revive") => {
         setLoadingAction(true);
+        setActionError(null);
         try {
             let res;
             if (action === "feed") res = await restService.feedTamagotchi();
@@ -70,7 +72,12 @@ export default function TamagotchiScreen() {
 
             if (res?.ok && res.data) {
                 setStats(res.data);
+            } else {
+                setActionError(t('common.error'));
             }
+        } catch (e) {
+            console.error(`Tamagotchi action "${action}" failed`, e);
+            setActionError(t('common.connectionError'));
         } finally {
             setTimeout(() => setLoadingAction(false), 1000);
         }
@@ -139,6 +146,12 @@ export default function TamagotchiScreen() {
                     />
                 </View>
             </View>
+
+            {actionError && (
+                <Text className="text-sm text-error dark:text-error-dark text-center mt-2">
+                    {actionError}
+                </Text>
+            )}
 
             {isDead && (
                 <>
