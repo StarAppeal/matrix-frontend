@@ -12,6 +12,7 @@
     "reset-project": "node ./scripts/reset-project.js",
     "test": "jest --watchAll",
     "lint": "expo lint",
+    "typecheck": "tsc --noEmit",
     "build": "npm run build-web && npx tsc --project tsconfig.server.json",
     "start:prod": "node dist/server.js"
   },

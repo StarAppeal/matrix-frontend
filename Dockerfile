@@ -29,6 +29,9 @@ RUN npm install
 
 COPY . .
 
+# Fail the build before exporting if types or lint are broken
+RUN npm run typecheck && npx eslint src app
+
 RUN npm run build-web
 RUN npx tsc --project tsconfig.server.json
 
