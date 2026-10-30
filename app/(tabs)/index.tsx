@@ -1,4 +1,4 @@
-import React, {  useState } from "react";
+import React, { useRef, useState } from "react";
 import { View, Text } from "react-native";
 import { useAuth } from "@/src/stores/authStore";
 import ThemedBackground from "@/src/components/themed/ThemedBackground";
@@ -7,6 +7,7 @@ import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
 import { useMatrixStore } from "@/src/stores";
 import { restService } from "@/src/services/RestService";
 import { useTranslation } from "react-i18next";
+import { MatrixState } from "@/src/model/User";
 
 export default function HomeScreen() {
     const { authenticatedUser } = useAuth();
@@ -15,17 +16,27 @@ export default function HomeScreen() {
     const setGlobalMode = useMatrixStore(s => s.setGlobalMode);
 
     const [isSaving, setIsSaving] = useState(false);
+    // Mode to restore when energy saving is turned off; unknown after a reload, so fall back to "text"
+    const modeBeforeIdle = useRef<MatrixState['global']['mode']>("text");
 
     const handleIdleToggle = async (val: boolean) => {
         setIsSaving(true);
-        const newMode = val ? "idle" : "text";
+        const previousMode = globalMode;
+        if (val && previousMode !== "idle") {
+            modeBeforeIdle.current = previousMode;
+        }
+        const newMode = val ? "idle" : modeBeforeIdle.current;
 
         try {
             setGlobalMode(newMode);
             const updatedState = useMatrixStore.getState().matrixState;
-            await restService.updateLastState(updatedState);
+            const response = await restService.updateLastState(updatedState);
+            if (!response.ok) {
+                setGlobalMode(previousMode);
+            }
         } catch (e) {
             console.error("Error while toggling idle", e);
+            setGlobalMode(previousMode);
         } finally {
             setIsSaving(false);
         }
