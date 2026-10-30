@@ -47,6 +47,9 @@ export default function TabLayout() {
                     name="modes"
                     options={{
                         title: t('tabs.modes', 'Modes'),
+                        // Leaving the tab resets its stack, so returning (e.g. Home -> "Choose mode")
+                        // lands on the overview instead of stacking a second one on top of a mode screen
+                        popToTopOnBlur: true,
                         tabBarIcon: ({color}) => <Feather size={22} name="grid" color={color as string}/>,
                     }}
                 />
