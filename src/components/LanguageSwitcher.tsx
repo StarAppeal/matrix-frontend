@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { saveInStorage, LANGUAGE_KEY } from '../utils/secureStorage';
+import { storage, LANGUAGE_KEY } from '../utils/secureStorage';
 
 export default function LanguageSwitcher() {
     const { i18n } = useTranslation();
@@ -9,7 +9,7 @@ export default function LanguageSwitcher() {
     const toggleLanguage = async () => {
         const newLang = i18n.language === 'en' ? 'de' : 'en';
         i18n.changeLanguage(newLang);
-        await saveInStorage(LANGUAGE_KEY, newLang);
+        await storage.setItem(LANGUAGE_KEY, newLang);
     };
 
     return (

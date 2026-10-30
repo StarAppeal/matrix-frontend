@@ -2,7 +2,7 @@ import { createInstance, type i18n as I18n } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import * as Localization from 'expo-localization';
 import { Platform } from 'react-native';
-import { getFromStorage, LANGUAGE_KEY } from '../utils/secureStorage';
+import { storage, LANGUAGE_KEY } from '../utils/secureStorage';
 
 import en from './locales/en.json';
 import de from './locales/de.json';
@@ -42,7 +42,7 @@ i18n
   });
 
 // The saved choice lives in SecureStore on native, which is async, so apply it once loaded
-getFromStorage(LANGUAGE_KEY).then((savedLanguage) => {
+storage.getItem(LANGUAGE_KEY).then((savedLanguage) => {
   if (savedLanguage && savedLanguage !== i18n.language) {
     i18n.changeLanguage(savedLanguage);
   }

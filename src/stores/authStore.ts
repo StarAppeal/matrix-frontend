@@ -1,31 +1,18 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { Platform } from 'react-native';
-import * as SecureStore from 'expo-secure-store';
+import { storage } from '@/src/utils/secureStorage';
 import { User } from '@/src/model/User';
 import { restService, setTokenProvider, setUnauthorizedHandler } from '@/src/services/RestService';
 import { useMatrixStore } from './matrixStore';
 
-const authStorage = {
-    getItem: async (name: string): Promise<string | null> => {
-        if (Platform.OS === 'web') {
-            return null;
-        }
-        return await SecureStore.getItemAsync(name);
-    },
-    setItem: async (name: string, value: string): Promise<void> => {
-        if (Platform.OS === 'web') {
-            return;
-        }
-        await SecureStore.setItemAsync(name, value);
-    },
-    removeItem: async (name: string): Promise<void> => {
-        if (Platform.OS === 'web') {
-            return;
-        }
-        await SecureStore.deleteItemAsync(name);
-    },
+// Web authenticates via httpOnly cookie, so the token is only persisted on native
+const noopStorage = {
+    getItem: async () => null,
+    setItem: async () => {},
+    removeItem: async () => {},
 };
+const authStorage = Platform.OS === 'web' ? noopStorage : storage;
 
 export interface AuthError {
     field: string;

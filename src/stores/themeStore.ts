@@ -1,7 +1,7 @@
 import {create} from 'zustand';
 import {persist, createJSONStorage} from 'zustand/middleware';
 import {Appearance, Platform} from 'react-native';
-import * as SecureStore from 'expo-secure-store';
+import {storage} from '@/src/utils/secureStorage';
 import {CustomMD3Theme, darkTheme, lightTheme} from '@/src/core/theme';
 
 const getInitialThemeState = () => {
@@ -24,36 +24,6 @@ const getInitialThemeState = () => {
     return Appearance.getColorScheme() === 'dark';
 };
 
-const zustandStorage = {
-    getItem: async (name: string): Promise<string | null> => {
-        if (Platform.OS === 'web') {
-            if (typeof localStorage !== 'undefined') {
-                return localStorage.getItem(name);
-            }
-            return null;
-        }
-        return await SecureStore.getItemAsync(name);
-    },
-    setItem: async (name: string, value: string): Promise<void> => {
-        if (Platform.OS === 'web') {
-            if (typeof localStorage !== 'undefined') {
-                localStorage.setItem(name, value);
-            }
-        } else {
-            await SecureStore.setItemAsync(name, value);
-        }
-    },
-    removeItem: async (name: string): Promise<void> => {
-        if (Platform.OS === 'web') {
-            if (typeof localStorage !== 'undefined') {
-                localStorage.removeItem(name);
-            }
-        } else {
-            await SecureStore.deleteItemAsync(name);
-        }
-    },
-};
-
 interface ThemeState {
     isDark: boolean;
     isHydrated: boolean;
@@ -73,7 +43,7 @@ export const useThemeStore = create<ThemeState>()(
         },
         {
             name: 'theme-storage',
-            storage: createJSONStorage(() => zustandStorage),
+            storage: createJSONStorage(() => storage),
             partialize: (state) => ({isDark: state.isDark}),
             onRehydrateStorage: () => (state) => {
                 if (state) {

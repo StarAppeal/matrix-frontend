@@ -8,7 +8,7 @@ import { useMatrixStore } from "@/src/stores";
 import { restService } from "@/src/services/RestService";
 import { useTranslation } from "react-i18next";
 import { MatrixState } from "@/src/model/User";
-import { getFromStorage, MODE_BEFORE_IDLE_KEY, saveInStorage } from "@/src/utils/secureStorage";
+import { MODE_BEFORE_IDLE_KEY, storage } from "@/src/utils/secureStorage";
 
 export default function HomeScreen() {
     const authenticatedUser = useAuth((s) => s.authenticatedUser);
@@ -27,10 +27,10 @@ export default function HomeScreen() {
             if (val) {
                 // Persisted so turning energy saving off restores the mode even after a reload
                 if (previousMode !== "idle") {
-                    await saveInStorage(MODE_BEFORE_IDLE_KEY, previousMode);
+                    await storage.setItem(MODE_BEFORE_IDLE_KEY, previousMode);
                 }
             } else {
-                const savedMode = await getFromStorage(MODE_BEFORE_IDLE_KEY);
+                const savedMode = await storage.getItem(MODE_BEFORE_IDLE_KEY);
                 newMode = savedMode && savedMode !== "idle" ? savedMode as MatrixState['global']['mode'] : "text";
             }
 
