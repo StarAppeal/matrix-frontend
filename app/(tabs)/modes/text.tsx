@@ -37,11 +37,8 @@ export default function TextScreen() {
                 <ThemedSegmentedButtons
                     value={textConfig.size.toString()}
                     onValueChange={(val) => updateTextProp({size: parseInt(val, 10)})}
-                    options={{
-                        '1': t('modes.textScreen.small'),
-                        '2': t('modes.textScreen.medium'),
-                        '3': t('modes.textScreen.large'),
-                    }}
+                    // One option per font the controller ships (fonts/tamzen/1-5.bdf)
+                    options={{'1': '1', '2': '2', '3': '3', '4': '4', '5': '5'}}
                     className="my-0"
                 />
             </View>
