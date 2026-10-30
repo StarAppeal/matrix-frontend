@@ -149,10 +149,7 @@ export default function ImageScreen() {
             mode="image"
             title={t('modes.imageScreen.title')}
             subtitle={t('modes.imageScreen.subtitle')}
-            icon="image"
             additionalBinaryPayload={binaryBuffer}
-            settingsTitle={t('modes.imageScreen.settingsTitle')}
-            settingsDescription={t('modes.imageScreen.settingsDescription')}
         >
             {uploading ? (
                 <View className="justify-center items-center py-6">

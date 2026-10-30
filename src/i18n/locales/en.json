@@ -45,8 +45,6 @@
     "textScreen": {
       "title": "Text",
       "subtitle": "Scrolling text on the matrix",
-      "settingsTitle": "Display",
-      "settingsDescription": "Text, size, speed and color.",
       "yourText": "Text",
       "fontSize": "Font size",
       "small": "Small",
@@ -65,8 +63,6 @@
     "imageScreen": {
       "title": "Images",
       "subtitle": "Images and GIFs on the matrix",
-      "settingsTitle": "Images",
-      "settingsDescription": "Upload images or GIFs and show one of them.",
       "uploading": "Uploading...",
       "imageFit": "Image fit",
       "fitContain": "Contain",
@@ -87,23 +83,17 @@
       "title": "Music",
       "subtitle": "What's playing on Last.fm",
       "warningText": "Connect Last.fm in the settings to use this mode.",
-      "settingsTitle": "Display",
-      "settingsDescription": "How the album cover is shown.",
       "fullscreen": "Fullscreen",
       "fullscreenDescription": "Album cover across the whole matrix"
     },
     "clockScreen": {
       "title": "Clock",
       "subtitle": "Time with current weather",
-      "settingsTitle": "Display",
-      "settingsDescription": "Weather uses the location from your settings.",
       "clockColor": "Clock color"
     },
     "golScreen": {
       "title": "Game of Life",
       "subtitle": "Conway's cellular automaton",
-      "settingsTitle": "Simulation",
-      "settingsDescription": "Cell size, speed and color.",
       "cellSize": "Cell size",
       "1px": "1 Pixel",
       "2px": "2 Pixels",
@@ -117,8 +107,6 @@
     "tamagotchiScreen": {
       "title": "Tamagotchi",
       "subtitle": "Your virtual pet",
-      "settingsTitle": "Status",
-      "settingsDescription": "Stats refresh every 10 seconds.",
       "hunger": "Hunger",
       "happiness": "Happiness",
       "energy": "Energy",

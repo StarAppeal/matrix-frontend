@@ -39,13 +39,10 @@ export default function MusicScreen() {
             mode="music"
             title={t('modes.musicScreen.title')}
             subtitle={t('modes.musicScreen.subtitle')}
-            icon="music"
             additionalPayload={mockMusicData}
             additionalBinaryPayload={binaryBuffer}
             disableSave={!hasLastFm}
             warningText={!hasLastFm ? t('modes.musicScreen.warningText') : undefined}
-            settingsTitle={t('modes.musicScreen.settingsTitle')}
-            settingsDescription={t('modes.musicScreen.settingsDescription')}
         >
             <SwitchRow
                 label={t('modes.musicScreen.fullscreen')}

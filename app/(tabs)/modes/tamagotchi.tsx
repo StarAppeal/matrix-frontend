@@ -88,10 +88,7 @@ export default function TamagotchiScreen() {
             mode="tamagotchi"
             title={t('modes.tamagotchiScreen.title')}
             subtitle={t('modes.tamagotchiScreen.subtitle')}
-            icon="smile"
             hidePreview={true}
-            settingsTitle={t('modes.tamagotchiScreen.settingsTitle')}
-            settingsDescription={t('modes.tamagotchiScreen.settingsDescription')}
             disableSave={false}
         >
             <View className="mb-4">

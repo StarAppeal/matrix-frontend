@@ -24,9 +24,6 @@ export default function TextScreen() {
             mode="text"
             title={t('modes.textScreen.title')}
             subtitle={t('modes.textScreen.subtitle')}
-            icon="type"
-            settingsTitle={t('modes.textScreen.settingsTitle')}
-            settingsDescription={t('modes.textScreen.settingsDescription')}
         >
             <ThemedTextInput
                 label={t('modes.textScreen.yourText')}

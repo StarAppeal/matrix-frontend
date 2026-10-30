@@ -17,9 +17,6 @@ export default function GameOfLifeScreen() {
             mode="game_of_life"
             title={t('modes.golScreen.title')}
             subtitle={t('modes.golScreen.subtitle')}
-            icon="cpu"
-            settingsTitle={t('modes.golScreen.settingsTitle')}
-            settingsDescription={t('modes.golScreen.settingsDescription')}
         >
             <View>
                 <FieldLabel>{t('modes.golScreen.cellSize')}</FieldLabel>

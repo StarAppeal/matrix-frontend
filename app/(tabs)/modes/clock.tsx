@@ -50,10 +50,7 @@ export default function ClockScreen() {
             mode="clock"
             title={t('modes.clockScreen.title')}
             subtitle={t('modes.clockScreen.subtitle')}
-            icon="clock"
             additionalPayload={combinedMemoPayload}
-            settingsTitle={t('modes.clockScreen.settingsTitle')}
-            settingsDescription={t('modes.clockScreen.settingsDescription')}
         >
             <View>
                 <FieldLabel>{t('modes.clockScreen.clockColor')}</FieldLabel>
