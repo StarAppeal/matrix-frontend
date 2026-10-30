@@ -48,6 +48,14 @@ export default function TabLayout() {
                 />
 
                 <Tabs.Screen
+                    name="devices"
+                    options={{
+                        title: t('tabs.devices', 'Devices'),
+                        tabBarIcon: ({color}) => <Feather size={28} name="monitor" color={color as string}/>,
+                    }}
+                />
+
+                <Tabs.Screen
                     name="settings"
                     options={{
                         title: t('tabs.settings', 'Settings'),

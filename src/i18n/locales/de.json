@@ -21,6 +21,7 @@
   "tabs": {
     "home": "Startseite",
     "modes": "Modi",
+    "devices": "Geräte",
     "settings": "Einstellungen"
   },
   "modes": {
@@ -207,5 +208,53 @@
     "fullscreen": "Live-Vorschau (Vollbild)",
     "unavailable": "Vorschau nicht verfügbar",
     "openFullscreen": "Vorschau im Vollbild öffnen"
+  },
+  "devices": {
+    "title": "Geräte",
+    "subtitle": "Deine verbundenen LED-Matrizen",
+    "defaultName": "LED Matrix",
+    "online": "Online",
+    "offline": "Offline",
+    "lastSeen": "Offline · zuletzt gesehen {{date}}",
+    "neverSeen": "Noch nie verbunden",
+    "firmware": "Firmware {{version}}",
+    "loadError": "Geräte konnten nicht geladen werden",
+    "offlineError": "Die Matrix ist gerade offline.",
+    "actionFailed": "Das hat nicht geklappt, bitte versuche es erneut.",
+    "empty": {
+      "title": "Noch keine Matrix verbunden",
+      "steps": "Steck die Matrix ein, scanne den QR-Code auf dem Display und wähle dein WLAN. Sobald die Matrix einen Code wie „K7F-2QX“ anzeigt, tippe auf „Gerät hinzufügen“."
+    },
+    "add": {
+      "button": "Gerät hinzufügen",
+      "title": "Gerät hinzufügen",
+      "description": "Gib den Code ein, den deine Matrix anzeigt.",
+      "codeLabel": "Code von der Matrix",
+      "nameLabel": "Name (optional)",
+      "submit": "Verbinden",
+      "replacesExisting": "Aktuell kann nur eine Matrix mit deinem Konto verbunden sein. Dein bisheriges Gerät wird dabei entkoppelt.",
+      "invalidCode": "Der Code ist ungültig oder abgelaufen. Die Matrix zeigt nach Ablauf automatisch einen neuen Code an.",
+      "tooManyAttempts": "Zu viele Versuche. Bitte warte ein paar Minuten.",
+      "failed": "Die Matrix konnte nicht verbunden werden."
+    },
+    "rename": {
+      "button": "Umbenennen",
+      "title": "Gerät umbenennen",
+      "label": "Name"
+    },
+    "wifiReset": {
+      "button": "WLAN zurücksetzen",
+      "onlyOnline": "WLAN zurücksetzen geht nur, solange die Matrix online ist.",
+      "confirmTitle": "WLAN zurücksetzen?",
+      "confirmDescription": "Die Matrix vergisst ihr WLAN und startet neu in den Einrichtungsmodus. Nutze das, wenn du umziehst oder ein neues WLAN hast. Die Verbindung zu deinem Konto bleibt bestehen.",
+      "confirm": "Zurücksetzen",
+      "started": "Die Matrix startet jetzt den Einrichtungsmodus. Scanne den QR-Code auf dem Display."
+    },
+    "remove": {
+      "button": "Entfernen",
+      "confirmTitle": "„{{name}}“ entfernen?",
+      "confirmDescription": "Die Matrix wird von deinem Konto entkoppelt und zeigt danach einen neuen Code zum Verbinden an.",
+      "confirm": "Ja, entfernen"
+    }
   }
 }

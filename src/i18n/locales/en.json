@@ -21,6 +21,7 @@
   "tabs": {
     "home": "Home",
     "modes": "Modes",
+    "devices": "Devices",
     "settings": "Settings"
   },
   "modes": {
@@ -207,5 +208,53 @@
     "fullscreen": "Live preview (fullscreen)",
     "unavailable": "Preview unavailable",
     "openFullscreen": "Open preview in fullscreen"
+  },
+  "devices": {
+    "title": "Devices",
+    "subtitle": "Your connected LED matrices",
+    "defaultName": "LED Matrix",
+    "online": "Online",
+    "offline": "Offline",
+    "lastSeen": "Offline · last seen {{date}}",
+    "neverSeen": "Never connected",
+    "firmware": "Firmware {{version}}",
+    "loadError": "Could not load devices",
+    "offlineError": "The matrix is offline right now.",
+    "actionFailed": "That didn't work, please try again.",
+    "empty": {
+      "title": "No matrix connected yet",
+      "steps": "Plug in the matrix, scan the QR code on its display and pick your WiFi. As soon as the matrix shows a code like \"K7F-2QX\", tap \"Add device\"."
+    },
+    "add": {
+      "button": "Add device",
+      "title": "Add device",
+      "description": "Enter the code shown on your matrix.",
+      "codeLabel": "Code from the matrix",
+      "nameLabel": "Name (optional)",
+      "submit": "Connect",
+      "replacesExisting": "Only one matrix can be connected to your account for now. Your current device will be disconnected.",
+      "invalidCode": "The code is invalid or expired. The matrix shows a new code once it runs out.",
+      "tooManyAttempts": "Too many attempts. Please wait a few minutes.",
+      "failed": "The matrix could not be connected."
+    },
+    "rename": {
+      "button": "Rename",
+      "title": "Rename device",
+      "label": "Name"
+    },
+    "wifiReset": {
+      "button": "Reset WiFi",
+      "onlyOnline": "Resetting the WiFi only works while the matrix is online.",
+      "confirmTitle": "Reset WiFi?",
+      "confirmDescription": "The matrix forgets its WiFi and restarts into setup mode. Use this when you move or get a new WiFi. It stays connected to your account.",
+      "confirm": "Reset",
+      "started": "The matrix is starting setup mode now. Scan the QR code on its display."
+    },
+    "remove": {
+      "button": "Remove",
+      "confirmTitle": "Remove \"{{name}}\"?",
+      "confirmDescription": "The matrix gets disconnected from your account and then shows a new code to connect.",
+      "confirm": "Yes, remove"
+    }
   }
 }
