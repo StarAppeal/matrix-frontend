@@ -32,7 +32,6 @@ export default function SaveToMatrixButton({ mode, className, disabled }: SaveTo
 
             if (response.ok) {
                 setFeedback({ type: 'success', message: t('common.saved') });
-                console.log("Matrix state saved:", updatedState);
             } else {
                 setFeedback({ type: 'error', message: t('common.saveError') });
             }

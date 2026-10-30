@@ -165,7 +165,7 @@ export default function ImageScreen() {
                     <CustomImagePicker
                         onSuccess={onSuccess}
                         onFailure={(e) => console.error(e)}
-                        onCanceled={() => console.log("Canceled")}
+                        onCanceled={() => {}}
                     />
                 </View>
             )}

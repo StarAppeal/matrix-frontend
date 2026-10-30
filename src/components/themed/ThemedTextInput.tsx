@@ -11,8 +11,8 @@ export type ThemedTextInputProps = TextInputProps & {
 
 const ThemedTextInput = forwardRef<any, ThemedTextInputProps>(
     ({ errorText, description, error, className, ...props }, ref) => {
-        if (error && !errorText) {
-            console.log("ErrorText is missing! Please provide an errorText prop!");
+        if (__DEV__ && error && !errorText) {
+            console.warn("ThemedTextInput: error is set but errorText is missing");
         }
 
         return (

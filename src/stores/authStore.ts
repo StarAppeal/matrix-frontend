@@ -82,7 +82,6 @@ export const useAuthStore = create<AuthState>()(
             login: async (username: string, password: string, stayLoggedIn?: boolean) => {
                 const state = get();
                 if (state.isAuthenticated) {
-                    console.log("Already authenticated");
                     return;
                 }
 
@@ -147,7 +146,6 @@ export const useAuthStore = create<AuthState>()(
 
             refreshUser: async () => {
                 const state = get();
-                console.log("refreshUser");
 
                 if (Platform.OS !== 'web' && !state.token) return;
 
