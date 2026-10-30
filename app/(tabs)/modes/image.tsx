@@ -187,7 +187,7 @@ export default function ImageScreen() {
                 <ThemedButton
                     onPress={() => !showFiles ? fetchStoredFiles() : setShowFiles(false)}
                     title={showFiles ? t('modes.imageScreen.hideFiles') : t('modes.imageScreen.showFiles')}
-                    mode={showFiles ? "outlined" : "contained"}
+                    mode="outlined"
                     icon={showFiles ? "eye-off" : "folder"}
                 />
             </View>
