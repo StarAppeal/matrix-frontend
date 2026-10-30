@@ -27,15 +27,18 @@ export default function SwitchRow({ label, description, value, onValueChange, di
                     <Text className="text-sm text-muted dark:text-muted-dark mt-0.5">{description}</Text>
                 ) : null}
             </View>
-            <Switch
-                value={value}
-                onValueChange={onValueChange}
-                disabled={disabled}
-                trackColor={{ false: colors.outlineStrong, true: colors.primary }}
-                thumbColor="#FFFFFF"
-                // react-native-web only: keeps the thumb white instead of tinting it
-                {...({ activeThumbColor: "#FFFFFF" } as object)}
-            />
+            {/* Display only: the row handles the press. With its own handler a click on web
+                toggled twice (switch change + bubbling to the row) and ended where it started. */}
+            <View pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+                <Switch
+                    value={value}
+                    disabled={disabled}
+                    trackColor={{ false: colors.outlineStrong, true: colors.primary }}
+                    thumbColor="#FFFFFF"
+                    // react-native-web only: keeps the thumb white instead of tinting it
+                    {...({ activeThumbColor: "#FFFFFF" } as object)}
+                />
+            </View>
         </Pressable>
     );
 }
