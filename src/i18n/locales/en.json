@@ -274,6 +274,27 @@
       "confirmTitle": "Remove \"{{name}}\"?",
       "confirmDescription": "The matrix gets disconnected from your account and then shows a new code to connect.",
       "confirm": "Yes, remove"
+    },
+    "virtual": {
+      "defaultName": "Virtual Matrix",
+      "badge": "virtual",
+      "createTitle": "Virtual matrix",
+      "createDescription": "A matrix in your browser that shows everything the real one would. No hardware needed, to try things out or as a second display.",
+      "create": "Create virtual matrix",
+      "watched": "Running while someone is watching",
+      "notWatched": "Nobody is watching right now",
+      "removeDescription": "The virtual matrix will be deleted. You can create a new one at any time."
     }
+  },
+  "live": {
+    "title": "Live",
+    "description": "What your virtual matrix shows right now.",
+    "badge": "LIVE",
+    "open": "Watch live",
+    "fullscreen": "Fullscreen",
+    "busy": "Busy right now, try again in a moment",
+    "noDevice": "You don't have a virtual matrix yet. Create one under “Devices”.",
+    "draft": "Draft",
+    "live": "Live"
   }
 }

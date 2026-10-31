@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
+import { useRouter } from "expo-router";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import ThemedTextInput from "@/src/components/themed/ThemedTextInput";
 import CustomModal from "@/src/components/themed/CustomModal";
@@ -19,6 +20,8 @@ interface Props {
 
 export default function DeviceCard({ device, onChanged }: Props) {
     const { t, i18n } = useTranslation();
+    const router = useRouter();
+    const isVirtual = device.kind === "virtual";
     const [dialog, setDialog] = useState<Dialog>(null);
     const [newName, setNewName] = useState(device.name);
     const [isBusy, setIsBusy] = useState(false);
@@ -28,7 +31,9 @@ export default function DeviceCard({ device, onChanged }: Props) {
     const formatDate = (iso: string) =>
         new Date(iso).toLocaleString(i18n.language, { dateStyle: "medium", timeStyle: "short" });
 
-    const status = device.online
+    const status = isVirtual
+        ? device.online ? t('devices.virtual.watched') : t('devices.virtual.notWatched')
+        : device.online
         ? t('devices.online')
         : device.lastSeenAt
             ? t('devices.lastSeen', { date: formatDate(device.lastSeenAt) })
@@ -78,6 +83,11 @@ export default function DeviceCard({ device, onChanged }: Props) {
                 <Text className="flex-1 text-base font-semibold text-onSurface dark:text-onSurface-dark">
                     {device.name}
                 </Text>
+                {isVirtual ? (
+                    <Text className="text-xs font-mono text-muted dark:text-muted-dark px-2 py-0.5 rounded-full border border-outline dark:border-outline-dark">
+                        {t('devices.virtual.badge')}
+                    </Text>
+                ) : null}
             </View>
 
             <Text className="text-sm text-muted dark:text-muted-dark mt-1">{status}</Text>
@@ -91,6 +101,15 @@ export default function DeviceCard({ device, onChanged }: Props) {
             {notice ? <Banner variant="success" message={notice} className="mt-3" /> : null}
 
             <View className="flex-row flex-wrap gap-x-3 mt-3">
+                {isVirtual ? (
+                    <ThemedButton
+                        mode="contained"
+                        compact
+                        icon="eye"
+                        title={t('live.open')}
+                        onPress={() => router.push({ pathname: "/live", params: { device: device.id } })}
+                    />
+                ) : null}
                 <ThemedButton
                     mode="outlined"
                     compact
@@ -102,14 +121,16 @@ export default function DeviceCard({ device, onChanged }: Props) {
                         setDialog("rename");
                     }}
                 />
-                <ThemedButton
-                    mode="outlined"
-                    compact
-                    icon="wifi-off"
-                    title={t('devices.wifiReset.button')}
-                    disabled={isBusy || !device.online}
-                    onPress={() => setDialog("wifiReset")}
-                />
+                {!isVirtual ? (
+                    <ThemedButton
+                        mode="outlined"
+                        compact
+                        icon="wifi-off"
+                        title={t('devices.wifiReset.button')}
+                        disabled={isBusy || !device.online}
+                        onPress={() => setDialog("wifiReset")}
+                    />
+                ) : null}
                 <ThemedButton
                     mode="text"
                     compact
@@ -119,7 +140,7 @@ export default function DeviceCard({ device, onChanged }: Props) {
                     onPress={() => setDialog("remove")}
                 />
             </View>
-            {!device.online ? (
+            {!device.online && !isVirtual ? (
                 <Text className="text-xs text-muted dark:text-muted-dark mt-1">
                     {t('devices.wifiReset.onlyOnline')}
                 </Text>
@@ -159,7 +180,7 @@ export default function DeviceCard({ device, onChanged }: Props) {
             <ConfirmDialog
                 isVisible={dialog === "remove"}
                 title={t('devices.remove.confirmTitle', { name: device.name })}
-                description={t('devices.remove.confirmDescription')}
+                description={isVirtual ? t('devices.virtual.removeDescription') : t('devices.remove.confirmDescription')}
                 confirmLabel={t('devices.remove.confirm')}
                 destructive
                 onConfirm={remove}

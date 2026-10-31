@@ -11,6 +11,7 @@ import StatusDot from "@/src/components/devices/StatusDot";
 import { useMatrixStore } from "@/src/stores";
 import { Device, restService } from "@/src/services/RestService";
 import ThemedButton from "@/src/components/themed/ThemedButton";
+import LiveMatrix from "@/src/components/LiveMatrix";
 import { useColors } from "@/src/hooks/useColors";
 import { modeIcon } from "@/src/core/modes";
 import { useTranslation } from "react-i18next";
@@ -30,6 +31,7 @@ export default function HomeScreen() {
 
     // undefined = still loading, null = no device paired
     const [device, setDevice] = useState<Device | null | undefined>(undefined);
+    const [virtualDevice, setVirtualDevice] = useState<Device | null>(null);
     const [loadError, setLoadError] = useState("");
 
     useEffect(() => {
@@ -40,7 +42,8 @@ export default function HomeScreen() {
             .then((res) => {
                 if (cancelled) return;
                 if (res.ok) {
-                    setDevice(res.data[0] ?? null);
+                    setDevice(res.data.find((d) => d.kind !== "virtual") ?? null);
+                    setVirtualDevice(res.data.find((d) => d.kind === "virtual") ?? null);
                     setLoadError("");
                 } else {
                     // Keep the last known device: a failed request is not the same as "no device"
@@ -89,9 +92,33 @@ export default function HomeScreen() {
     const isIdle = globalMode === "idle";
     const modeLabel = isIdle ? t('home.displayOff') : t(`modes.${globalMode}` as const);
 
+    const openLive = () =>
+        virtualDevice && router.push({ pathname: "/live", params: { device: virtualDevice.id } });
+
     return (
         <Screen title={t('home.welcome', { name: authenticatedUser?.name ? `, ${authenticatedUser.name}` : '' })}>
-            {device === null ? (
+            {virtualDevice ? (
+                <Card
+                    title={t('live.title')}
+                    description={t('live.description')}
+                    action={
+                        <ThemedButton
+                            mode="outlined"
+                            compact
+                            className="my-0"
+                            icon="fullscreen"
+                            title={t('live.fullscreen')}
+                            onPress={openLive}
+                        />
+                    }
+                >
+                    <View className="items-center">
+                        <LiveMatrix deviceId={virtualDevice.id} onPress={openLive} />
+                    </View>
+                </Card>
+            ) : null}
+
+            {device === null && !virtualDevice ? (
                 <Card
                     title={t('devices.empty.title')}
                     action={
@@ -108,7 +135,7 @@ export default function HomeScreen() {
                 <Card>
                     {loadError ? (
                         <Banner message={loadError} />
-                    ) : (
+                    ) : device === null ? null : (
                         <View className="flex-row items-center gap-3">
                             <StatusDot online={!!device?.online} />
                             <Text className="flex-1 text-sm font-medium text-onSurface dark:text-onSurface-dark" numberOfLines={1}>
@@ -122,7 +149,7 @@ export default function HomeScreen() {
                         </View>
                     )}
 
-                    <View className="h-px bg-outline dark:bg-outline-dark" />
+                    {device === null && !loadError ? null : <View className="h-px bg-outline dark:bg-outline-dark" />}
 
                     <View className="flex-row items-center gap-4">
                         <View className="w-12 h-12 rounded-lg bg-surfaceVariant dark:bg-surfaceVariant-dark items-center justify-center">
