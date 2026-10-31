@@ -19,6 +19,8 @@ export default function DevicesScreen() {
     const [devices, setDevices] = useState<Device[] | null>(null);
     const [loadError, setLoadError] = useState("");
     const [isAdding, setIsAdding] = useState(false);
+    const [isCreatingVirtual, setIsCreatingVirtual] = useState(false);
+    const [virtualError, setVirtualError] = useState("");
 
     const [refreshKey, setRefreshKey] = useState(0);
     const reload = () => setRefreshKey((key) => key + 1);
@@ -52,6 +54,26 @@ export default function DevicesScreen() {
         };
     }, [isFocused, refreshKey, t]);
 
+    const createVirtual = async () => {
+        setIsCreatingVirtual(true);
+        setVirtualError("");
+        try {
+            const res = await restService.createVirtualDevice(t('devices.virtual.defaultName'));
+            if (res.ok) {
+                reload();
+            } else {
+                setVirtualError(res.data.status === 409 ? t('devices.add.limitReached') : t('devices.actionFailed'));
+            }
+        } catch (e) {
+            console.error("Failed to create the virtual device", e);
+            setVirtualError(t('common.connectionError'));
+        } finally {
+            setIsCreatingVirtual(false);
+        }
+    };
+
+    const hasVirtual = !!devices?.some((device) => device.kind === "virtual");
+
     return (
         <Screen title={t('devices.title')}>
             {loadError ? <Banner message={loadError} /> : null}
@@ -75,6 +97,20 @@ export default function DevicesScreen() {
                     title={t('devices.add.button')}
                     onPress={() => setIsAdding(true)}
                 />
+            ) : null}
+
+            {devices !== null && !hasVirtual ? (
+                <Card title={t('devices.virtual.createTitle')} description={t('devices.virtual.createDescription')}>
+                    {virtualError ? <Banner message={virtualError} /> : null}
+                    <ThemedButton
+                        mode="outlined"
+                        icon="monitor-eye"
+                        title={t('devices.virtual.create')}
+                        disabled={isCreatingVirtual}
+                        onPress={createVirtual}
+                        className="my-0"
+                    />
+                </Card>
             ) : null}
 
             <CustomModal isVisible={isAdding} onClose={() => setIsAdding(false)}>

@@ -44,12 +44,22 @@ export interface TamagotchiResponse {
 
 export interface Device {
     id: string;
+    kind: "hardware" | "virtual";
     name: string;
     hardwareId?: string;
     online: boolean;
     lastSeenAt?: string;
     firmwareVersion?: string;
     pairedAt?: string;
+}
+
+export interface ApiKey {
+    id: string;
+    name: string;
+    prefix: string;
+    scopes: string[];
+    lastUsedAt?: string;
+    createdAt: string;
 }
 
 // Token provider function type - will be set from authStore
@@ -326,6 +336,15 @@ class RestService {
         );
     }
 
+    async createVirtualDevice(name?: string): Promise<ApiResponse<Device>> {
+        return this.request<ApiResponse<Device>>(
+            'POST',
+            '/devices/virtual',
+            name ? {name} : {},
+            {'Content-Type': 'application/json'}
+        );
+    }
+
     async renameDevice(id: string, name: string): Promise<ApiResponse<Device>> {
         return this.request<ApiResponse<Device>>(
             'PATCH',
@@ -344,6 +363,23 @@ class RestService {
             'POST',
             `/devices/${encodeURIComponent(id)}/wifi-reset`
         );
+    }
+
+    async getApiKeys(): Promise<ApiResponse<ApiKey[]>> {
+        return this.request<ApiResponse<ApiKey[]>>('GET', '/api-keys');
+    }
+
+    async createApiKey(name: string): Promise<ApiResponse<{ key: ApiKey; token: string }>> {
+        return this.request<ApiResponse<{ key: ApiKey; token: string }>>(
+            'POST',
+            '/api-keys',
+            {name},
+            {'Content-Type': 'application/json'}
+        );
+    }
+
+    async deleteApiKey(id: string): Promise<ApiResponse<{ removed: boolean }>> {
+        return this.request<ApiResponse<{ removed: boolean }>>('DELETE', `/api-keys/${encodeURIComponent(id)}`);
     }
 
     private async request<T>(method: Method, url: string, data?: any, headers?: any): Promise<T> {

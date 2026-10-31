@@ -204,6 +204,23 @@
       "searching": "Searching...",
       "searchButton": "Search",
       "unknownCountry": "Unknown country"
+    },
+    "apiKeys": {
+      "title": "Developer API",
+      "description": "Keys for your own scripts or Home Assistant to send images to the matrix. A key can only change what the matrix shows.",
+      "namePlaceholder": "Name, e.g. Home Assistant",
+      "create": "Create key",
+      "creating": "Creating...",
+      "created": "Key created. Copy it now: it will not be shown again.",
+      "copy": "Copy key",
+      "example": "Example:",
+      "empty": "No keys yet.",
+      "lastUsed": "last used {{date}}",
+      "neverUsed": "never used",
+      "limitReached": "You have reached the maximum of {{max}} keys.",
+      "loadError": "Keys could not be loaded.",
+      "deleteTitle": "Delete key?",
+      "deleteDescription": "Scripts using “{{name}}” will stop working immediately."
     }
   },
   "preview": {
@@ -257,6 +274,16 @@
       "confirmTitle": "Remove \"{{name}}\"?",
       "confirmDescription": "The matrix gets disconnected from your account and then shows a new code to connect.",
       "confirm": "Yes, remove"
+    },
+    "virtual": {
+      "defaultName": "Virtual Matrix",
+      "badge": "virtual",
+      "createTitle": "Virtual matrix",
+      "createDescription": "A matrix in your browser that shows everything the real one would. No hardware needed, to try things out or as a second display.",
+      "create": "Create virtual matrix",
+      "watched": "Running while someone is watching",
+      "notWatched": "Nobody is watching right now",
+      "removeDescription": "The virtual matrix will be deleted. You can create a new one at any time."
     }
   },
   "apiErrors": {
@@ -282,5 +309,16 @@
       "429": "Too many requests. Please try again later.",
       "500": "Server error. Please try again later."
     }
+  },
+  "live": {
+    "title": "Live",
+    "description": "What your virtual matrix shows right now.",
+    "badge": "LIVE",
+    "open": "Watch live",
+    "fullscreen": "Fullscreen",
+    "busy": "Busy right now, try again in a moment",
+    "noDevice": "You don't have a virtual matrix yet. Create one under “Devices”.",
+    "draft": "Draft",
+    "live": "Live"
   }
 }

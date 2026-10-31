@@ -22,7 +22,8 @@ export interface SaveToMatrixState {
  */
 export function useSaveToMatrix(
     mode: MatrixState['global']['mode'],
-    send?: () => Promise<ApiResponse<unknown>>
+    send?: () => Promise<ApiResponse<unknown>>,
+    onSaved?: () => void
 ): SaveToMatrixState {
     const { t } = useTranslation();
     const setGlobalMode = useMatrixStore((s) => s.setGlobalMode);
@@ -46,6 +47,7 @@ export function useSaveToMatrix(
 
             if (response.ok) {
                 setFeedback({ type: 'success', message: t('common.saved') });
+                onSaved?.();
             } else {
                 setFeedback({ type: 'error', message: t('common.saveError') });
             }

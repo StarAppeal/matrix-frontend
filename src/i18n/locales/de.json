@@ -204,6 +204,23 @@
       "searching": "Suche...",
       "searchButton": "Standort suchen",
       "unknownCountry": "Land unbekannt"
+    },
+    "apiKeys": {
+      "title": "Entwickler-API",
+      "description": "Schlüssel für eigene Skripte oder Home Assistant, um Bilder an die Matrix zu schicken. Ein Schlüssel kann nur ändern, was die Matrix anzeigt.",
+      "namePlaceholder": "Name, z. B. Home Assistant",
+      "create": "Schlüssel erstellen",
+      "creating": "Erstelle...",
+      "created": "Schlüssel erstellt. Jetzt kopieren: Er wird nicht noch einmal angezeigt.",
+      "copy": "Schlüssel kopieren",
+      "example": "Beispiel:",
+      "empty": "Noch keine Schlüssel.",
+      "lastUsed": "zuletzt benutzt {{date}}",
+      "neverUsed": "nie benutzt",
+      "limitReached": "Du hast das Maximum von {{max}} Schlüsseln erreicht.",
+      "loadError": "Schlüssel konnten nicht geladen werden.",
+      "deleteTitle": "Schlüssel löschen?",
+      "deleteDescription": "Skripte mit „{{name}}“ funktionieren ab sofort nicht mehr."
     }
   },
   "preview": {
@@ -257,6 +274,16 @@
       "confirmTitle": "„{{name}}“ entfernen?",
       "confirmDescription": "Die Matrix wird von deinem Konto entkoppelt und zeigt danach einen neuen Code zum Verbinden an.",
       "confirm": "Ja, entfernen"
+    },
+    "virtual": {
+      "defaultName": "Virtuelle Matrix",
+      "badge": "virtuell",
+      "createTitle": "Virtuelle Matrix",
+      "createDescription": "Eine Matrix im Browser, die alles zeigt, was auch die echte zeigen würde. Ohne Hardware, zum Ausprobieren oder als zweites Display.",
+      "create": "Virtuelle Matrix anlegen",
+      "watched": "Läuft, solange jemand zuschaut",
+      "notWatched": "Gerade schaut niemand zu",
+      "removeDescription": "Die virtuelle Matrix wird gelöscht. Du kannst jederzeit eine neue anlegen."
     }
   },
   "apiErrors": {
@@ -282,5 +309,16 @@
       "429": "Zu viele Anfragen. Bitte versuche es später erneut.",
       "500": "Serverfehler. Bitte versuche es später erneut."
     }
+  },
+  "live": {
+    "title": "Live",
+    "description": "Das zeigt deine virtuelle Matrix gerade.",
+    "badge": "LIVE",
+    "open": "Live ansehen",
+    "fullscreen": "Vollbild",
+    "busy": "Gerade ausgelastet, versuche es gleich wieder",
+    "noDevice": "Du hast noch keine virtuelle Matrix. Lege unter „Geräte“ eine an.",
+    "draft": "Entwurf",
+    "live": "Live"
   }
 }
