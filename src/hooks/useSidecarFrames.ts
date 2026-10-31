@@ -144,6 +144,10 @@ export function useSidecarFrames({ device, enabled }: Options) {
                             // Rejected token or foreign device; reconnecting would fail the same way
                             rejected = true;
                             if (isMounted) setStatus("unavailable");
+                        } else if (data.type === "START_FAILED") {
+                            // The backend could not start the device session, which may be transient
+                            if (isMounted) setStatus("connecting");
+                            scheduleReconnect();
                         } else if (data.type === "BUSY") {
                             if (isMounted) setStatus("busy");
                             scheduleReconnect(RECONNECT_MAX_DELAY_MS);
