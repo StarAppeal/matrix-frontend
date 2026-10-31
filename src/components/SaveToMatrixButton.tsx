@@ -4,7 +4,7 @@ import Banner from "@/src/components/Banner";
 import { useTranslation } from "react-i18next";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import { useMatrixStore } from "@/src/stores";
-import { restService } from "@/src/services/RestService";
+import { ApiResponse, restService } from "@/src/services/RestService";
 import { MatrixState } from "@/src/model/User";
 import { useTimeout } from "@/src/hooks/useTimeout";
 
@@ -20,7 +20,10 @@ export interface SaveToMatrixState {
  * Save state for SaveToMatrixButton. Kept in the screen rather than the button, because the button
  * moves between two places when the window crosses the wide breakpoint and would lose its feedback.
  */
-export function useSaveToMatrix(mode: MatrixState['global']['mode']): SaveToMatrixState {
+export function useSaveToMatrix(
+    mode: MatrixState['global']['mode'],
+    send?: () => Promise<ApiResponse<unknown>>
+): SaveToMatrixState {
     const { t } = useTranslation();
     const setGlobalMode = useMatrixStore((s) => s.setGlobalMode);
 
@@ -33,11 +36,13 @@ export function useSaveToMatrix(mode: MatrixState['global']['mode']): SaveToMatr
         setFeedback(null);
 
         try {
-            setGlobalMode(mode);
-
-            const updatedState = useMatrixStore.getState().matrixState;
-
-            const response = await restService.updateLastState(updatedState);
+            let response: ApiResponse<unknown>;
+            if (send) {
+                response = await send();
+            } else {
+                setGlobalMode(mode);
+                response = await restService.updateLastState(useMatrixStore.getState().matrixState);
+            }
 
             if (response.ok) {
                 setFeedback({ type: 'success', message: t('common.saved') });
