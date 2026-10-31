@@ -234,9 +234,9 @@
       "codeLabel": "Code von der Matrix",
       "nameLabel": "Name (optional)",
       "submit": "Verbinden",
-      "replacesExisting": "Aktuell kann nur eine Matrix mit deinem Konto verbunden sein. Dein bisheriges Gerät wird dabei entkoppelt.",
       "invalidCode": "Der Code ist ungültig oder abgelaufen. Die Matrix zeigt nach Ablauf automatisch einen neuen Code an.",
       "tooManyAttempts": "Zu viele Versuche. Bitte warte ein paar Minuten.",
+      "limitReached": "Du hast schon die maximale Anzahl an Geräten verbunden. Entferne erst ein Gerät.",
       "failed": "Die Matrix konnte nicht verbunden werden."
     },
     "rename": {
