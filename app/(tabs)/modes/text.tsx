@@ -38,7 +38,13 @@ export default function TextScreen() {
                     value={textConfig.size.toString()}
                     onValueChange={(val) => updateTextProp({size: parseInt(val, 10)})}
                     // One option per font the controller ships (fonts/tamzen/1-5.bdf)
-                    options={{'1': '1', '2': '2', '3': '3', '4': '4', '5': '5'}}
+                    options={{
+                        '1': t('modes.textScreen.sizeXs'),
+                        '2': t('modes.textScreen.sizeS'),
+                        '3': t('modes.textScreen.sizeM'),
+                        '4': t('modes.textScreen.sizeL'),
+                        '5': t('modes.textScreen.sizeXl'),
+                    }}
                     className="my-0"
                 />
             </View>
