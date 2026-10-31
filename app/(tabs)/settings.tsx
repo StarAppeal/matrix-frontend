@@ -16,6 +16,7 @@ import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import {useShallow} from "zustand/react/shallow";
 import { useThemeStore } from "@/src/stores/themeStore";
+import { apiErrorMessage } from '@/src/i18n/apiError';
 
 export default function SettingsScreen() {
     const { authenticatedUser, logout, refreshUser } = useAuth(useShallow((s) => ({
@@ -48,7 +49,7 @@ export default function SettingsScreen() {
                 await refreshUser();
                 setLastFmInput("");
             } else {
-                setLastFmError(res.data.message || t('settings.lastFm.userNotFound'));
+                setLastFmError(apiErrorMessage(res.data, t('settings.lastFm.userNotFound')));
             }
         } catch (e) {
             console.error("Error saving Last.fm:", e);

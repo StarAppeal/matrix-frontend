@@ -7,6 +7,7 @@ import IconButton from "@/src/components/IconButton";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import ThemedTextInput from "@/src/components/themed/ThemedTextInput";
 import { ApiKey, restService } from "@/src/services/RestService";
+import { apiErrorMessage } from '@/src/i18n/apiError';
 
 const MAX_API_KEYS = 10;
 
@@ -72,7 +73,7 @@ export default function ApiKeysFeature() {
                 setCopied(false);
                 setName("");
             } else {
-                setError(res.data.message || t("common.saveError"));
+                setError(apiErrorMessage(res.data, t("common.saveError")));
             }
         } catch {
             setError(t("common.connectionError"));
@@ -89,7 +90,7 @@ export default function ApiKeysFeature() {
         try {
             const res = await restService.deleteApiKey(key.id);
             if (res.ok) setKeys((current) => current?.filter((k) => k.id !== key.id) ?? null);
-            else setError(res.data.message || t("common.saveError"));
+            else setError(apiErrorMessage(res.data, t("common.saveError")));
         } catch {
             setError(t("common.connectionError"));
         }

@@ -5,6 +5,7 @@ import { storage } from '@/src/utils/secureStorage';
 import { User } from '@/src/model/User';
 import { restService, setTokenProvider, setUnauthorizedHandler } from '@/src/services/RestService';
 import { useMatrixStore } from './matrixStore';
+import { apiErrorMessage } from '@/src/i18n/apiError';
 
 // Web authenticates via httpOnly cookie, so the token is only persisted on native
 const noopStorage = {
@@ -96,7 +97,7 @@ export const useAuthStore = create<AuthState>()(
                         set({
                             error: {
                                 field: details?.field ?? 'general',
-                                message: response.data.message ?? '',
+                                message: apiErrorMessage(response.data),
                             },
                             isAuthenticated: false,
                             loading: false,

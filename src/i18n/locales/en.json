@@ -286,6 +286,30 @@
       "removeDescription": "The virtual matrix will be deleted. You can create a new one at any time."
     }
   },
+  "apiErrors": {
+    "codes": {
+      "VALIDATION_FAILED": "Invalid input. Please check your entries.",
+      "INVALID_CREDENTIALS": "Username or password is incorrect.",
+      "USERNAME_TAKEN": "This username is already taken.",
+      "INVALID_PASSWORD_FORMAT": "The password doesn't meet the requirements.",
+      "PASSWORD_TOO_SHORT": "The password must be at least 8 characters long.",
+      "PASSWORD_TOO_LONG": "The password must be at most 72 bytes long.",
+      "PASSWORD_NO_UPPERCASE": "The password must contain at least one uppercase letter.",
+      "PASSWORD_NO_LOWERCASE": "The password must contain at least one lowercase letter.",
+      "PASSWORD_NO_NUMBER": "The password must contain at least one number.",
+      "PASSWORD_NO_SPECIAL_CHAR": "The password must contain at least one special character.",
+      "PASSWORD_MISMATCH": "The passwords don't match.",
+      "INVALID_CURRENT_PASSWORD": "The current password is incorrect.",
+      "TOO_MANY_REQUESTS": "Too many requests. Please try again later."
+    },
+    "status": {
+      "401": "Not signed in.",
+      "403": "You don't have permission for this.",
+      "404": "Not found.",
+      "429": "Too many requests. Please try again later.",
+      "500": "Server error. Please try again later."
+    }
+  },
   "live": {
     "title": "Live",
     "description": "What your virtual matrix shows right now.",

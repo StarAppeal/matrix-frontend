@@ -7,6 +7,7 @@ import DialogCard from "@/src/components/DialogCard";
 import Banner from "@/src/components/Banner";
 import { useTranslation } from "react-i18next";
 import { useTimeout } from "@/src/hooks/useTimeout";
+import { apiErrorMessage } from '@/src/i18n/apiError';
 
 
 interface ChangePasswordFormProps {
@@ -65,7 +66,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
             {apiResponse && apiResponse.data?.message && (
                 <Banner
                     variant={apiResponse.ok ? "success" : "error"}
-                    message={apiResponse.data.message}
+                    message={apiResponse.ok ? apiResponse.data.message : apiErrorMessage(apiResponse.data)}
                     className="mb-2"
                 />
             )}
