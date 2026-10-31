@@ -42,6 +42,7 @@ export interface TamagotchiResponse {
 
 export interface Device {
     id: string;
+    kind: "hardware" | "virtual";
     name: string;
     hardwareId?: string;
     online: boolean;
@@ -320,6 +321,15 @@ class RestService {
             'POST',
             '/devices',
             {code, ...(name ? {name} : {})},
+            {'Content-Type': 'application/json'}
+        );
+    }
+
+    async createVirtualDevice(name?: string): Promise<ApiResponse<Device>> {
+        return this.request<ApiResponse<Device>>(
+            'POST',
+            '/devices/virtual',
+            name ? {name} : {},
             {'Content-Type': 'application/json'}
         );
     }

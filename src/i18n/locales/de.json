@@ -257,6 +257,27 @@
       "confirmTitle": "„{{name}}“ entfernen?",
       "confirmDescription": "Die Matrix wird von deinem Konto entkoppelt und zeigt danach einen neuen Code zum Verbinden an.",
       "confirm": "Ja, entfernen"
+    },
+    "virtual": {
+      "defaultName": "Virtuelle Matrix",
+      "badge": "virtuell",
+      "createTitle": "Virtuelle Matrix",
+      "createDescription": "Eine Matrix im Browser, die alles zeigt, was auch die echte zeigen würde. Ohne Hardware, zum Ausprobieren oder als zweites Display.",
+      "create": "Virtuelle Matrix anlegen",
+      "watched": "Läuft, solange jemand zuschaut",
+      "notWatched": "Gerade schaut niemand zu",
+      "removeDescription": "Die virtuelle Matrix wird gelöscht. Du kannst jederzeit eine neue anlegen."
     }
+  },
+  "live": {
+    "title": "Live",
+    "description": "Das zeigt deine virtuelle Matrix gerade.",
+    "badge": "LIVE",
+    "open": "Live ansehen",
+    "fullscreen": "Vollbild",
+    "busy": "Gerade ausgelastet, versuche es gleich wieder",
+    "noDevice": "Du hast noch keine virtuelle Matrix. Lege unter „Geräte“ eine an.",
+    "draft": "Entwurf",
+    "live": "Live"
   }
 }

@@ -1,0 +1,185 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Platform } from "react-native";
+import { restService } from "@/src/services/RestService";
+
+const PREVIEW_WS_URL = process.env.EXPO_PUBLIC_PREVIEW_WS_URL!;
+const RECONNECT_BASE_DELAY_MS = 1000;
+const RECONNECT_MAX_DELAY_MS = 30000;
+
+/** Raw 64x64 RGB on web, a PNG data URL on native (no canvas there yet). */
+export type MatrixFrame = Uint8Array | string;
+
+export type SidecarStatus = "connecting" | "live" | "busy" | "unavailable";
+
+/** Holds the newest frame outside React state, so 30 fps don't re-render the tree. */
+export class FrameSource {
+    private frame: MatrixFrame | null = null;
+    private listeners = new Set<(frame: MatrixFrame | null) => void>();
+
+    get latest() {
+        return this.frame;
+    }
+
+    push(frame: MatrixFrame | null) {
+        this.frame = frame;
+        this.listeners.forEach((listener) => listener(frame));
+    }
+
+    subscribe(listener: (frame: MatrixFrame | null) => void) {
+        this.listeners.add(listener);
+        return () => {
+            this.listeners.delete(listener);
+        };
+    }
+}
+
+function usePageVisible() {
+    const [visible, setVisible] = useState(
+        Platform.OS !== "web" || typeof document === "undefined" || document.visibilityState === "visible"
+    );
+    useEffect(() => {
+        if (Platform.OS !== "web" || typeof document === "undefined") return;
+        const update = () => setVisible(document.visibilityState === "visible");
+        document.addEventListener("visibilitychange", update);
+        return () => document.removeEventListener("visibilitychange", update);
+    }, []);
+    return visible;
+}
+
+interface Options {
+    /** Watch this virtual device; without it the socket is the user's editor preview. */
+    device?: string;
+    enabled: boolean;
+}
+
+export function useSidecarFrames({ device, enabled }: Options) {
+    const visible = usePageVisible();
+    const active = enabled && visible;
+
+    const wsRef = useRef<WebSocket | null>(null);
+    const [source] = useState(() => new FrameSource());
+    const hasFrameRef = useRef(false);
+    const [hasFrame, setHasFrame] = useState(false);
+    const [status, setStatus] = useState<SidecarStatus>("connecting");
+
+    const clearFrame = useCallback(() => {
+        hasFrameRef.current = false;
+        setHasFrame(false);
+        source.push(null);
+    }, [source]);
+
+    const send = useCallback((data: string | ArrayBuffer) => {
+        const ws = wsRef.current;
+        if (ws?.readyState !== WebSocket.OPEN) return false;
+        ws.send(data);
+        return true;
+    }, []);
+
+    useEffect(() => {
+        if (!active) return;
+
+        let ws: WebSocket | null = null;
+        let isMounted = true;
+        let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+        let reconnectAttempt = 0;
+        let rejected = false;
+        const raw = Platform.OS === "web";
+
+        const onFrame = (frame: MatrixFrame) => {
+            source.push(frame);
+            if (!hasFrameRef.current) {
+                hasFrameRef.current = true;
+                setHasFrame(true);
+            }
+        };
+
+        // The sidecar closes all sockets when the preview service restarts, so
+        // reconnecting is what brings the frames back after a deploy.
+        const scheduleReconnect = (delayOverride?: number) => {
+            if (!isMounted || rejected || reconnectTimer) return;
+            const delay = delayOverride
+                ?? Math.min(RECONNECT_BASE_DELAY_MS * 2 ** reconnectAttempt, RECONNECT_MAX_DELAY_MS);
+            reconnectAttempt += 1;
+            reconnectTimer = setTimeout(() => {
+                reconnectTimer = null;
+                connect();
+            }, delay);
+        };
+
+        const connect = async () => {
+            try {
+                const res = await restService.getSelfToken();
+                if (!isMounted) return;
+
+                const token = res.ok ? res.data.token : null;
+                if (!token) {
+                    scheduleReconnect();
+                    return;
+                }
+
+                ws = new WebSocket(PREVIEW_WS_URL);
+                ws.binaryType = "arraybuffer";
+                wsRef.current = ws;
+
+                ws.onopen = () => {
+                    ws?.send(JSON.stringify({
+                        type: "AUTH",
+                        token,
+                        ...(device ? { device } : {}),
+                        ...(raw ? { format: "raw" } : {}),
+                    }));
+                };
+
+                ws.onmessage = (event) => {
+                    if (event.data instanceof ArrayBuffer) {
+                        onFrame(new Uint8Array(event.data));
+                        return;
+                    }
+                    try {
+                        const data = JSON.parse(event.data);
+                        if (data.type === "AUTH_SUCCESS") {
+                            reconnectAttempt = 0;
+                            if (isMounted) setStatus("live");
+                        } else if (data.type === "ERROR") {
+                            // Rejected token or foreign device; reconnecting would fail the same way
+                            rejected = true;
+                            if (isMounted) setStatus("unavailable");
+                        } else if (data.type === "BUSY") {
+                            if (isMounted) setStatus("busy");
+                            scheduleReconnect(RECONNECT_MAX_DELAY_MS);
+                        } else if (data.type === "PREVIEW_FRAME" && data.payload) {
+                            onFrame(data.payload);
+                        }
+                    } catch (e) {
+                        console.error("Sidecar message parse error:", e);
+                    }
+                };
+
+                ws.onclose = () => {
+                    if (!isMounted) return;
+                    setStatus((current) => (current === "live" ? "connecting" : current));
+                    scheduleReconnect();
+                };
+            } catch (e) {
+                console.error("Error connecting to the sidecar:", e);
+                scheduleReconnect();
+            }
+        };
+
+        connect();
+
+        return () => {
+            isMounted = false;
+            if (reconnectTimer) clearTimeout(reconnectTimer);
+            wsRef.current = null;
+            setStatus("connecting");
+            // A frame from before a pause may be long outdated
+            clearFrame();
+            if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+                ws.close();
+            }
+        };
+    }, [active, device, source, clearFrame]);
+
+    return { status, isConnected: status === "live", hasFrame, source, send, clearFrame };
+}
