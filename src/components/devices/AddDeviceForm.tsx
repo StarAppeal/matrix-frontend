@@ -33,6 +33,8 @@ export default function AddDeviceForm({ onPaired, onCancel }: Props) {
             }
             if (res.data.status === 404) {
                 setError(t('devices.add.invalidCode'));
+            } else if (res.data.status === 409) {
+                setError(t('devices.add.limitReached'));
             } else if (res.data.status === 429) {
                 setError(t('devices.add.tooManyAttempts'));
             } else {
