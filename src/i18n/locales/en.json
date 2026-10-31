@@ -204,6 +204,23 @@
       "searching": "Searching...",
       "searchButton": "Search",
       "unknownCountry": "Unknown country"
+    },
+    "apiKeys": {
+      "title": "Developer API",
+      "description": "Keys for your own scripts or Home Assistant to send images to the matrix. A key can only change what the matrix shows.",
+      "namePlaceholder": "Name, e.g. Home Assistant",
+      "create": "Create key",
+      "creating": "Creating...",
+      "created": "Key created. Copy it now: it will not be shown again.",
+      "copy": "Copy key",
+      "example": "Example:",
+      "empty": "No keys yet.",
+      "lastUsed": "last used {{date}}",
+      "neverUsed": "never used",
+      "limitReached": "You have reached the maximum of {{max}} keys.",
+      "loadError": "Keys could not be loaded.",
+      "deleteTitle": "Delete key?",
+      "deleteDescription": "Scripts using “{{name}}” will stop working immediately."
     }
   },
   "preview": {
