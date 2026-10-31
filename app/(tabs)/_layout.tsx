@@ -1,49 +1,56 @@
 import {Tabs} from 'expo-router';
 import React from "react";
+import {Platform} from "react-native";
 import {Feather} from "@expo/vector-icons";
 import {useTheme} from "@/src/stores";
 import AuthenticatedWrapper from "@/src/components/AuthenticatedWrapper";
-import LanguageSwitcher from "@/src/components/LanguageSwitcher";
+import SideNav from "@/src/components/SideNav";
+import {useIsWide} from "@/src/hooks/useIsWide";
 import { useTranslation } from "react-i18next";
 
-// Mode screens stay navigable but get no tab bar entry (`href: null` would mark them hidden and redirect to the first tab).
-const hiddenTab = {tabBarItemStyle: {display: 'none' as const}};
 
 export default function TabLayout() {
     const theme = useTheme();
     const {t} = useTranslation();
+    // Desktop gets a sidebar instead of a bottom bar
+    const isWide = useIsWide();
 
     return (
         <AuthenticatedWrapper>
             <Tabs
+                tabBar={isWide ? (props) => <SideNav {...props}/> : undefined}
                 screenOptions={{
-                    headerStyle: {backgroundColor: theme.colors.primaryContainer},
-                    headerTitleStyle: {color: theme.colors.onPrimaryContainer},
-                    headerTitleContainerStyle: {paddingHorizontal: 16},
+                    // Screens render their own title (Screen / ModeScreenLayout)
+                    headerShown: false,
                     tabBarActiveTintColor: theme.colors.primary,
-                    //sceneContainerStyle: { backgroundColor: theme.colors.background },
                     tabBarInactiveTintColor: theme.colors.onSurfaceVariant,
+                    tabBarPosition: isWide ? 'left' : 'bottom',
+                    tabBarLabelStyle: {fontSize: 11, fontWeight: '600'},
                     tabBarStyle: {
                         backgroundColor: theme.colors.surface,
-                        borderTopColor: theme.colors.outline,
-                        elevation: 4,
+                        borderTopColor: theme.colors.outlineVariant,
+                        elevation: 0,
+                        // Web has no safe-area inset here, and the default height clips the labels
+                        ...(Platform.OS === 'web' ? {height: 64, paddingTop: 4, paddingBottom: 4} : null),
                     },
-                    headerRight: () => <LanguageSwitcher />,
                 }}
             >
                 <Tabs.Screen
                     name="index"
                     options={{
                         title: t('tabs.home', 'Home'),
-                        tabBarIcon: ({color}) => <Feather size={28} name="home" color={color as string}/>,
+                        tabBarIcon: ({color}) => <Feather size={22} name="home" color={color as string}/>,
                     }}
                 />
 
                 <Tabs.Screen
-                    name="modes/index"
+                    name="modes"
                     options={{
                         title: t('tabs.modes', 'Modes'),
-                        tabBarIcon: ({color}) => <Feather size={28} name="grid" color={color as string}/>,
+                        // Leaving the tab resets its stack, so returning (e.g. Home -> "Choose mode")
+                        // lands on the overview instead of stacking a second one on top of a mode screen
+                        popToTopOnBlur: true,
+                        tabBarIcon: ({color}) => <Feather size={22} name="grid" color={color as string}/>,
                     }}
                 />
 
@@ -51,7 +58,7 @@ export default function TabLayout() {
                     name="devices"
                     options={{
                         title: t('tabs.devices', 'Devices'),
-                        tabBarIcon: ({color}) => <Feather size={28} name="monitor" color={color as string}/>,
+                        tabBarIcon: ({color}) => <Feather size={22} name="monitor" color={color as string}/>,
                     }}
                 />
 
@@ -59,16 +66,9 @@ export default function TabLayout() {
                     name="settings"
                     options={{
                         title: t('tabs.settings', 'Settings'),
-                        tabBarIcon: ({color}) => <Feather size={28} name="settings" color={color as string}/>,
+                        tabBarIcon: ({color}) => <Feather size={22} name="settings" color={color as string}/>,
                     }}
                 />
-
-                <Tabs.Screen name="modes/text" options={{...hiddenTab, title: t('modes.text', 'Text')}}/>
-                <Tabs.Screen name="modes/image" options={{...hiddenTab, title: t('modes.image', 'Images')}}/>
-                <Tabs.Screen name="modes/music" options={{...hiddenTab, title: t('modes.music', 'Music')}}/>
-                <Tabs.Screen name="modes/clock" options={{...hiddenTab, title: t('modes.clock', 'Clock')}}/>
-                <Tabs.Screen name="modes/game_of_life" options={{...hiddenTab, title: t('modes.game_of_life', 'Game of Life')}}/>
-                <Tabs.Screen name="modes/tamagotchi" options={{...hiddenTab, title: t('modes.tamagotchi', 'Tamagotchi')}}/>
 
             </Tabs>
         </AuthenticatedWrapper>

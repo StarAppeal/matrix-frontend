@@ -1,10 +1,11 @@
 import ThemedTextInput from "@/src/components/themed/ThemedTextInput";
 import ColorSelector from "@/src/components/themed/ColorSelector";
-import {View, Text} from "react-native";
+import {View} from "react-native";
 import {MatrixState} from '@/src/model/User';
 import {useMatrixStore} from "@/src/stores";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
+import FieldLabel from "@/src/components/FieldLabel";
 import {useTranslation} from "react-i18next";
 
 type TextProps = MatrixState['text'];
@@ -23,9 +24,6 @@ export default function TextScreen() {
             mode="text"
             title={t('modes.textScreen.title')}
             subtitle={t('modes.textScreen.subtitle')}
-            icon="type"
-            settingsTitle={t('modes.textScreen.settingsTitle')}
-            settingsDescription={t('modes.textScreen.settingsDescription')}
         >
             <ThemedTextInput
                 label={t('modes.textScreen.yourText')}
@@ -35,25 +33,24 @@ export default function TextScreen() {
             />
 
             <View>
-                <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    {t('modes.textScreen.fontSize')}
-                </Text>
+                <FieldLabel>{t('modes.textScreen.fontSize')}</FieldLabel>
                 <ThemedSegmentedButtons
                     value={textConfig.size.toString()}
                     onValueChange={(val) => updateTextProp({size: parseInt(val, 10)})}
+                    // One option per font the controller ships (fonts/tamzen/1-5.bdf)
                     options={{
-                        '1': t('modes.textScreen.small'),
-                        '2': t('modes.textScreen.medium'),
-                        '3': t('modes.textScreen.large'),
+                        '1': t('modes.textScreen.sizeXs'),
+                        '2': t('modes.textScreen.sizeS'),
+                        '3': t('modes.textScreen.sizeM'),
+                        '4': t('modes.textScreen.sizeL'),
+                        '5': t('modes.textScreen.sizeXl'),
                     }}
                     className="my-0"
                 />
             </View>
 
             <View>
-                <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    {t('modes.textScreen.speed')}
-                </Text>
+                <FieldLabel>{t('modes.textScreen.speed')}</FieldLabel>
                 <ThemedSegmentedButtons
                     value={textConfig.speed.toString()}
                     onValueChange={(val) => updateTextProp({speed: parseInt(val, 10)})}
@@ -67,9 +64,7 @@ export default function TextScreen() {
             </View>
 
             <View>
-                <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    {t('modes.textScreen.alignment')}
-                </Text>
+                <FieldLabel>{t('modes.textScreen.alignment')}</FieldLabel>
                 <ThemedSegmentedButtons
                     value={textConfig.align}
                     onValueChange={(align) => updateTextProp({align: align as 'left' | 'center' | 'right'})}
@@ -83,9 +78,7 @@ export default function TextScreen() {
             </View>
 
             <View>
-                <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    {t('modes.textScreen.textColor')}
-                </Text>
+                <FieldLabel>{t('modes.textScreen.textColor')}</FieldLabel>
                 <ColorSelector
                     onSelect={(color) => updateTextProp({color})}
                     defaultColor={textConfig.color}

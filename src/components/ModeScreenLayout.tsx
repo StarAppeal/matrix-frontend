@@ -1,25 +1,26 @@
 import React, { ReactNode } from "react";
-import { View, Text, ScrollView } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
 import ThemedBackground from "@/src/components/themed/ThemedBackground";
 import ThemedHeader from "@/src/components/themed/ThemedHeader";
-import SaveToMatrixButton from "@/src/components/SaveToMatrixButton";
+import SaveToMatrixButton, { useSaveToMatrix } from "@/src/components/SaveToMatrixButton";
+import Banner from "@/src/components/Banner";
+import Card from "@/src/components/Card";
 import MatrixPreview, { AdditionalInitialPayload } from "@/src/components/MatrixPreview";
 import { useColors } from "@/src/hooks/useColors";
+import { useIsWide } from "@/src/hooks/useIsWide";
 import { MatrixState } from "@/src/model/User";
-import { useTranslation } from "react-i18next";
 
 interface ModeScreenLayoutProps {
     mode: MatrixState['global']['mode'];
     title: string;
     subtitle: string;
-    icon: keyof typeof Feather.glyphMap;
     additionalPayload?: AdditionalInitialPayload[];
     hidePreview?: boolean;
     disableSave?: boolean;
     warningText?: string;
-    settingsTitle?: string;
-    settingsDescription?: string;
     additionalBinaryPayload?: ArrayBuffer | null;
     children?: ReactNode;
 }
@@ -28,83 +29,76 @@ export default function ModeScreenLayout({
     mode,
     title,
     subtitle,
-    icon,
     additionalPayload,
     hidePreview = false,
     disableSave = false,
     warningText,
-    settingsTitle,
-    settingsDescription,
     additionalBinaryPayload,
     children
 }: ModeScreenLayoutProps) {
     const { colors } = useColors();
     const { t } = useTranslation();
+    const router = useRouter();
+    const isWide = useIsWide();
+
+    // Opened directly via URL there is nothing to go back to
+    const goBack = () => (router.canGoBack() ? router.back() : router.replace("/modes"));
+
+    const saveState = useSaveToMatrix(mode);
+    const saveButton = <SaveToMatrixButton state={saveState} disabled={disableSave} />;
 
     return (
         <ThemedBackground>
-            <View className="flex-1 w-full items-center">
+            <ScrollView
+                className="flex-1 w-full"
+                contentContainerStyle={{ alignItems: 'center', paddingBottom: 32 }}
+                keyboardShouldPersistTaps="handled"
+            >
+                <View className="w-full max-w-5xl px-4 pt-4 gap-4">
+                    <Pressable
+                        onPress={goBack}
+                        accessibilityRole="link"
+                        className="flex-row items-center gap-1 self-start py-1 -ml-1 hover:opacity-70 active:opacity-60"
+                    >
+                        <Feather name="chevron-left" size={18} color={colors.muted} />
+                        <Text className="text-sm font-medium text-muted dark:text-muted-dark">
+                            {t('tabs.modes')}
+                        </Text>
+                    </Pressable>
 
-                <View className="w-full max-w-4xl px-4 pt-4">
-                    <ThemedHeader centered subtitle={subtitle}>
-                        {title}
-                    </ThemedHeader>
-                </View>
+                    <ThemedHeader subtitle={subtitle}>{title}</ThemedHeader>
 
-                <ScrollView
-                    className="flex-1 w-full"
-                    contentContainerStyle={{ paddingBottom: 100, alignItems: 'center' }}
-                    showsVerticalScrollIndicator={false}
-                >
-                    <View className="w-full max-w-xl md:max-w-4xl px-4 flex-col md:flex-row md:items-center md:justify-center gap-6 mt-4">
+                    {warningText ? <Banner variant="warning" message={warningText} /> : null}
 
+                    <View className="flex-col md:flex-row md:items-start gap-6">
                         {!hidePreview && (
-                            <View className="w-full md:w-[45%] items-center">
-                                <MatrixPreview 
-                                    mode={mode} 
+                            <View className="md:flex-1 items-center">
+                                <MatrixPreview
+                                    mode={mode}
                                     additionalPayload={additionalPayload}
                                     additionalBinaryPayload={additionalBinaryPayload}
                                 />
                             </View>
                         )}
 
-                        <View className={`w-full ${hidePreview ? 'md:w-[60%]' : 'md:w-[55%]'}`}>
-                            {children && (
-                                <View className="bg-surface dark:bg-surface-dark rounded-2xl p-6 shadow-sm border border-outline/10 gap-6">
-                                    <View className="items-center mb-2">
-                                        <View className="w-16 h-16 rounded-full bg-primary/10 dark:bg-primary-light/10 items-center justify-center mb-3">
-                                            <Feather name={icon} size={32} color={colors.primary} />
-                                        </View>
-                                        <Text className="text-base font-medium text-onSurface dark:text-onSurface-dark text-center">
-                                            {settingsTitle ?? t('common.settings')}
-                                        </Text>
-                                        {settingsDescription && (
-                                            <Text className="text-xs text-muted dark:text-muted-dark text-center mt-1">
-                                                {settingsDescription}
-                                            </Text>
-                                        )}
-                                        {warningText && (
-                                            <Text className="text-sm text-error dark:text-error-dark text-center mt-2">
-                                                {warningText}
-                                            </Text>
-                                        )}
-                                    </View>
-
+                        <View className={hidePreview ? "w-full max-w-xl" : "md:flex-1"}>
+                            <Card>
+                                <View className="gap-6">
                                     {children}
                                 </View>
-                            )}
+                                {isWide ? saveButton : null}
+                            </Card>
                         </View>
-
-                    </View>
-                </ScrollView>
-
-                <View className="absolute bottom-4 left-0 right-0 items-center pointer-events-none">
-                    <View className="w-full max-w-xl px-4 pointer-events-auto">
-                        <SaveToMatrixButton mode={mode} disabled={disableSave} />
                     </View>
                 </View>
+            </ScrollView>
 
-            </View>
+            {/* Phones: a fixed bar below the content instead of a button floating over it */}
+            {!isWide ? (
+                <View className="px-4 pt-1 pb-2 border-t border-outline dark:border-outline-dark bg-surface dark:bg-surface-dark">
+                    {saveButton}
+                </View>
+            ) : null}
         </ThemedBackground>
     );
 }

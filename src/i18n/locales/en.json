@@ -5,18 +5,15 @@
     "save": "Save",
     "cancel": "Cancel",
     "delete": "Delete",
-    "back": "Back",
     "close": "Close",
-    "unknown": "Unknown",
     "yesDelete": "Yes, delete",
     "confirm": "Confirm",
     "sendToMatrix": "Send to Matrix",
     "saving": "Saving...",
-    "saved": "Saved!",
+    "saved": "Saved",
     "saveError": "Save failed",
     "connectionError": "Connection error",
-    "selectColor": "Select Color",
-    "settings": "Settings"
+    "selectColor": "Pick color"
   },
   "tabs": {
     "home": "Home",
@@ -32,27 +29,26 @@
     "game_of_life": "Game of Life",
     "tamagotchi": "Tamagotchi",
     "descriptions": {
-      "text": "Show text on the matrix",
-      "image": "Upload pixel art",
-      "music": "Music visualization",
-      "clock": "Digital clock with weather data",
-      "game_of_life": "Cellular automaton",
-      "tamagotchi": "Don't let him starve!"
+      "text": "Scrolling text in any color",
+      "image": "Show images and GIFs",
+      "music": "What's playing on Last.fm",
+      "clock": "Time with current weather",
+      "game_of_life": "Conway's cellular automaton",
+      "tamagotchi": "Virtual pet"
     },
     "dashboard": {
-      "subtitle": "Tap a mode to customize it",
-      "title": "Available Modes"
+      "title": "Modes"
     },
     "textScreen": {
-      "title": "Text Mode",
-      "subtitle": "Show text on your matrix",
-      "settingsTitle": "Text Display",
-      "settingsDescription": "Customize text, color and speed for the matrix.",
-      "yourText": "Your Text",
-      "fontSize": "Font Size",
-      "small": "Small",
-      "medium": "Medium",
-      "large": "Large",
+      "title": "Text",
+      "subtitle": "Scrolling text on the matrix",
+      "yourText": "Text",
+      "fontSize": "Font size",
+      "sizeXs": "XS",
+      "sizeS": "S",
+      "sizeM": "M",
+      "sizeL": "L",
+      "sizeXl": "XL",
       "speed": "Speed",
       "slow": "Slow",
       "normal": "Normal",
@@ -61,22 +57,20 @@
       "left": "Left",
       "center": "Center",
       "right": "Right",
-      "textColor": "Text Color"
+      "textColor": "Text color"
     },
     "imageScreen": {
-      "title": "Images Mode",
-      "subtitle": "Upload and display images",
-      "settingsTitle": "Images & Animations",
-      "settingsDescription": "Upload Pixel-Art or GIFs to the cloud and send them to your matrix.",
-      "uploading": "Uploading file...",
-      "imageFit": "Image Fit",
+      "title": "Images",
+      "subtitle": "Images and GIFs on the matrix",
+      "uploading": "Uploading...",
+      "imageFit": "Image fit",
       "fitContain": "Contain",
       "fitCover": "Cover",
       "fitFill": "Stretch",
       "hideFiles": "Hide files",
-      "showFiles": "Show stored files",
-      "storedFiles": "Saved Files",
-      "noFiles": "No files found",
+      "showFiles": "Uploaded files",
+      "storedFiles": "Uploaded files",
+      "noFiles": "No files uploaded yet.",
       "deleteConfirmTitle": "Delete file?",
       "deleteConfirmDescription": "This action cannot be undone.",
       "pickImage": "Select image",
@@ -85,27 +79,21 @@
       "fileTooLarge": "The file is too large (max. 10 MB)."
     },
     "musicScreen": {
-      "title": "Music Mode",
-      "subtitle": "Visualize your music",
-      "warningText": "Connect Last.fm in settings to use this mode!",
-      "settingsTitle": "Music Visualization",
-      "settingsDescription": "Enable full-screen mode to show the album cover larger.",
-      "fullscreen": "Full-Screen Mode",
-      "fullscreenDescription": "Shows the album cover in full screen"
+      "title": "Music",
+      "subtitle": "What's playing on Last.fm",
+      "warningText": "Connect Last.fm in the settings to use this mode.",
+      "fullscreen": "Fullscreen",
+      "fullscreenDescription": "Album cover across the whole matrix"
     },
     "clockScreen": {
-      "title": "Clock Mode",
-      "subtitle": "Show the time",
-      "settingsTitle": "Clock & Weather",
-      "settingsDescription": "Choose the color of the digital clock and track the current weather.",
-      "clockColor": "Clock Color"
+      "title": "Clock",
+      "subtitle": "Time with current weather",
+      "clockColor": "Clock color"
     },
     "golScreen": {
       "title": "Game of Life",
       "subtitle": "Conway's cellular automaton",
-      "settingsTitle": "Simulation Settings",
-      "settingsDescription": "Watch as living cells grow and die.",
-      "cellSize": "Cell Size",
+      "cellSize": "Cell size",
       "1px": "1 Pixel",
       "2px": "2 Pixels",
       "4px": "4 Pixels",
@@ -113,13 +101,11 @@
       "slow": "Slow",
       "normal": "Normal",
       "fast": "Fast",
-      "cellColor": "Cell Color"
+      "cellColor": "Cell color"
     },
     "tamagotchiScreen": {
       "title": "Tamagotchi",
-      "subtitle": "Care for your digital pet",
-      "settingsTitle": "Status & Care",
-      "settingsDescription": "Your pet lives on the server. Care for its well-being in real time.",
+      "subtitle": "Your virtual pet",
       "hunger": "Hunger",
       "happiness": "Happiness",
       "energy": "Energy",
@@ -129,89 +115,85 @@
       "clean": "Clean",
       "wakeUp": "Wake up",
       "sleep": "Sleep",
-      "dead": "Your Tamagotchi has sadly passed away. R.I.P. 🪦",
+      "dead": "Your Tamagotchi has died.",
       "revive": "Revive"
     }
   },
   "login": {
-    "alreadyLoggedIn": "You are already logged in.",
-    "logout": "Logout",
-    "title": "Welcome back",
-    "subtitle": "Sign in to continue",
+    "title": "LED Matrix",
     "username": "Username",
     "password": "Password",
     "stayLoggedIn": "Stay logged in",
-    "stayLoggedInDescription": "You won't be logged out automatically",
+    "stayLoggedInDescription": "No automatic sign-out on this device",
     "submit": "Sign in",
     "failed": "Login failed. Please try again.",
     "fillAllFields": "Please enter username and password."
   },
   "home": {
-    "subtitle": "Central Control",
-    "welcome": "Welcome{{name}}!",
-    "quickSettings": "Quick Settings",
+    "welcome": "Hi{{name}}",
+    "quickSettings": "Quick settings",
     "saving": "Saving...",
-    "energySaving": "Energy Saving Mode",
-    "energySavingDescription": "Turns the matrix display off immediately"
+    "energySaving": "Energy saving",
+    "energySavingDescription": "Turns the matrix display off immediately",
+    "currentMode": "Current mode",
+    "displayOff": "Display off",
+    "chooseMode": "Choose mode"
   },
   "password": {
-    "fillAllFields": "Please fill in all fields!",
-    "mismatch": "Passwords do not match!",
-    "changePassword": "Change Password",
-    "currentPassword": "Current Password",
-    "newPassword": "New Password",
-    "confirmPassword": "Confirm Password",
+    "fillAllFields": "Please fill in all fields.",
+    "mismatch": "The passwords don't match.",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
     "confirm": "Confirm"
   },
   "settings": {
-    "hello": "Hello, {{name}}",
-    "subtitle": "Manage your account and app settings",
-    "logout": "Sign Out",
+    "title": "Settings",
+    "logout": "Sign out",
     "location": {
       "title": "Location",
       "current": "Current location: {{name}}",
       "notSet": "not set",
-      "edit": "✏️ Edit"
+      "edit": "Change"
     },
     "appearance": {
       "title": "Appearance",
-      "darkMode": "Dark Mode"
+      "darkMode": "Dark theme",
+      "lightMode": "Light theme",
+      "language": "Language"
     },
     "account": {
       "title": "Account"
     },
     "lastFm": {
-      "title": "Music Integration (Last.fm)",
-      "networkError": "A network error occurred.",
-      "connectedAs": "Connected as:",
+      "title": "Last.fm",
+      "networkError": "Connection error",
+      "connectedAs": "Connected as",
       "disconnecting": "Disconnecting...",
       "disconnect": "Disconnect Last.fm",
-      "description": "Enter your Last.fm username to show the currently playing music on the matrix.",
-      "placeholder": "Last.fm Username",
+      "description": "With your Last.fm username, the music mode shows what you're listening to.",
+      "placeholder": "Last.fm username",
       "checking": "Checking...",
       "connect": "Connect",
       "userNotFound": "Last.fm user not found."
     },
     "locationModal": {
-      "title": "Select Location",
+      "title": "Select location",
       "searchPlaceholder": "Search city",
       "searching": "Searching...",
-      "searchButton": "Search Location",
-      "details": "Details",
-      "unknownCountry": "Unknown country",
-      "coordinates": "Coordinates: {{lat}}, {{lon}}",
-      "hoverHint": "Select a location to view details"
+      "searchButton": "Search",
+      "unknownCountry": "Unknown country"
     }
   },
   "preview": {
     "connecting": "Connecting...",
-    "fullscreen": "Live preview (fullscreen)",
+    "fullscreen": "Live preview",
     "unavailable": "Preview unavailable",
     "openFullscreen": "Open preview in fullscreen"
   },
   "devices": {
     "title": "Devices",
-    "subtitle": "Your connected LED matrices",
     "defaultName": "LED Matrix",
     "online": "Online",
     "offline": "Offline",

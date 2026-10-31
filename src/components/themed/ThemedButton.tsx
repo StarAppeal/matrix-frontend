@@ -1,5 +1,6 @@
 import React from "react";
 import { Button as PaperButton } from "react-native-paper";
+import { useColors } from "@/src/hooks/useColors";
 
 type IconSource = React.ComponentProps<typeof PaperButton>["icon"];
 
@@ -14,33 +15,34 @@ type Props = {
     className?: string;
     compact?: boolean;
     loading?: boolean;
+    destructive?: boolean;
 };
 
-export default function ThemedButton({ mode, style, title, icon, className, compact, disabled, ...props }: Props) {
-    const baseClasses = "my-2 rounded-xl";
+export default function ThemedButton({ mode, style, title, icon, className, compact, disabled, destructive, ...props }: Props) {
+    const { colors } = useColors();
 
-    const modeClasses = {
-        contained: disabled
-            ? "bg-muted dark:bg-muted-dark"
-            : "bg-primary dark:bg-primary-light",
-        outlined: "bg-transparent border-2 border-primary dark:border-primary-light",
-        elevated: "bg-surface dark:bg-surface-dark shadow-card",
-        "contained-tonal": "bg-primary/20 dark:bg-primary-light/20",
-        text: "bg-transparent",
-    };
+    // Paper's primary is the text accent; filled buttons get the LED amber with dark text instead
+    const buttonColor = mode === "contained"
+        ? (destructive ? colors.error : colors.primary)
+        : undefined;
+    const textColor = mode === "contained"
+        ? (destructive ? "#FFFFFF" : colors.onPrimary)
+        : (destructive ? colors.error : undefined);
 
     return (
         <PaperButton
-            className={`${baseClasses} ${modeClasses[mode]} ${compact ? 'py-0' : 'py-1'} ${className || ''}`}
-            style={style}
+            className={`my-2 ${className || ''}`}
+            style={[{ borderRadius: 8 }, style]}
+            labelStyle={{ fontWeight: "600" }}
             mode={mode}
             icon={icon}
             disabled={disabled}
+            buttonColor={buttonColor}
+            textColor={textColor}
+            compact={compact}
             {...props}
         >
             {title}
         </PaperButton>
     );
 }
-
-

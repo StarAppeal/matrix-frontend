@@ -197,11 +197,10 @@ class RestService {
         );
     }
 
-    async getFileUrl(objectKey: string, variant: "matrix64" | "original" = "original"): Promise<ApiResponse<{ url: string }>> {
-        const query = `?variant=${encodeURIComponent(variant)}`;
+    async getFileUrl(objectKey: string): Promise<ApiResponse<{ url: string }>> {
         return this.request<ApiResponse<{ url: string }>>(
             'GET',
-            `/storage/files/${encodeURIComponent(objectKey)}/url${query}`
+            `/storage/files/${encodeURIComponent(objectKey)}/url`
         );
     }
 

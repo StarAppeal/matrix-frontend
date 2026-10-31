@@ -5,7 +5,9 @@ import ThemedButton from "@/src/components/themed/ThemedButton";
 import ThemedTextInput from "@/src/components/themed/ThemedTextInput";
 import CustomModal from "@/src/components/themed/CustomModal";
 import ConfirmDialog from "@/src/components/ConfirmDialog";
-import ErrorMessage from "@/src/components/ErrorMessage";
+import Banner from "@/src/components/Banner";
+import DialogCard from "@/src/components/DialogCard";
+import StatusDot from "@/src/components/devices/StatusDot";
 import { ApiResponse, Device, restService } from "@/src/services/RestService";
 
 type Dialog = "rename" | "wifiReset" | "remove" | null;
@@ -70,32 +72,23 @@ export default function DeviceCard({ device, onChanged }: Props) {
     const remove = () => run(() => restService.removeDevice(device.id), onChanged);
 
     return (
-        <View className="bg-surface dark:bg-surface-dark rounded-2xl p-5 border border-outline/10">
+        <View className="bg-surface dark:bg-surface-dark rounded-xl p-5 border border-outline dark:border-outline-dark gap-1">
             <View className="flex-row items-center gap-3">
-                <View
-                    className={`w-3 h-3 rounded-full ${device.online ? 'bg-success' : 'bg-muted dark:bg-muted-dark'}`}
-                    accessibilityLabel={device.online ? t('devices.online') : t('devices.offline')}
-                />
+                <StatusDot online={device.online} label={device.online ? t('devices.online') : t('devices.offline')} />
                 <Text className="flex-1 text-base font-semibold text-onSurface dark:text-onSurface-dark">
                     {device.name}
                 </Text>
             </View>
 
-            <Text className="text-sm text-muted dark:text-muted-dark mt-2">{status}</Text>
+            <Text className="text-sm text-muted dark:text-muted-dark mt-1">{status}</Text>
             {device.firmwareVersion ? (
-                <Text className="text-xs text-muted dark:text-muted-dark mt-1">
+                <Text className="text-xs font-mono text-muted dark:text-muted-dark">
                     {t('devices.firmware', { version: device.firmwareVersion })}
                 </Text>
             ) : null}
 
-            {error ? <ErrorMessage message={error} className="mt-3" /> : null}
-            {notice ? (
-                <View className="mt-3 p-3 rounded-xl bg-success/20">
-                    <Text className="text-sm text-center font-medium text-onSurface dark:text-onSurface-dark">
-                        {notice}
-                    </Text>
-                </View>
-            ) : null}
+            {error ? <Banner message={error} className="mt-3" /> : null}
+            {notice ? <Banner variant="success" message={notice} className="mt-3" /> : null}
 
             <View className="flex-row flex-wrap gap-x-3 mt-3">
                 <ThemedButton
@@ -127,16 +120,21 @@ export default function DeviceCard({ device, onChanged }: Props) {
                 />
             </View>
             {!device.online ? (
-                <Text className="text-xs text-muted dark:text-muted-dark">
+                <Text className="text-xs text-muted dark:text-muted-dark mt-1">
                     {t('devices.wifiReset.onlyOnline')}
                 </Text>
             ) : null}
 
             <CustomModal isVisible={dialog === "rename"} onClose={() => setDialog(null)}>
-                <View className="p-6 rounded-2xl self-center w-full max-w-[400px] bg-surface dark:bg-surface-dark">
-                    <Text className="text-lg font-semibold mb-2 text-onSurface dark:text-onSurface-dark">
-                        {t('devices.rename.title')}
-                    </Text>
+                <DialogCard
+                    title={t('devices.rename.title')}
+                    actions={
+                        <>
+                            <ThemedButton mode="text" onPress={() => setDialog(null)} title={t('common.cancel')} className="my-0" />
+                            <ThemedButton mode="contained" onPress={rename} disabled={!newName.trim()} title={t('common.save')} className="my-0" />
+                        </>
+                    }
+                >
                     <ThemedTextInput
                         label={t('devices.rename.label')}
                         value={newName}
@@ -146,11 +144,7 @@ export default function DeviceCard({ device, onChanged }: Props) {
                         returnKeyType="done"
                         onSubmitEditing={rename}
                     />
-                    <View className="flex-row justify-end gap-3 mt-5">
-                        <ThemedButton mode="outlined" onPress={() => setDialog(null)} title={t('common.cancel')} />
-                        <ThemedButton mode="contained" onPress={rename} disabled={!newName.trim()} title={t('common.save')} />
-                    </View>
-                </View>
+                </DialogCard>
             </CustomModal>
 
             <ConfirmDialog

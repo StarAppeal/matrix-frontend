@@ -1,9 +1,10 @@
 import React from "react";
-import {View, Text} from "react-native";
+import {View} from "react-native";
 import {useMatrixStore} from "@/src/stores";
 import ColorSelector from "@/src/components/themed/ColorSelector";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
+import FieldLabel from "@/src/components/FieldLabel";
 import {useTranslation} from "react-i18next";
 
 export default function GameOfLifeScreen() {
@@ -16,14 +17,9 @@ export default function GameOfLifeScreen() {
             mode="game_of_life"
             title={t('modes.golScreen.title')}
             subtitle={t('modes.golScreen.subtitle')}
-            icon="cpu"
-            settingsTitle={t('modes.golScreen.settingsTitle')}
-            settingsDescription={t('modes.golScreen.settingsDescription')}
         >
             <View>
-                <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    {t('modes.golScreen.cellSize')}
-                </Text>
+                <FieldLabel>{t('modes.golScreen.cellSize')}</FieldLabel>
                 <ThemedSegmentedButtons
                     value={golConfig.cell_size.toString()}
                     onValueChange={(val) => updateModeConfig('game_of_life', {cell_size: parseInt(val, 10)})}
@@ -37,9 +33,7 @@ export default function GameOfLifeScreen() {
             </View>
 
             <View>
-                <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    {t('modes.golScreen.speed')}
-                </Text>
+                <FieldLabel>{t('modes.golScreen.speed')}</FieldLabel>
                 <ThemedSegmentedButtons
                     value={golConfig.speed.toString()}
                     onValueChange={(val) => updateModeConfig('game_of_life', {speed: parseInt(val, 10)})}
@@ -53,9 +47,7 @@ export default function GameOfLifeScreen() {
             </View>
 
             <View>
-                <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    {t('modes.golScreen.cellColor')}
-                </Text>
+                <FieldLabel>{t('modes.golScreen.cellColor')}</FieldLabel>
                 <ColorSelector
                     onSelect={(color) => updateModeConfig('game_of_life', {color})}
                     defaultColor={golConfig.color}

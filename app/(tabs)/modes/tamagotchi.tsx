@@ -4,18 +4,20 @@ import {useIsFocused} from "expo-router";
 import {restService, TamagotchiResponse} from "@/src/services/RestService";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedButton from "@/src/components/themed/ThemedButton";
-import ErrorMessage from "@/src/components/ErrorMessage";
+import Banner from "@/src/components/Banner";
 import {useTimeout} from "@/src/hooks/useTimeout";
 import {useTranslation} from "react-i18next";
 
-function ProgressBar({label, value, colorClass}: { label: string, value: number, colorClass: string }) {
+function ProgressBar({label, value}: { label: string, value: number }) {
+    const colorClass = value < 25 ? "bg-error dark:bg-error-dark" : "bg-primary";
+
     return (
         <View className="mb-3">
             <View className="flex-row justify-between mb-1 px-1">
                 <Text className="text-xs font-semibold text-onSurface dark:text-onSurface-dark">{label}</Text>
                 <Text className="text-xs font-mono text-muted dark:text-muted-dark">{Math.round(value)}%</Text>
             </View>
-            <View className="h-3 w-full bg-outline/20 dark:bg-outline-dark/20 rounded-full overflow-hidden">
+            <View className="h-2 w-full bg-surfaceVariant dark:bg-surfaceVariant-dark rounded-full overflow-hidden">
                 <View className={`h-full ${colorClass}`} style={{width: `${Math.max(0, Math.min(100, value))}%`}}/>
             </View>
         </View>
@@ -86,71 +88,60 @@ export default function TamagotchiScreen() {
             mode="tamagotchi"
             title={t('modes.tamagotchiScreen.title')}
             subtitle={t('modes.tamagotchiScreen.subtitle')}
-            icon="smile"
             hidePreview={true}
-            settingsTitle={t('modes.tamagotchiScreen.settingsTitle')}
-            settingsDescription={t('modes.tamagotchiScreen.settingsDescription')}
             disableSave={false}
         >
             <View className="mb-4">
-                <ProgressBar label={`🍎 ${t('modes.tamagotchiScreen.hunger')}`} value={stats?.hunger || 0} colorClass="bg-red-500"/>
-                <ProgressBar label={`⚡ ${t('modes.tamagotchiScreen.energy')}`} value={stats?.energy || 0} colorClass="bg-yellow-400"/>
-                <ProgressBar label={`🎾 ${t('modes.tamagotchiScreen.happiness')}`} value={stats?.happiness || 0} colorClass="bg-green-400"/>
-                <ProgressBar label={`🧽 ${t('modes.tamagotchiScreen.hygiene')}`} value={stats?.hygiene || 0} colorClass="bg-cyan-400"/>
+                <ProgressBar label={t('modes.tamagotchiScreen.hunger')} value={stats?.hunger || 0}/>
+                <ProgressBar label={t('modes.tamagotchiScreen.energy')} value={stats?.energy || 0}/>
+                <ProgressBar label={t('modes.tamagotchiScreen.happiness')} value={stats?.happiness || 0}/>
+                <ProgressBar label={t('modes.tamagotchiScreen.hygiene')} value={stats?.hygiene || 0}/>
             </View>
 
             <View className="flex-row flex-wrap justify-between gap-y-3">
                 <View className="w-[48%]">
                     <ThemedButton
-                        mode="contained"
+                        mode="outlined"
                         title={t('modes.tamagotchiScreen.feed')}
                         icon="food-apple"
                         onPress={() => performAction("feed")}
                         disabled={loadingAction || isDead || isSleeping}
-                        className="bg-red-500/20 border border-red-500"
                     />
                 </View>
                 <View className="w-[48%]">
                     <ThemedButton
-                        mode="contained"
+                        mode="outlined"
                         title={t('modes.tamagotchiScreen.play')}
                         icon="tennis-ball"
                         onPress={() => performAction("play")}
                         disabled={loadingAction || isDead || isSleeping}
-                        className="bg-yellow-400/20 border border-yellow-400"
                     />
                 </View>
                 <View className="w-[48%]">
                     <ThemedButton
-                        mode="contained"
+                        mode="outlined"
                         title={t('modes.tamagotchiScreen.clean')}
                         icon="shower"
                         onPress={() => performAction("clean")}
                         disabled={loadingAction || isDead || isSleeping}
-                        className="bg-cyan-400/20 border border-cyan-400"
                     />
                 </View>
                 <View className="w-[48%]">
                     <ThemedButton
-                        mode="contained"
+                        mode="outlined"
                         title={isSleeping ? t('modes.tamagotchiScreen.wakeUp') : t('modes.tamagotchiScreen.sleep')}
                         icon={isSleeping ? "weather-sunny" : "weather-night"}
                         onPress={() => performAction((isSleeping ? "awake" : "sleep"))}
                         disabled={loadingAction || isDead}
-                        className={isSleeping ? "bg-orange-500/20 border border-orange-500 text-orange-500" : "bg-blue-500/20 border border-blue-500 text-blue-500"}
                     />
                 </View>
             </View>
 
-            {actionError && <ErrorMessage message={actionError} className="mt-4"/>}
+            {actionError && <Banner message={actionError} className="mt-4"/>}
 
             {isDead && (
                 <>
-                <View className="mt-4 p-3 bg-red-500/10 rounded-xl border border-red-500/30">
-                    <Text className="text-center text-red-500 font-bold">
-                        {t('modes.tamagotchiScreen.dead')}
-                    </Text>
-                </View>
+                <Banner message={t('modes.tamagotchiScreen.dead')} className="mt-4"/>
             <ThemedButton mode="contained" title={t('modes.tamagotchiScreen.revive')} onPress={() => performAction("revive")
             } />
                 </>

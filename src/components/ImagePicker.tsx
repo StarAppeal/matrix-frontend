@@ -42,9 +42,9 @@ export default function CustomImagePicker({onSuccess, onFailure, onCanceled}: Pr
     };
 
     return (
-        <View className="flex-1 items-center justify-center gap-4">
+        <View className="items-center justify-center gap-4">
             <ThemedButton
-                mode="contained"
+                mode="outlined"
                 title={t('modes.imageScreen.pickImage')}
                 onPress={pickImage}
                 icon="image"

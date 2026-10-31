@@ -1,30 +1,34 @@
 import React, {useEffect, useState} from "react";
-import {View} from "react-native";
+import {View, useWindowDimensions} from "react-native";
 
 import ThemedBackground from "../src/components/themed/ThemedBackground";
-import Logo from "../src/components/Logo";
-import ThemedHeader from "../src/components/themed/ThemedHeader";
+import PixelWordmark from "@/src/components/PixelWordmark";
 import ThemedButton from "../src/components/themed/ThemedButton";
 import ThemedTextInput from "../src/components/themed/ThemedTextInput";
 
 import {useAuth} from "@/src/stores/authStore";
 import {useRouter} from "expo-router";
 import {useTranslation} from "react-i18next";
-import ThemeToggleButton from "@/src/components/ThemeToggleButton";
+import IconButton from "@/src/components/IconButton";
+import {useThemeStore} from "@/src/stores/themeStore";
 import PasswordInput from "@/src/components/PasswordInput";
 import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
-import ErrorMessage from "@/src/components/ErrorMessage";
+import Banner from "@/src/components/Banner";
 import {useShallow} from "zustand/react/shallow";
 
 export default function LoginScreen() {
     const {isAuthenticated, login, error} = useAuth(useShallow((s) => ({isAuthenticated: s.isAuthenticated, login: s.login, error: s.error})));
     const router = useRouter();
     const {t} = useTranslation();
+    const isDark = useThemeStore((s) => s.isDark);
+    const toggleTheme = useThemeStore((s) => s.toggleTheme);
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [stayLoggedIn, setStayLoggedIn] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [missingFields, setMissingFields] = useState(false);
+    // At 5px the wordmark is 323px wide and overflows phones narrower than ~360px
+    const wordmarkPixel = useWindowDimensions().width < 400 ? 4 : 5;
 
     useEffect(() => {
         if (isAuthenticated) {
@@ -52,15 +56,12 @@ export default function LoginScreen() {
     return (
         <ThemedBackground>
 
-            <View className="flex-1 justify-center">
-                <View className="items-center mb-8">
-                    <Logo size="large" />
-                    <ThemedHeader centered subtitle={t('login.subtitle')}>
-                        {t('login.title')}
-                    </ThemedHeader>
+            <View className="flex-1 justify-center w-full max-w-sm self-center px-4 py-8">
+                <View className="items-center mb-10">
+                    <PixelWordmark pixel={wordmarkPixel} accessibilityLabel={t('login.title')} />
                 </View>
 
-                <View className="bg-surface dark:bg-surface-dark rounded-2xl p-6 gap-2">
+                <View className="bg-surface dark:bg-surface-dark rounded-xl p-6 border border-outline dark:border-outline-dark">
                     <ThemedTextInput
                         label={t('login.username')}
                         returnKeyType="next"
@@ -89,9 +90,9 @@ export default function LoginScreen() {
                     />
 
                     {missingFields ? (
-                        <ErrorMessage message={t('login.fillAllFields')} className="mt-2"/>
+                        <Banner message={t('login.fillAllFields')} className="mt-2"/>
                     ) : error && !isFieldError && (
-                        <ErrorMessage message={error.message || t('login.failed')} className="mt-2"/>
+                        <Banner message={error.message || t('login.failed')} className="mt-2"/>
                     )}
 
                     <ThemedButton
@@ -105,7 +106,12 @@ export default function LoginScreen() {
                 </View>
 
                 <View className="items-center mt-8">
-                    <ThemeToggleButton />
+                    <IconButton
+                        icon={isDark ? "sun" : "moon"}
+                        // Names the theme the button switches to, matching the icon
+                        label={isDark ? t('settings.appearance.lightMode') : t('settings.appearance.darkMode')}
+                        onPress={toggleTheme}
+                    />
                 </View>
             </View>
         </ThemedBackground>

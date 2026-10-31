@@ -1,10 +1,11 @@
 import React, {useMemo} from "react";
-import {View, Text} from "react-native";
+import {View} from "react-native";
 import ColorSelector from "@/src/components/themed/ColorSelector";
 import  {AdditionalInitialPayload} from "@/src/components/MatrixPreview";
 import {useMatrixStore} from "@/src/stores";
 import {useAuth} from "@/src/stores/authStore";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
+import FieldLabel from "@/src/components/FieldLabel";
 import {useTranslation} from "react-i18next";
 
 const mockClockData: AdditionalInitialPayload =
@@ -49,15 +50,10 @@ export default function ClockScreen() {
             mode="clock"
             title={t('modes.clockScreen.title')}
             subtitle={t('modes.clockScreen.subtitle')}
-            icon="clock"
             additionalPayload={combinedMemoPayload}
-            settingsTitle={t('modes.clockScreen.settingsTitle')}
-            settingsDescription={t('modes.clockScreen.settingsDescription')}
         >
             <View>
-                <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark mb-3">
-                    {t('modes.clockScreen.clockColor')}
-                </Text>
+                <FieldLabel>{t('modes.clockScreen.clockColor')}</FieldLabel>
                 <ColorSelector
                     onSelect={(color) => updateModeConfig('clock', {color})}
                     defaultColor={clockConfig.color}

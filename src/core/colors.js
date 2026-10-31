@@ -1,160 +1,85 @@
 // Single source of truth for all theme colors
-// Imported by: tailwind.config.js, useColors.ts, theme.ts
-// Modern, vibrant color palette with better contrast
+// Imported by: tailwind.config.js, useColors.ts, theme.ts, app/+html.tsx
+// Each token has a light (DEFAULT) and a dark value; Tailwind exposes them as `x` and `x-dark`.
+// Neutrals are warm greys (stone) so the amber accent reads like an LED rather than a highlight.
 
 const colors = {
+    // LED amber, used as a fill (buttons, active states); text on it is always onPrimary
     primary: {
-        DEFAULT: '#6366F1', // Indigo - modern & vibrant
-        light: '#818CF8',
-        dark: '#4F46E5',
-    },
-    secondary: {
-        DEFAULT: '#8B5CF6', // Purple accent
-        light: '#A78BFA',
-        dark: '#7C3AED',
-    },
-    tertiary: {
-        DEFAULT: '#EC4899', // Pink for highlights
-        light: '#F472B6',
-        dark: '#DB2777',
-    },
-    surface: {
-        DEFAULT: '#FAFAFA',
-        dark: '#18181B',
-        elevated: '#FFFFFF',
-        elevatedDark: '#27272A',
-    },
-    background: {
-        DEFAULT: '#F4F4F5',
-        dark: '#09090B',
-    },
-    card: {
-        DEFAULT: '#FFFFFF',
-        dark: '#1C1C1E',
-    },
-    error: {
-        DEFAULT: '#EF4444',
-        light: '#F87171',
-        dark: '#DC2626',
-    },
-    success: {
-        DEFAULT: '#10B981', // Emerald green
-        light: '#34D399',
-        dark: '#059669',
-    },
-    warning: {
-        DEFAULT: '#F59E0B', // Amber
-        light: '#FBBF24',
-        dark: '#D97706',
-    },
-    info: {
-        DEFAULT: '#3B82F6', // Blue
-        light: '#60A5FA',
-        dark: '#2563EB',
+        DEFAULT: '#F5A524',
+        dark: '#F5A524',
     },
     onPrimary: {
-        DEFAULT: '#FFFFFF',
-        dark: '#FFFFFF',
+        DEFAULT: '#1C1917',
+        dark: '#1C1917',
     },
-    onSecondary: {
+    // Amber that stays readable as text, icon or border on surface/background
+    accent: {
+        DEFAULT: '#B45309',
+        dark: '#FBBF24',
+    },
+    accentContainer: {
+        DEFAULT: '#FEF3C7',
+        dark: '#3A2A0C',
+    },
+    onAccentContainer: {
+        DEFAULT: '#78350F',
+        dark: '#FDE68A',
+    },
+    background: {
+        DEFAULT: '#F5F5F4',
+        dark: '#0C0A09',
+    },
+    surface: {
         DEFAULT: '#FFFFFF',
-        dark: '#FFFFFF',
+        dark: '#1C1917',
+    },
+    // Inset areas on a surface: icon tiles, list rows, inputs
+    surfaceVariant: {
+        DEFAULT: '#F5F5F4',
+        dark: '#292524',
     },
     onSurface: {
-        DEFAULT: '#18181B',
-        dark: '#FAFAFA',
-    },
-    onBackground: {
-        DEFAULT: '#27272A',
-        dark: '#E4E4E7',
-    },
-    outline: {
-        DEFAULT: '#D4D4D8',
-        dark: '#3F3F46',
+        DEFAULT: '#1C1917',
+        dark: '#FAFAF9',
     },
     muted: {
-        DEFAULT: '#71717A',
-        dark: '#A1A1AA',
+        DEFAULT: '#78716C',
+        dark: '#A8A29E',
     },
-    accent: {
-        DEFAULT: '#F0ABFC', // Light purple glow
-        dark: '#C026D3',
+    // Card and divider borders
+    outline: {
+        DEFAULT: '#E7E5E4',
+        dark: '#292524',
+    },
+    // Control borders (inputs, outlined buttons)
+    outlineStrong: {
+        DEFAULT: '#D6D3D1',
+        dark: '#44403C',
+    },
+    error: {
+        DEFAULT: '#DC2626',
+        dark: '#F87171',
+    },
+    success: {
+        DEFAULT: '#16A34A',
+        dark: '#4ADE80',
+    },
+    warning: {
+        DEFAULT: '#C2410C',
+        dark: '#FB923C',
     },
 };
 
 module.exports = { colors };
 
 // Flat structure for JS access
-const lightColors = {
-    primary: colors.primary.DEFAULT,
-    primaryLight: colors.primary.light,
-    primaryDark: colors.primary.dark,
-    secondary: colors.secondary.DEFAULT,
-    secondaryLight: colors.secondary.light,
-    secondaryDark: colors.secondary.dark,
-    tertiary: colors.tertiary.DEFAULT,
-    tertiaryLight: colors.tertiary.light,
-    tertiaryDark: colors.tertiary.dark,
-    surface: colors.surface.DEFAULT,
-    surfaceElevated: colors.surface.elevated,
-    background: colors.background.DEFAULT,
-    card: colors.card.DEFAULT,
-    error: colors.error.DEFAULT,
-    errorLight: colors.error.light,
-    errorDark: colors.error.dark,
-    success: colors.success.DEFAULT,
-    successLight: colors.success.light,
-    successDark: colors.success.dark,
-    warning: colors.warning.DEFAULT,
-    warningLight: colors.warning.light,
-    warningDark: colors.warning.dark,
-    info: colors.info.DEFAULT,
-    infoLight: colors.info.light,
-    infoDark: colors.info.dark,
-    onPrimary: colors.onPrimary.DEFAULT,
-    onSecondary: colors.onSecondary.DEFAULT,
-    onSurface: colors.onSurface.DEFAULT,
-    onBackground: colors.onBackground.DEFAULT,
-    outline: colors.outline.DEFAULT,
-    muted: colors.muted.DEFAULT,
-    accent: colors.accent.DEFAULT,
-};
+const pick = (variant) => Object.fromEntries(
+    Object.entries(colors).map(([name, value]) => [name, variant === 'dark' ? value.dark : value.DEFAULT])
+);
 
-const darkColors = {
-    primary: colors.primary.light,
-    primaryLight: colors.primary.DEFAULT,
-    primaryDark: colors.primary.dark,
-    secondary: colors.secondary.light,
-    secondaryLight: colors.secondary.DEFAULT,
-    secondaryDark: colors.secondary.dark,
-    tertiary: colors.tertiary.light,
-    tertiaryLight: colors.tertiary.DEFAULT,
-    tertiaryDark: colors.tertiary.dark,
-    surface: colors.surface.dark,
-    surfaceElevated: colors.surface.elevatedDark,
-    background: colors.background.dark,
-    card: colors.card.dark,
-    error: colors.error.light,
-    errorLight: colors.error.DEFAULT,
-    errorDark: colors.error.dark,
-    success: colors.success.light,
-    successLight: colors.success.DEFAULT,
-    successDark: colors.success.dark,
-    warning: colors.warning.light,
-    warningLight: colors.warning.DEFAULT,
-    warningDark: colors.warning.dark,
-    info: colors.info.light,
-    infoLight: colors.info.DEFAULT,
-    infoDark: colors.info.dark,
-    onPrimary: colors.onPrimary.dark,
-    onSecondary: colors.onSecondary.dark,
-    onSurface: colors.onSurface.dark,
-    onBackground: colors.onBackground.dark,
-    outline: colors.outline.dark,
-    muted: colors.muted.dark,
-    accent: colors.accent.dark,
-};
+const lightColors = pick('light');
+const darkColors = pick('dark');
 
 module.exports.lightColors = lightColors;
 module.exports.darkColors = darkColors;
-

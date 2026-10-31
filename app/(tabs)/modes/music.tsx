@@ -2,7 +2,7 @@ import React, {useMemo, useState, useEffect} from "react";
 import {useMatrixStore} from "@/src/stores";
 import {useAuth} from "@/src/stores/authStore";
 import {restService} from "@/src/services/RestService";
-import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
+import SwitchRow from "@/src/components/SwitchRow";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import {useTranslation} from "react-i18next";
 
@@ -39,15 +39,12 @@ export default function MusicScreen() {
             mode="music"
             title={t('modes.musicScreen.title')}
             subtitle={t('modes.musicScreen.subtitle')}
-            icon="music"
             additionalPayload={mockMusicData}
             additionalBinaryPayload={binaryBuffer}
             disableSave={!hasLastFm}
             warningText={!hasLastFm ? t('modes.musicScreen.warningText') : undefined}
-            settingsTitle={t('modes.musicScreen.settingsTitle')}
-            settingsDescription={t('modes.musicScreen.settingsDescription')}
         >
-            <ThemedCheckbox
+            <SwitchRow
                 label={t('modes.musicScreen.fullscreen')}
                 description={t('modes.musicScreen.fullscreenDescription')}
                 value={musicConfig.fullscreen}

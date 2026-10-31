@@ -13,8 +13,8 @@ export default function LanguageSwitcher() {
     };
 
     return (
-        <TouchableOpacity onPress={toggleLanguage} className="mr-4 px-2 py-1 bg-gray-200 dark:bg-gray-800 rounded-md">
-            <Text className="text-gray-800 dark:text-gray-200 font-bold">
+        <TouchableOpacity onPress={toggleLanguage} className="px-3 py-1.5 rounded-lg border border-outlineStrong dark:border-outlineStrong-dark">
+            <Text className="text-xs text-onSurface dark:text-onSurface-dark font-semibold">
                 {i18n.language === 'en' ? 'EN' : 'DE'}
             </Text>
         </TouchableOpacity>

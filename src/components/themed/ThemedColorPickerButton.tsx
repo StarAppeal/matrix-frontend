@@ -16,15 +16,15 @@ const ThemedColorPickerButton = ({ color, onPress, title, className }: Props) =>
 
     return (
         <Pressable
-            className={`flex-row items-center py-3 px-4 rounded-xl border-2 gap-3 
+            className={`flex-row items-center py-3 px-4 rounded-lg border gap-3 
                 bg-surface dark:bg-surface-dark 
-                border-outline dark:border-outline-dark 
+                border-outlineStrong dark:border-outlineStrong-dark 
                 active:opacity-80
                 ${className || ''}`}
             onPress={onPress}
         >
             <View
-                className="w-8 h-8 rounded-lg border-2 border-white/30"
+                className="w-7 h-7 rounded-md border border-outline dark:border-outline-dark"
                 style={{ backgroundColor: rgbColor }}
             />
             <Text className="text-base font-medium text-onSurface dark:text-onSurface-dark">{displayTitle}</Text>

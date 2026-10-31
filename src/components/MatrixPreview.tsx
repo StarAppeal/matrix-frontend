@@ -260,13 +260,13 @@ export default function MatrixPreview({
                 onPress={() => hasFirstFrame && setIsFullScreen(true)}
                 accessibilityRole="button"
                 accessibilityLabel={t('preview.openFullscreen')}
-                className="w-64 h-64 md:w-80 md:h-80 bg-black rounded-3xl border-[12px] border-[#2a2a2a] dark:border-[#1a1a1a] items-center justify-center overflow-hidden relative shadow-2xl"
+                className="w-64 h-64 md:w-80 md:h-80 bg-black rounded-2xl border-[12px] border-[#292524] dark:border-[#1C1917] items-center justify-center overflow-hidden relative shadow-2xl"
                 style={{ elevation: 15 }}
             >
                 {!hasFirstFrame && isUnavailable && (
                     <View className="items-center px-4">
-                        <Feather name="alert-triangle" size={32} color="#888"/>
-                        <Text className="text-gray-500 mt-4 text-center text-xs font-medium uppercase tracking-widest">
+                        <Feather name="alert-triangle" size={32} color="#A8A29E"/>
+                        <Text className="text-stone-400 mt-4 text-center text-xs font-mono">
                             {t('preview.unavailable')}
                         </Text>
                     </View>
@@ -274,8 +274,8 @@ export default function MatrixPreview({
 
                 {!hasFirstFrame && !isUnavailable && (
                     <View className="items-center px-4">
-                        <ActivityIndicator size="large" color="#888"/>
-                        <Text className="text-gray-500 mt-4 text-center text-xs font-medium uppercase tracking-widest">
+                        <ActivityIndicator size="large" color="#A8A29E"/>
+                        <Text className="text-stone-400 mt-4 text-center text-xs font-mono">
                             {t('preview.connecting')}
                         </Text>
                     </View>
@@ -306,11 +306,11 @@ export default function MatrixPreview({
                         <Feather name="x" size={28} color="white"/>
                     </TouchableOpacity>
 
-                    <View className="w-full max-w-[80vw] max-h-[80vh] aspect-square bg-black border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+                    <View className="w-full max-w-[80vw] max-h-[80vh] aspect-square bg-black border border-white/10 rounded-xl overflow-hidden shadow-2xl">
                         <MatrixImage imgRef={webModalImgRef} hasFirstFrame={hasFirstFrame} previewBase64={previewBase64}/>
                     </View>
 
-                    <Text className="text-white/50 mt-8 text-sm uppercase tracking-widest font-medium">
+                    <Text className="text-white/50 mt-8 text-sm font-mono">
                         {t('preview.fullscreen')}
                     </Text>
                 </View>

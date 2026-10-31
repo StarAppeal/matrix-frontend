@@ -1,14 +1,15 @@
 import React, {useState} from "react";
-import {View, ActivityIndicator, Text, TouchableOpacity, Linking} from "react-native";
+import {View, ActivityIndicator, Text, Linking} from "react-native";
 import {ImagePickerSuccessResult} from "expo-image-picker";
-import {MaterialIcons, Feather} from '@expo/vector-icons';
 import {S3File, restService} from "@/src/services/RestService";
 import {useColors} from "@/src/hooks/useColors";
 import {useMatrixStore} from "@/src/stores";
 import CustomImagePicker from "@/src/components/ImagePicker";
 import ThemedButton from "@/src/components/themed/ThemedButton";
-import CustomModal from "@/src/components/themed/CustomModal";
-import ErrorMessage from "@/src/components/ErrorMessage";
+import ConfirmDialog from "@/src/components/ConfirmDialog";
+import IconButton from "@/src/components/IconButton";
+import FieldLabel from "@/src/components/FieldLabel";
+import Banner from "@/src/components/Banner";
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
 import {ImageFitMode} from "@/src/model/User";
@@ -80,19 +81,9 @@ export default function ImageScreen() {
         }
     };
 
-    const selectImageForMatrix = async (objectKey: string) => {
-        try {
-            const response = await restService.getFileUrl(objectKey, "matrix64");
-
-            if (response.ok && response.data.url) {
-                updateModeConfig('image', {
-                    s3_key: objectKey,
-                    image_url: response.data.url
-                });
-            }
-        } catch (error) {
-            console.error("Error setting image:", error);
-        }
+    // The controller loads the image by its key; no URL needed here
+    const selectImageForMatrix = (objectKey: string) => {
+        updateModeConfig('image', { s3_key: objectKey });
     };
 
     const viewFile = async (objectKey: string) => {
@@ -148,10 +139,7 @@ export default function ImageScreen() {
             mode="image"
             title={t('modes.imageScreen.title')}
             subtitle={t('modes.imageScreen.subtitle')}
-            icon="image"
             additionalBinaryPayload={binaryBuffer}
-            settingsTitle={t('modes.imageScreen.settingsTitle')}
-            settingsDescription={t('modes.imageScreen.settingsDescription')}
         >
             {uploading ? (
                 <View className="justify-center items-center py-6">
@@ -170,12 +158,10 @@ export default function ImageScreen() {
                 </View>
             )}
 
-            {actionError && <ErrorMessage message={actionError} className="mt-2"/>}
+            {actionError && <Banner message={actionError} className="mt-2"/>}
 
             <View className="mt-4">
-                <Text className="text-sm font-medium text-onSurface dark:text-onSurface-dark mb-2">
-                    {t('modes.imageScreen.imageFit')}
-                </Text>
+                <FieldLabel>{t('modes.imageScreen.imageFit')}</FieldLabel>
                 <ThemedSegmentedButtons
                     value={imageConfig.fit}
                     onValueChange={handleFitChange}
@@ -191,13 +177,13 @@ export default function ImageScreen() {
                 <ThemedButton
                     onPress={() => !showFiles ? fetchStoredFiles() : setShowFiles(false)}
                     title={showFiles ? t('modes.imageScreen.hideFiles') : t('modes.imageScreen.showFiles')}
-                    mode={showFiles ? "outlined" : "contained"}
+                    mode="outlined"
                     icon={showFiles ? "eye-off" : "folder"}
                 />
             </View>
 
             {showFiles && (
-                <View className="mt-2 border-t border-outline/10 pt-4">
+                <View className="mt-2 border-t border-outline dark:border-outline-dark pt-4">
                     <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark mb-3">
                         {t('modes.imageScreen.storedFiles')}
                     </Text>
@@ -208,77 +194,63 @@ export default function ImageScreen() {
 
                     {!loadingFiles && files.length === 0 && (
                         <View
-                            className="items-center py-8 bg-background dark:bg-background-dark rounded-xl border border-outline/10">
+                            className="items-center py-8 bg-surfaceVariant dark:bg-surfaceVariant-dark rounded-lg">
                             <Text className="text-muted dark:text-muted-dark">{t('modes.imageScreen.noFiles')}</Text>
                         </View>
                     )}
 
                     {!loadingFiles && files.map((item) => (
                         <View key={item.key}
-                              className="p-4 my-1.5 rounded-xl bg-background dark:bg-background-dark border border-outline/30 shadow-sm relative">
+                              className="p-4 my-1.5 rounded-lg bg-surfaceVariant dark:bg-surfaceVariant-dark relative">
                             <View className="pr-36">
                                 <Text className="font-semibold text-onSurface dark:text-onSurface-dark mb-1"
                                       numberOfLines={1}>
                                     {item.originalName}
                                 </Text>
-                                <Text className="text-xs text-muted dark:text-muted-dark">
+                                <Text className="text-xs font-mono text-muted dark:text-muted-dark">
                                     {(item.size / 1024).toFixed(1)} KB
                                     • {new Date(item.lastModified).toLocaleDateString(i18n.language)}
                                 </Text>
                             </View>
 
                             <View className="flex-row absolute top-3 right-3 gap-2">
-                                <TouchableOpacity
-                                    className="w-10 h-10 rounded-xl justify-center items-center bg-green-500"
+                                <IconButton
+                                    icon="check"
+                                    tone="accent"
+                                    label={t('modes.imageScreen.useOnMatrix')}
                                     onPress={() => selectImageForMatrix(item.key)}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={t('modes.imageScreen.useOnMatrix')}
-                                >
-                                    <Feather name="check" size={20} color="white"/>
-                                </TouchableOpacity>
-
-                                <TouchableOpacity
-                                    className="w-10 h-10 rounded-xl justify-center items-center bg-primary"
+                                />
+                                <IconButton
+                                    icon="external-link"
+                                    label={t('modes.imageScreen.viewFile')}
                                     onPress={() => viewFile(item.key)}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={t('modes.imageScreen.viewFile')}
-                                >
-                                    <MaterialIcons name="visibility" size={20} color="white"/>
-                                </TouchableOpacity>
-
-                                <TouchableOpacity
-                                    className="w-10 h-10 rounded-xl justify-center items-center bg-error"
+                                />
+                                <IconButton
+                                    icon="trash-2"
+                                    tone="error"
+                                    label={t('common.delete')}
                                     onPress={() => setDeletingFile(item.key)}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={t('common.delete')}
-                                >
-                                    <MaterialIcons name="delete" size={20} color="white"/>
-                                </TouchableOpacity>
+                                />
                             </View>
                         </View>
                     ))}
                 </View>
             )}
 
-            <CustomModal
+            <ConfirmDialog
                 isVisible={!!deletingFile}
-                onClose={() => setDeletingFile(null)}
-            >
-                <View className="w-full max-w-sm self-center rounded-2xl bg-surface dark:bg-surface-dark p-6">
-                    <Text
-                        className="text-lg font-semibold text-center text-onSurface dark:text-onSurface-dark mb-2">{t('modes.imageScreen.deleteConfirmTitle')}</Text>
-                    <Text className="text-sm text-center text-muted dark:text-muted-dark mb-6">{t('modes.imageScreen.deleteConfirmDescription')}</Text>
-                    <View className="gap-2">
-                        <ThemedButton onPress={() => {
-                            if (deletingFile) {
-                                deleteFile(deletingFile);
-                                setDeletingFile(null);
-                            }
-                        }} title={t('common.yesDelete')} mode="contained" className="bg-error"/>
-                        <ThemedButton onPress={() => setDeletingFile(null)} title={t('common.cancel')} mode="outlined"/>
-                    </View>
-                </View>
-            </CustomModal>
+                title={t('modes.imageScreen.deleteConfirmTitle')}
+                description={t('modes.imageScreen.deleteConfirmDescription')}
+                confirmLabel={t('common.yesDelete')}
+                destructive
+                onConfirm={() => {
+                    if (deletingFile) {
+                        deleteFile(deletingFile);
+                        setDeletingFile(null);
+                    }
+                }}
+                onCancel={() => setDeletingFile(null)}
+            />
         </ModeScreenLayout>
     );
 }

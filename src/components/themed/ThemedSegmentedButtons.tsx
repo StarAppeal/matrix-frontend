@@ -31,10 +31,12 @@ const ThemedSegmentedButtons = <T extends string>({
     className,
 }: ThemedSegmentedButtonsProps<T>) => {
 
-    const finalButtons = buttons || (options ? (Object.keys(options) as T[]).map(key => ({
+    const finalButtons = (buttons || (options ? (Object.keys(options) as T[]).map(key => ({
         value: key,
         label: options[key],
-    })) : []);
+    })) : []))
+        // Paper's default minWidth (76px) pushes five segments out of a phone-width card
+        .map(button => ({ ...button, style: { minWidth: 0 } }));
 
     const handleValueChange = (val: string) => {
         onValueChange(val as T);
