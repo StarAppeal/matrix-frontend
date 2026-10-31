@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Screen from "@/src/components/Screen";
 import LanguageSwitcher from "@/src/components/LanguageSwitcher";
 import ChangePasswordFeature from "@/src/components/ChangePasswordFeature";
+import ApiKeysFeature from "@/src/components/ApiKeysFeature";
 import Card from "@/src/components/Card";
 import SwitchRow from "@/src/components/SwitchRow";
 import DialogCard from "@/src/components/DialogCard";
@@ -178,6 +179,10 @@ export default function SettingsScreen() {
                         />
                     </View>
                 )}
+            </Card>
+
+            <Card title={t('settings.apiKeys.title')} description={t('settings.apiKeys.description')}>
+                <ApiKeysFeature />
             </Card>
 
             <View className="mt-auto pt-4">

@@ -50,6 +50,15 @@ export interface Device {
     pairedAt?: string;
 }
 
+export interface ApiKey {
+    id: string;
+    name: string;
+    prefix: string;
+    scopes: string[];
+    lastUsedAt?: string;
+    createdAt: string;
+}
+
 // Token provider function type - will be set from authStore
 type TokenProvider = () => string | null;
 // Kept in an object: on web the only read is dead-code eliminated, and the minifier then drops a bare
@@ -342,6 +351,23 @@ class RestService {
             'POST',
             `/devices/${encodeURIComponent(id)}/wifi-reset`
         );
+    }
+
+    async getApiKeys(): Promise<ApiResponse<ApiKey[]>> {
+        return this.request<ApiResponse<ApiKey[]>>('GET', '/api-keys');
+    }
+
+    async createApiKey(name: string): Promise<ApiResponse<{ key: ApiKey; token: string }>> {
+        return this.request<ApiResponse<{ key: ApiKey; token: string }>>(
+            'POST',
+            '/api-keys',
+            {name},
+            {'Content-Type': 'application/json'}
+        );
+    }
+
+    async deleteApiKey(id: string): Promise<ApiResponse<{ removed: boolean }>> {
+        return this.request<ApiResponse<{ removed: boolean }>>('DELETE', `/api-keys/${encodeURIComponent(id)}`);
     }
 
     private async request<T>(method: Method, url: string, data?: any, headers?: any): Promise<T> {
