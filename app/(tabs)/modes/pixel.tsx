@@ -9,15 +9,17 @@ import IconButton from "@/src/components/IconButton";
 import SwitchRow from "@/src/components/SwitchRow";
 import ColorSelector from "@/src/components/themed/ColorSelector";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
+import ThemedButton from "@/src/components/themed/ThemedButton";
 import { PixelTool, usePixelEditor } from "@/src/hooks/usePixelEditor";
 import { useTimeout } from "@/src/hooks/useTimeout";
 import { useMatrixStore } from "@/src/stores";
 import { useAuth } from "@/src/stores/authStore";
 import { restService } from "@/src/services/RestService";
 import { storage } from "@/src/utils/secureStorage";
-import { decodeFrame, encodeFrame, FRAME_BYTES, Rgb } from "@/src/utils/pixelArt";
+import { decodeFrame, encodeFrame, FRAME_BYTES, framesEqual, Rgb, sameColor } from "@/src/utils/pixelArt";
 
 const LIVE_DEBOUNCE_MS = 300;
+const RATE_LIMIT_RETRY_MS = 2000;
 const MAX_RECENT_COLORS = 8;
 const DEFAULT_COLORS: Rgb[] = [
     [255, 255, 255],
@@ -30,7 +32,7 @@ const DEFAULT_COLORS: Rgb[] = [
     [255, 0, 255],
 ];
 
-const sameColor = (a: Rgb, b: Rgb) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+type LoadState = "loading" | "ready" | "error";
 
 export default function PixelScreen() {
     const { t } = useTranslation();
@@ -38,32 +40,41 @@ export default function PixelScreen() {
     const setGlobalMode = useMatrixStore((s) => s.setGlobalMode);
     const isWeb = Platform.OS === "web";
 
-    const [loaded, setLoaded] = useState(false);
+    const [loadState, setLoadState] = useState<LoadState>("loading");
+    const [loadAttempt, setLoadAttempt] = useState(0);
+    const [draftLoaded, setDraftLoaded] = useState(false);
     const [live, setLive] = useState(false);
     const [liveError, setLiveError] = useState<string | null>(null);
     const [recentColors, setRecentColors] = useState<Rgb[]>(DEFAULT_COLORS);
     const scheduleLiveSend = useTimeout();
+    // Read by already scheduled sends, so turning live off also drops them
+    const liveRef = useRef(false);
     const liveSendingRef = useRef(false);
     const livePendingRef = useRef(false);
 
     const editor = usePixelEditor();
     const { load } = editor;
+    const ready = loadState === "ready";
 
     // Per user, so a shared browser doesn't show someone else's drawing
     const draftKey = `pixelDraft:${uuid}`;
 
-    const sendFrame = async (frame: Uint8Array) => {
-        const response = await restService.updatePixelFrame(frame);
+    const sendFrame = async () => {
+        const sent = editor.getFrame().slice();
+        const response = await restService.updatePixelFrame(sent);
         if (response.ok) {
             // The backend switched the matrix to pixel mode
             setGlobalMode("pixel");
-            await storage.removeItem(draftKey);
+            setDraftLoaded(false);
+            // Edits made while the request ran are not on the matrix yet and stay in the draft
+            if (framesEqual(sent, editor.getFrame())) await storage.removeItem(draftKey);
         }
         return response;
     };
 
     // One request at a time; edits made meanwhile go out as one follow-up with the newest frame
     const sendLive = async () => {
+        if (!liveRef.current) return;
         if (liveSendingRef.current) {
             livePendingRef.current = true;
             return;
@@ -72,16 +83,20 @@ export default function PixelScreen() {
         try {
             do {
                 livePendingRef.current = false;
-                const response = await sendFrame(editor.getFrame());
-                setLiveError(response.ok ? null : t("common.saveError"));
-            } while (livePendingRef.current);
+                const response = await sendFrame();
+                if (response.ok) {
+                    setLiveError(null);
+                } else {
+                    setLiveError(t("common.saveError"));
+                    if (response.data.status === 429) scheduleLiveSend(sendLive, RATE_LIMIT_RETRY_MS);
+                }
+            } while (livePendingRef.current && liveRef.current);
         } catch {
             setLiveError(t("common.connectionError"));
         } finally {
             liveSendingRef.current = false;
         }
     };
-
 
     const onCommit = useEffectEvent(() => {
         storage.setItem(draftKey, encodeFrame(editor.getFrame())).catch(() => undefined);
@@ -97,17 +112,35 @@ export default function PixelScreen() {
         let cancelled = false;
 
         (async () => {
-            const draft = await storage.getItem(`pixelDraft:${uuid}`).catch(() => null);
-            const frame = (draft ? decodeFrame(draft) : null) ?? (await restService.getPixelFrame());
+            const stored = await storage.getItem(draftKey).catch(() => null);
+            const draft = stored ? decodeFrame(stored) : null;
+            const frame = draft ?? (await restService.getPixelFrame());
             if (cancelled) return;
-            if (frame?.length === FRAME_BYTES) load(frame);
-            setLoaded(true);
+            // Without the stored frame, sending would paint a black canvas over it
+            if (frame?.length !== FRAME_BYTES) {
+                setLoadState("error");
+                return;
+            }
+            load(frame);
+            setDraftLoaded(draft !== null);
+            setLoadState("ready");
         })();
 
         return () => {
             cancelled = true;
         };
-    }, [uuid, isWeb, load]);
+    }, [uuid, isWeb, draftKey, load, loadAttempt]);
+
+    const reload = () => {
+        setLoadState("loading");
+        setLoadAttempt((n) => n + 1);
+    };
+
+    const discardDraft = async () => {
+        await storage.removeItem(draftKey);
+        setDraftLoaded(false);
+        reload();
+    };
 
     const pickColor = (color: Rgb) => {
         editor.setColor(color);
@@ -116,6 +149,7 @@ export default function PixelScreen() {
     };
 
     const toggleLive = (value: boolean) => {
+        liveRef.current = value;
         setLive(value);
         setLiveError(null);
         if (value) sendLive();
@@ -141,10 +175,29 @@ export default function PixelScreen() {
             title={t("modes.pixelScreen.title")}
             subtitle={t("modes.pixelScreen.subtitle")}
             hidePreview
-            disableSave={!loaded}
-            onSave={() => sendFrame(editor.getFrame())}
+            disableSave={!ready}
+            onSave={sendFrame}
         >
+            {loadState === "error" ? (
+                <View className="gap-2">
+                    <Banner message={t("modes.pixelScreen.loadError")} />
+                    <ThemedButton mode="outlined" className="my-0 self-start" title={t("common.retry")} onPress={reload} />
+                </View>
+            ) : null}
+            {draftLoaded ? (
+                <View className="gap-2">
+                    <Banner variant="info" message={t("modes.pixelScreen.draftLoaded")} />
+                    <ThemedButton
+                        mode="text"
+                        className="my-0 self-start"
+                        title={t("modes.pixelScreen.discardDraft")}
+                        onPress={discardDraft}
+                    />
+                </View>
+            ) : null}
+
             <PixelCanvas
+                disabled={!ready}
                 getFrame={editor.getFrame}
                 version={editor.version}
                 onStrokeStart={editor.strokeStart}
@@ -206,7 +259,7 @@ export default function PixelScreen() {
                 description={t("modes.pixelScreen.liveDescription")}
                 value={live}
                 onValueChange={toggleLive}
-                disabled={!loaded}
+                disabled={!ready}
             />
             {liveError ? <Banner message={liveError} /> : null}
         </ModeScreenLayout>

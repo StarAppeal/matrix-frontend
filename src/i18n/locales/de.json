@@ -13,7 +13,8 @@
     "saved": "Gespeichert",
     "saveError": "Speichern fehlgeschlagen",
     "connectionError": "Verbindungsfehler",
-    "selectColor": "Farbe wählen"
+    "selectColor": "Farbe wählen",
+    "retry": "Erneut versuchen"
   },
   "tabs": {
     "home": "Startseite",
@@ -132,7 +133,10 @@
       "color": "Farbe",
       "live": "Live",
       "liveDescription": "Jede Änderung sofort an die Matrix senden",
-      "webOnly": "Zeichnen ist vorerst nur im Browser verfügbar."
+      "webOnly": "Zeichnen ist vorerst nur im Browser verfügbar.",
+      "loadError": "Die aktuelle Zeichnung konnte nicht geladen werden.",
+      "draftLoaded": "Nicht gesendeter Entwurf geladen. Auf der Matrix ist evtl. ein anderes Bild.",
+      "discardDraft": "Entwurf verwerfen"
     }
   },
   "login": {

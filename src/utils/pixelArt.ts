@@ -47,7 +47,7 @@ export function drawLine(frame: Uint8Array, from: Point, to: Point, color: Rgb) 
     }
 }
 
-const sameColor = (a: Rgb, b: Rgb) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+export const sameColor = (a: Rgb, b: Rgb) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
 
 /** Fills the 4-connected area of the start pixel's color. */
 export function floodFill(frame: Uint8Array, start: Point, color: Rgb) {
@@ -63,6 +63,9 @@ export function floodFill(frame: Uint8Array, start: Point, color: Rgb) {
         stack.push({ x: x + 1, y }, { x: x - 1, y }, { x, y: y + 1 }, { x, y: y - 1 });
     }
 }
+
+export const framesEqual = (a: Uint8Array, b: Uint8Array) =>
+    a.length === b.length && a.every((byte, i) => byte === b[i]);
 
 export function encodeFrame(frame: Uint8Array): string {
     let binary = '';

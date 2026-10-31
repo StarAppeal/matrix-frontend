@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { blankFrame, drawLine, floodFill, Point, Rgb, setPixel } from "@/src/utils/pixelArt";
+import { blankFrame, drawLine, floodFill, getPixel, Point, Rgb, sameColor, setPixel } from "@/src/utils/pixelArt";
 
 export type PixelTool = "pen" | "eraser" | "fill";
 
@@ -41,6 +41,7 @@ export function usePixelEditor() {
     const paintColor = tool === "eraser" ? BLACK : color;
 
     const strokeStart = (point: Point) => {
+        if (tool === "fill" && sameColor(getPixel(frameRef.current, point.x, point.y), color)) return;
         snapshot();
         if (tool === "fill") {
             floodFill(frameRef.current, point, color);

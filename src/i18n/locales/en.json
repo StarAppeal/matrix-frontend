@@ -13,7 +13,8 @@
     "saved": "Saved",
     "saveError": "Save failed",
     "connectionError": "Connection error",
-    "selectColor": "Pick color"
+    "selectColor": "Pick color",
+    "retry": "Try again"
   },
   "tabs": {
     "home": "Home",
@@ -132,7 +133,10 @@
       "color": "Color",
       "live": "Live",
       "liveDescription": "Send every change to the matrix right away",
-      "webOnly": "Drawing is only available in the browser for now."
+      "webOnly": "Drawing is only available in the browser for now.",
+      "loadError": "The current drawing could not be loaded.",
+      "draftLoaded": "Unsent draft loaded. The matrix may show a different image.",
+      "discardDraft": "Discard draft"
     }
   },
   "login": {

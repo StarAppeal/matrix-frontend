@@ -8,12 +8,13 @@ interface Props {
     onStrokeStart: (point: Point) => void;
     onStrokeMove: (point: Point) => void;
     onStrokeEnd: () => void;
+    disabled?: boolean;
 }
 
 const GRID_LINE = "rgba(255, 255, 255, 0.07)";
 
 // Web only: a 64x64 <canvas> scaled up with crisp pixels
-export default function PixelCanvas({ getFrame, version, onStrokeStart, onStrokeMove, onStrokeEnd }: Props) {
+export default function PixelCanvas({ getFrame, version, onStrokeStart, onStrokeMove, onStrokeEnd, disabled }: Props) {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const drawingRef = useRef(false);
 
@@ -59,12 +60,13 @@ export default function PixelCanvas({ getFrame, version, onStrokeStart, onStroke
                     display: "block",
                     imageRendering: "pixelated",
                     touchAction: "none",
-                    cursor: "crosshair",
+                    cursor: disabled ? "default" : "crosshair",
+                    opacity: disabled ? 0.5 : 1,
                     borderRadius: 8,
                     background: "#000",
                 }}
                 onPointerDown={(e) => {
-                    if (e.pointerType === "mouse" && e.button !== 0) return;
+                    if (disabled || (e.pointerType === "mouse" && e.button !== 0)) return;
                     e.currentTarget.setPointerCapture(e.pointerId);
                     drawingRef.current = true;
                     onStrokeStart(toPoint(e));
