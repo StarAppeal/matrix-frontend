@@ -23,7 +23,7 @@ export type ImageFitMode = "contain" | "cover" | "fill";
 
 export interface MatrixState {
   global: {
-    mode: "image" | "text" | "idle" | "music" | "clock" | "game_of_life" | "tamagotchi";
+    mode: "image" | "text" | "idle" | "music" | "clock" | "game_of_life" | "tamagotchi" | "pixel";
     brightness: number;
   };
   text: {

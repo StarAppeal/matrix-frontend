@@ -18,6 +18,7 @@ export const MODES: ModeEntry[] = [
     { id: "clock", icon: "clock", path: "/modes/clock" },
     { id: "game_of_life", icon: "grid", path: "/modes/game_of_life" },
     { id: "tamagotchi", icon: "smile", path: "/modes/tamagotchi" },
+    { id: "pixel", icon: "edit-2", path: "/modes/pixel" },
 ];
 
 export const modeIcon = (mode: MatrixMode): keyof typeof Feather.glyphMap =>

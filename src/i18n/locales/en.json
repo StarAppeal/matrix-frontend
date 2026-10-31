@@ -28,13 +28,15 @@
     "clock": "Clock",
     "game_of_life": "Game of Life",
     "tamagotchi": "Tamagotchi",
+    "pixel": "Drawing",
     "descriptions": {
       "text": "Scrolling text in any color",
       "image": "Show images and GIFs",
       "music": "What's playing on Last.fm",
       "clock": "Time with current weather",
       "game_of_life": "Conway's cellular automaton",
-      "tamagotchi": "Virtual pet"
+      "tamagotchi": "Virtual pet",
+      "pixel": "Draw pixel by pixel"
     },
     "dashboard": {
       "title": "Modes"
@@ -117,6 +119,20 @@
       "sleep": "Sleep",
       "dead": "Your Tamagotchi has died.",
       "revive": "Revive"
+    },
+    "pixelScreen": {
+      "title": "Drawing",
+      "subtitle": "Draw directly on the 64×64 pixels",
+      "pen": "Pen",
+      "eraser": "Eraser",
+      "fill": "Fill",
+      "undo": "Undo",
+      "redo": "Redo",
+      "clear": "Clear all",
+      "color": "Color",
+      "live": "Live",
+      "liveDescription": "Send every change to the matrix right away",
+      "webOnly": "Drawing is only available in the browser for now."
     }
   },
   "login": {
