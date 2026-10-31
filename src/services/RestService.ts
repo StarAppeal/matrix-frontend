@@ -243,6 +243,26 @@ class RestService {
         }
     }
 
+    async getPixelFrame(): Promise<Uint8Array | null> {
+        try {
+            const response = await this.api.get<ArrayBuffer>('/pixel', {responseType: 'arraybuffer'});
+            return new Uint8Array(response.data);
+        } catch (error) {
+            console.error("Failed to fetch pixel frame:", error);
+            return null;
+        }
+    }
+
+    async updatePixelFrame(pixels: Uint8Array): Promise<ApiResponse<{ message: string }>> {
+        return this.request<ApiResponse<{ message: string }>>(
+            'PUT',
+            '/pixel',
+            // axios sends a view's whole underlying buffer; the copy is exactly one frame
+            pixels.slice().buffer,
+            {'Content-Type': 'application/octet-stream'}
+        );
+    }
+
     async searchLocations(query: string): Promise<ApiResponse<{ locations: LocationResult[] }>> {
         return this.request<ApiResponse<{ locations: LocationResult[] }>>(
             'GET',

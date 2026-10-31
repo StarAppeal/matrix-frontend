@@ -13,7 +13,8 @@
     "saved": "Gespeichert",
     "saveError": "Speichern fehlgeschlagen",
     "connectionError": "Verbindungsfehler",
-    "selectColor": "Farbe wählen"
+    "selectColor": "Farbe wählen",
+    "retry": "Erneut versuchen"
   },
   "tabs": {
     "home": "Startseite",
@@ -28,13 +29,15 @@
     "clock": "Uhr",
     "game_of_life": "Game of Life",
     "tamagotchi": "Tamagotchi",
+    "pixel": "Zeichnen",
     "descriptions": {
       "text": "Laufschrift in eigener Farbe",
       "image": "Bilder und GIFs anzeigen",
       "music": "Was gerade auf Last.fm läuft",
       "clock": "Uhrzeit mit aktuellem Wetter",
       "game_of_life": "Conways Zellautomat",
-      "tamagotchi": "Virtuelles Haustier"
+      "tamagotchi": "Virtuelles Haustier",
+      "pixel": "Pixel für Pixel zeichnen"
     },
     "dashboard": {
       "title": "Modi"
@@ -117,6 +120,23 @@
       "sleep": "Schlafen",
       "dead": "Dein Tamagotchi ist gestorben.",
       "revive": "Wiederbeleben"
+    },
+    "pixelScreen": {
+      "title": "Zeichnen",
+      "subtitle": "Direkt auf die 64×64 Pixel zeichnen",
+      "pen": "Stift",
+      "eraser": "Radierer",
+      "fill": "Füllen",
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "clear": "Alles löschen",
+      "color": "Farbe",
+      "live": "Live",
+      "liveDescription": "Jede Änderung sofort an die Matrix senden",
+      "webOnly": "Zeichnen ist vorerst nur im Browser verfügbar.",
+      "loadError": "Die aktuelle Zeichnung konnte nicht geladen werden.",
+      "draftLoaded": "Nicht gesendeter Entwurf geladen. Auf der Matrix ist evtl. ein anderes Bild.",
+      "discardDraft": "Entwurf verwerfen"
     }
   },
   "login": {

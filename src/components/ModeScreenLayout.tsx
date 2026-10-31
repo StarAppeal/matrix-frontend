@@ -12,6 +12,7 @@ import MatrixPreview, { AdditionalInitialPayload } from "@/src/components/Matrix
 import { useColors } from "@/src/hooks/useColors";
 import { useIsWide } from "@/src/hooks/useIsWide";
 import { MatrixState } from "@/src/model/User";
+import { ApiResponse } from "@/src/services/RestService";
 
 interface ModeScreenLayoutProps {
     mode: MatrixState['global']['mode'];
@@ -22,6 +23,8 @@ interface ModeScreenLayoutProps {
     disableSave?: boolean;
     warningText?: string;
     additionalBinaryPayload?: ArrayBuffer | null;
+    // Replaces sending the whole matrix state, for modes whose content is not part of it
+    onSave?: () => Promise<ApiResponse<unknown>>;
     children?: ReactNode;
 }
 
@@ -34,6 +37,7 @@ export default function ModeScreenLayout({
     disableSave = false,
     warningText,
     additionalBinaryPayload,
+    onSave,
     children
 }: ModeScreenLayoutProps) {
     const { colors } = useColors();
@@ -44,7 +48,7 @@ export default function ModeScreenLayout({
     // Opened directly via URL there is nothing to go back to
     const goBack = () => (router.canGoBack() ? router.back() : router.replace("/modes"));
 
-    const saveState = useSaveToMatrix(mode);
+    const saveState = useSaveToMatrix(mode, onSave);
     const saveButton = <SaveToMatrixButton state={saveState} disabled={disableSave} />;
 
     return (
