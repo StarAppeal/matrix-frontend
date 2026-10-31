@@ -6,6 +6,8 @@ const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 export interface ApiError {
     message: string;
+    // Stable machine-readable error code, translated by the client (see apiErrors in the locales)
+    code?: string;
     // Shape depends on the endpoint, e.g. {field, code} for login or string[] for validation errors
     details?: unknown;
     status?: number;
@@ -362,7 +364,7 @@ class RestService {
             const apiError = typeof body === 'object' && body?.data ? body.data : {};
             return {
                 ok: false,
-                data: {message: apiError.message ?? '', details: apiError.details, status: response.status},
+                data: {message: apiError.message ?? '', code: apiError.code, details: apiError.details, status: response.status},
             } as T;
         } catch (error) {
             // Silently throw connection errors to avoid log spam

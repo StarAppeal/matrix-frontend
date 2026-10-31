@@ -14,6 +14,7 @@ import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
 import {ImageFitMode} from "@/src/model/User";
 import {useTranslation} from "react-i18next";
+import { apiErrorMessage } from '@/src/i18n/apiError';
 
 // Must match the backend upload limit (multer fileSize)
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
@@ -83,7 +84,7 @@ export default function ImageScreen() {
                 } else if (response.data.status === 413) {
                     setActionError(t('modes.imageScreen.fileTooLarge'));
                 } else {
-                    setActionError(response.data.message || t('common.error'));
+                    setActionError(apiErrorMessage(response.data, t('common.error')));
                 }
             } catch (error) {
                 console.error("Error uploading:", error);

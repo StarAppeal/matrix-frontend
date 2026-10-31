@@ -7,6 +7,7 @@ import ThemedButton from "@/src/components/themed/ThemedButton";
 import Banner from "@/src/components/Banner";
 import {useTimeout} from "@/src/hooks/useTimeout";
 import {useTranslation} from "react-i18next";
+import { apiErrorMessage } from '@/src/i18n/apiError';
 
 function ProgressBar({label, value}: { label: string, value: number }) {
     const colorClass = value < 25 ? "bg-error dark:bg-error-dark" : "bg-primary";
@@ -70,7 +71,7 @@ export default function TamagotchiScreen() {
             if (res?.ok && res.data) {
                 setStats(res.data);
             } else {
-                setActionError((res && !res.ok && res.data.message) || t('common.error'));
+                setActionError(res && !res.ok ? apiErrorMessage(res.data, t('common.error')) : t('common.error'));
             }
         } catch (e) {
             console.error(`Tamagotchi action "${action}" failed`, e);
