@@ -52,8 +52,6 @@ export default function DevicesScreen() {
         };
     }, [isFocused, refreshKey, t]);
 
-    const hasDevices = !!devices && devices.length > 0;
-
     return (
         <Screen title={t('devices.title')}>
             {loadError ? <Banner message={loadError} /> : null}
@@ -81,7 +79,6 @@ export default function DevicesScreen() {
 
             <CustomModal isVisible={isAdding} onClose={() => setIsAdding(false)}>
                 <AddDeviceForm
-                    hasPairedDevice={hasDevices}
                     onPaired={() => {
                         setIsAdding(false);
                         reload();

@@ -214,7 +214,6 @@
       "codeLabel": "Code from the matrix",
       "nameLabel": "Name (optional)",
       "submit": "Connect",
-      "replacesExisting": "Only one matrix can be connected to your account for now. Your current device will be disconnected.",
       "invalidCode": "The code is invalid or expired. The matrix shows a new code once it runs out.",
       "tooManyAttempts": "Too many attempts. Please wait a few minutes.",
       "failed": "The matrix could not be connected."

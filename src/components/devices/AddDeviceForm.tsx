@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Text } from "react-native";
 import { useTranslation } from "react-i18next";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import ThemedTextInput from "@/src/components/themed/ThemedTextInput";
@@ -9,12 +8,11 @@ import { Device, restService } from "@/src/services/RestService";
 import { isCompletePairingCode } from "@/src/utils/pairingCode";
 
 interface Props {
-    hasPairedDevice: boolean;
     onPaired: (device: Device) => void;
     onCancel: () => void;
 }
 
-export default function AddDeviceForm({ hasPairedDevice, onPaired, onCancel }: Props) {
+export default function AddDeviceForm({ onPaired, onCancel }: Props) {
     const { t } = useTranslation();
     const [code, setCode] = useState("");
     const [name, setName] = useState("");
@@ -91,12 +89,6 @@ export default function AddDeviceForm({ hasPairedDevice, onPaired, onCancel }: P
                 returnKeyType="go"
                 onSubmitEditing={handlePair}
             />
-
-            {hasPairedDevice && (
-                <Text className="text-sm text-muted dark:text-muted-dark mt-1">
-                    {t('devices.add.replacesExisting')}
-                </Text>
-            )}
 
             {error ? <Banner message={error} className="mt-3" /> : null}
         </DialogCard>
