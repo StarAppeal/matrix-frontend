@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Platform, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import Banner from "@/src/components/Banner";
@@ -32,6 +32,9 @@ export default function ApiKeysFeature() {
     const [copied, setCopied] = useState(false);
     const [keyToDelete, setKeyToDelete] = useState<ApiKey | null>(null);
 
+    const creatingRef = useRef(false);
+    const [loadAttempt, setLoadAttempt] = useState(0);
+
     useEffect(() => {
         let cancelled = false;
         restService
@@ -45,13 +48,20 @@ export default function ApiKeysFeature() {
         return () => {
             cancelled = true;
         };
-    }, [t]);
+    }, [t, loadAttempt]);
+
+    const retryLoad = () => {
+        setError(null);
+        setLoadAttempt((attempt) => attempt + 1);
+    };
 
     const formatDate = (iso: string) =>
         new Date(iso).toLocaleString(i18n.language, { dateStyle: "medium", timeStyle: "short" });
 
     const createKey = async () => {
-        if (!name.trim()) return;
+        // A ref, because state updates lag behind a quick second Enter
+        if (!name.trim() || creatingRef.current) return;
+        creatingRef.current = true;
         setCreating(true);
         setError(null);
         try {
@@ -67,6 +77,7 @@ export default function ApiKeysFeature() {
         } catch {
             setError(t("common.connectionError"));
         } finally {
+            creatingRef.current = false;
             setCreating(false);
         }
     };
@@ -133,6 +144,9 @@ export default function ApiKeysFeature() {
 
             {keys === null && !error ? (
                 <Text className="text-sm text-muted dark:text-muted-dark">{t("common.loading")}</Text>
+            ) : null}
+            {keys === null && error ? (
+                <ThemedButton mode="text" className="my-0 self-start" title={t("common.retry")} onPress={retryLoad} />
             ) : null}
             {keys?.length === 0 ? (
                 <Text className="text-sm text-muted dark:text-muted-dark">{t("settings.apiKeys.empty")}</Text>
