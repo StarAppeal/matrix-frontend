@@ -15,7 +15,6 @@ export interface User {
 
 export interface UserConfig {
   isVisible: boolean,
-  canBeModified: boolean,
   isAdmin: boolean
 }
 
