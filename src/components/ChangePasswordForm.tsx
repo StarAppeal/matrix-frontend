@@ -1,5 +1,6 @@
 import React, {useRef, useState} from "react";
-import { TextInputInstance, View } from "react-native";
+import { Platform, TextInputInstance, View } from "react-native";
+import { useAuthStore } from "@/src/stores/authStore";
 import { ApiResponse, restService } from "@/src/services/RestService";
 import PasswordInput from "@/src/components/PasswordInput";
 import ThemedButton from "@/src/components/themed/ThemedButton";
@@ -20,7 +21,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
     const [currentPassword, setCurrentPassword] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
-    const [apiResponse, setApiResponse] = useState<ApiResponse<{ message: string }> | null>(null);
+    const [apiResponse, setApiResponse] = useState<ApiResponse<{ message: string; token?: string }> | null>(null);
     const scheduleSuccess = useTimeout();
 
     const newPasswordRef = useRef<TextInputInstance>(null);
@@ -36,7 +37,7 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
             return;
         }
 
-        let response: ApiResponse<{ message: string }>;
+        let response: ApiResponse<{ message: string; token?: string }>;
         try {
             response = await restService.changeSelfPassword(currentPassword, password, confirmPassword);
         } catch (e) {
@@ -47,6 +48,10 @@ export default function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswo
         setApiResponse(response);
 
         if (response.ok) {
+            // The old token was revoked by the password change; native keeps the new one
+            if (Platform.OS !== 'web' && response.data.token) {
+                useAuthStore.setState({ token: response.data.token });
+            }
             scheduleSuccess(onSuccess, 1500);
         }
     };

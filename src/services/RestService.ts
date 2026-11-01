@@ -145,9 +145,9 @@ class RestService {
     }
 
     async changeSelfPassword(currentPassword: string, password: string, passwordConfirmation: string): Promise<ApiResponse<{
-        message: string
+        message: string, token?: string
     }>> {
-        return this.request<ApiResponse<{ message: string }>>(
+        return this.request<ApiResponse<{ message: string, token?: string }>>(
             'PUT',
             '/user/me/password',
             {currentPassword, password, passwordConfirmation},

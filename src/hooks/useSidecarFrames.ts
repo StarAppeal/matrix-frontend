@@ -5,6 +5,8 @@ import { restService } from "@/src/services/RestService";
 const PREVIEW_WS_URL = process.env.EXPO_PUBLIC_PREVIEW_WS_URL!;
 const RECONNECT_BASE_DELAY_MS = 1000;
 const RECONNECT_MAX_DELAY_MS = 30000;
+// ERROR can still be a hiccup (a token that expired mid-reconnect), so retry a few times before giving up
+const MAX_AUTH_REJECTIONS = 3;
 
 /** Raw 64x64 RGB on web, a PNG data URL on native (no canvas there yet). */
 export type MatrixFrame = Uint8Array | string;
@@ -83,6 +85,7 @@ export function useSidecarFrames({ device, enabled }: Options) {
         let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
         let reconnectAttempt = 0;
         let rejected = false;
+        let authRejections = 0;
         const raw = Platform.OS === "web";
 
         const onFrame = (frame: MatrixFrame) => {
@@ -139,11 +142,18 @@ export function useSidecarFrames({ device, enabled }: Options) {
                         const data = JSON.parse(event.data);
                         if (data.type === "AUTH_SUCCESS") {
                             reconnectAttempt = 0;
+                            authRejections = 0;
                             if (isMounted) setStatus("live");
                         } else if (data.type === "ERROR") {
-                            // Rejected token or foreign device; reconnecting would fail the same way
-                            rejected = true;
-                            if (isMounted) setStatus("unavailable");
+                            // Each retry fetches a fresh token; repeated rejections are final
+                            authRejections += 1;
+                            if (authRejections >= MAX_AUTH_REJECTIONS) {
+                                rejected = true;
+                                if (isMounted) setStatus("unavailable");
+                            } else {
+                                if (isMounted) setStatus("connecting");
+                                scheduleReconnect();
+                            }
                         } else if (data.type === "START_FAILED") {
                             // The backend could not start the device session, which may be transient
                             if (isMounted) setStatus("connecting");
