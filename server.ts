@@ -16,6 +16,15 @@ app.use(compression());
 
 app.disable('x-powered-by');
 
+// The app holds a cookie session, so it must not be framed by other sites
+app.use((req: any, res: any, next: any) => {
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Content-Security-Policy', "frame-ancestors 'none'");
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+});
+
 // Bundles under /_expo/static have content hashes in their names, so they never change
 app.use(
     '/_expo/static',
