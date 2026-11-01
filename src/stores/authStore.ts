@@ -28,6 +28,8 @@ interface AuthState {
     error: AuthError | null;
     loading: boolean;
     isHydrated: boolean;
+    // Backend unreachable at the last auth check; the stored token is kept and the check is retried
+    offline: boolean;
 
     // Actions
     login: (username: string, password: string, stayLoggedIn?: boolean) => Promise<void>;
@@ -48,6 +50,7 @@ export const useAuthStore = create<AuthState>()(
             error: null,
             loading: true,
             isHydrated: false,
+            offline: false,
 
             // Actions
             setHydrated: () => set({ isHydrated: true }),
@@ -69,14 +72,18 @@ export const useAuthStore = create<AuthState>()(
                         isAuthenticated: !!user,
                         authenticatedUser: user,
                         loading: false,
+                        offline: false,
                     });
                 } catch {
+                    // Network error or backend down, not a rejected token (that is a 401 response
+                    // and ends in a null user above), so keep the token and try again later.
                     set({
                         isAuthenticated: false,
-                        token: null,
                         authenticatedUser: null,
                         loading: false,
+                        offline: true,
                     });
+                    scheduleAuthRetry();
                 }
             },
 
@@ -134,6 +141,8 @@ export const useAuthStore = create<AuthState>()(
                     if (Platform.OS === 'web') {
                         await restService.logout();
                     }
+                } catch {
+                    // The server session may outlive this, but the user still has to be logged out locally
                 } finally {
                     useMatrixStore.getState().resetToDefaults();
                     set({
@@ -141,6 +150,7 @@ export const useAuthStore = create<AuthState>()(
                         isAuthenticated: false,
                         authenticatedUser: null,
                         error: null,
+                        offline: false,
                     });
                 }
             },
@@ -171,6 +181,19 @@ export const useAuthStore = create<AuthState>()(
         }
     )
 );
+
+const AUTH_RETRY_DELAY_MS = 5000;
+let authRetryTimer: ReturnType<typeof setTimeout> | null = null;
+
+function scheduleAuthRetry() {
+    if (authRetryTimer) return;
+    authRetryTimer = setTimeout(() => {
+        authRetryTimer = null;
+        if (useAuthStore.getState().offline) {
+            useAuthStore.getState().checkAuthStatus();
+        }
+    }, AUTH_RETRY_DELAY_MS);
+}
 
 async function fetchUser(): Promise<User | null> {
     const response = await restService.getSelf();
