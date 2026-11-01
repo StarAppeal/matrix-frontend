@@ -20,8 +20,6 @@ export function useVirtualDevice() {
                     if (cancelled) return;
                     if (res.ok) {
                         setDevice(res.data.find((d) => d.kind === "virtual") ?? null);
-                    } else if (!res.data.status || res.data.status >= 500) {
-                        retryTimer = setTimeout(load, RETRY_DELAY_MS);
                     }
                 })
                 .catch((e) => {

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { Platform } from 'react-native';
+import { isAxiosError } from 'axios';
 import { storage } from '@/src/utils/secureStorage';
 import { User } from '@/src/model/User';
 import { restService, setTokenProvider, setUnauthorizedHandler } from '@/src/services/RestService';
@@ -74,9 +75,14 @@ export const useAuthStore = create<AuthState>()(
                         loading: false,
                         offline: false,
                     });
-                } catch {
-                    // Network error or backend down, not a rejected token (that is a 401 response
-                    // and ends in a null user above), so keep the token and try again later.
+                } catch (e) {
+                    // A bug on our side would fail on every attempt, so only retry when the backend is unreachable
+                    if (!isBackendUnreachable(e)) {
+                        set({ isAuthenticated: false, authenticatedUser: null, loading: false, offline: false });
+                        return;
+                    }
+                    // Not a rejected token (that is a 401 response and ends in a null user above),
+                    // so keep the token and try again later.
                     set({
                         isAuthenticated: false,
                         authenticatedUser: null,
@@ -184,6 +190,10 @@ export const useAuthStore = create<AuthState>()(
 
 const AUTH_RETRY_DELAY_MS = 5000;
 let authRetryTimer: ReturnType<typeof setTimeout> | null = null;
+
+function isBackendUnreachable(error: unknown): boolean {
+    return isAxiosError(error) && (!error.response || error.response.status >= 500);
+}
 
 function scheduleAuthRetry() {
     if (authRetryTimer) return;
