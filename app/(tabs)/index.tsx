@@ -18,12 +18,15 @@ import { useTranslation } from "react-i18next";
 import { MatrixState } from "@/src/model/User";
 import { MODE_BEFORE_IDLE_KEY, storage } from "@/src/utils/secureStorage";
 
+const LIVE_REFRESH_INTERVAL_MS = 30_000;
+
 export default function HomeScreen() {
     const authenticatedUser = useAuth((s) => s.authenticatedUser);
     const { t } = useTranslation();
     const globalMode = useMatrixStore(s => s.matrixState.global.mode);
     const setGlobalMode = useMatrixStore(s => s.setGlobalMode);
     const markSaved = useMatrixStore(s => s.markSaved);
+    const refreshUser = useAuth((s) => s.refreshUser);
 
     const [isSaving, setIsSaving] = useState(false);
     const router = useRouter();
@@ -59,6 +62,18 @@ export default function HomeScreen() {
             cancelled = true;
         };
     }, [isFocused, t]);
+
+    // The app has no push channel from the backend, so the current mode is reloaded while Home is visible
+    useEffect(() => {
+        if (isFocused) refreshUser().catch(() => {});
+    }, [isFocused, refreshUser]);
+
+    const hasLiveMatrix = !!virtualDevice;
+    useEffect(() => {
+        if (!isFocused || !hasLiveMatrix) return;
+        const interval = setInterval(() => refreshUser().catch(() => {}), LIVE_REFRESH_INTERVAL_MS);
+        return () => clearInterval(interval);
+    }, [isFocused, hasLiveMatrix, refreshUser]);
 
     const handleIdleToggle = async (val: boolean) => {
         setIsSaving(true);
