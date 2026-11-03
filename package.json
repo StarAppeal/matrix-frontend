@@ -11,6 +11,7 @@
     "build-web": "expo export --platform web --clear && rm -rf ./serve && mkdir ./serve && mv dist/client ./serve/client && mv dist/server ./serve/server && rm -rf dist",
     "test": "jest --passWithNoTests",
     "test:watch": "jest --watchAll",
+    "test:e2e": "playwright test",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "build": "npm run build-web && npx tsc --project tsconfig.server.json",
@@ -26,7 +27,8 @@
         },
         "testPathIgnorePatterns": [
           "/node_modules/",
-          "\\.web\\.test\\.tsx?$"
+          "\\.web\\.test\\.tsx?$",
+          "/e2e/"
         ],
         "setupFilesAfterEnv": [
           "<rootDir>/jest.setup.ts"
@@ -43,6 +45,10 @@
         ],
         "setupFilesAfterEnv": [
           "<rootDir>/jest.setup.ts"
+        ],
+        "testPathIgnorePatterns": [
+          "/node_modules/",
+          "/e2e/"
         ]
       }
     ]
@@ -91,6 +97,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
+    "@playwright/test": "^1.64.1",
     "@testing-library/react-native": "^14.1.0",
     "@types/color": "^4.2.1",
     "@types/jest": "30.0.0",
