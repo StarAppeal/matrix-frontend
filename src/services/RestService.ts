@@ -132,14 +132,6 @@ class RestService {
         );
     }
 
-    async fetchAllUser(): Promise<ApiResponse<{ users: User[] }>> {
-        return this.request<ApiResponse<{ users: User[] }>>('GET', '/user');
-    }
-
-    async fetchUserById(id: string): Promise<ApiResponse<User>> {
-        return this.request<ApiResponse<User>>('GET', `/user/${id}`);
-    }
-
     async getSelf(): Promise<ApiResponse<User>> {
         return this.request<ApiResponse<User>>('GET', '/user/me');
     }
@@ -239,18 +231,15 @@ class RestService {
         }
     }
 
-    async getBinaryFrameFromUrl(mode: string, url: string, fit?: ImageFitMode): Promise<ArrayBuffer | null> {
+    // Rendered by the backend from a built-in cover, so no URL leaves the client
+    async getMusicDemoFrame(): Promise<ArrayBuffer | null> {
         try {
-            const fitQuery = fit ? `&fit=${encodeURIComponent(fit)}` : "";
-            const response = await this.api.get<ArrayBuffer>(
-                `/preview/url?mode=${encodeURIComponent(mode)}&url=${encodeURIComponent(url)}${fitQuery}`,
-                {
-                    responseType: "arraybuffer",
-                }
-            );
+            const response = await this.api.get<ArrayBuffer>('/preview/music-demo', {
+                responseType: "arraybuffer",
+            });
             return response.data;
         } catch (error) {
-            console.error("Failed to fetch binary frame from URL:", error);
+            console.error("Failed to fetch music demo frame:", error);
             return null;
         }
     }

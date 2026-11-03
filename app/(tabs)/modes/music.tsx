@@ -18,21 +18,23 @@ export default function MusicScreen() {
         "payload": {
             "isPlaying": true,
             "title": "Never Gonna Give You Up",
-            "artist": "Rick Astley",
-            "imageUrl": "https://lastfm.freetls.fastly.net/i/u/300x300/7eedf5854f216eba1908447afdb746d6.jpg"
+            "artist": "Rick Astley"
         }
     }], []);
 
     const [binaryBuffer, setBinaryBuffer] = useState<ArrayBuffer | null>(null);
 
     useEffect(() => {
-        const url = mockMusicData[0].payload.imageUrl;
-        if (url) {
-            restService.getBinaryFrameFromUrl("music", url).then(buffer => {
+        let cancelled = false;
+        restService.getMusicDemoFrame().then(buffer => {
+            if (!cancelled) {
                 setBinaryBuffer(buffer);
-            });
-        }
-    }, [mockMusicData]);
+            }
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     return (
         <ModeScreenLayout
