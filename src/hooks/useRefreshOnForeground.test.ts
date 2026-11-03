@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react-native';
 import { AppState, AppStateStatus } from 'react-native';
 import { useAuthStore } from '@/src/stores/authStore';
-import { FOREGROUND_REFRESH_MIN_INTERVAL_MS, useRefreshOnForeground } from './useRefreshOnForeground';
+import { FOREGROUND_REFRESH_MAX_AGE_MS, useRefreshOnForeground } from './useRefreshOnForeground';
 
 jest.mock('@/src/stores/authStore', () => {
     const refreshUser = jest.fn().mockResolvedValue(undefined);
@@ -13,7 +13,6 @@ let listener: ((status: AppStateStatus) => void) | undefined;
 const remove = jest.fn();
 
 beforeEach(() => {
-    jest.useFakeTimers();
     jest.clearAllMocks();
     jest.spyOn(AppState, 'addEventListener').mockImplementation((_, handler) => {
         listener = handler as typeof listener;
@@ -21,21 +20,12 @@ beforeEach(() => {
     });
 });
 
-afterEach(() => {
-    jest.useRealTimers();
-});
-
-it('refreshes when the app becomes active, at most once per interval', async () => {
+it('refreshes with a max age when the app becomes active', async () => {
     await renderHook(() => useRefreshOnForeground());
 
     listener!('active');
-    listener!('background');
-    listener!('active');
     expect(refreshUser).toHaveBeenCalledTimes(1);
-
-    jest.advanceTimersByTime(FOREGROUND_REFRESH_MIN_INTERVAL_MS);
-    listener!('active');
-    expect(refreshUser).toHaveBeenCalledTimes(2);
+    expect(refreshUser).toHaveBeenCalledWith({ maxAgeMs: FOREGROUND_REFRESH_MAX_AGE_MS });
 });
 
 it('does not refresh when going to the background', async () => {

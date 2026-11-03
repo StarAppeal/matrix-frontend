@@ -285,16 +285,59 @@ describe('refreshUser', () => {
         expect(useMatrixStore.getState().matrixState.text.text).toBe('From API');
     });
 
-    it('ignores a response when a save landed while it was in flight', async () => {
+    const deferredSelf = () => {
         let resolve!: (value: unknown) => void;
         getSelf.mockReturnValue(new Promise((r) => { resolve = r; }));
+        return () => resolve({ ok: true, data: updatedUser });
+    };
 
+    it('ignores a response when a save landed while it was in flight', async () => {
+        const respond = deferredSelf();
         const refresh = state().refreshUser();
-        useMatrixStore.getState().setGlobalMode('music');
-        useMatrixStore.getState().markSaved();
-        resolve({ ok: true, data: updatedUser });
+        const matrix = useMatrixStore.getState();
+        matrix.setGlobalMode('music');
+        matrix.endSave(matrix.beginSave());
+        respond();
         await refresh;
 
         expect(useMatrixStore.getState().matrixState.global.mode).toBe('music');
+    });
+
+    it('ignores a response while a save is still running', async () => {
+        const respond = deferredSelf();
+        const refresh = state().refreshUser();
+        const matrix = useMatrixStore.getState();
+        matrix.setGlobalMode('music');
+        const sent = matrix.beginSave();
+        respond();
+        await refresh;
+
+        expect(useMatrixStore.getState().matrixState.global.mode).toBe('music');
+        useMatrixStore.getState().endSave(sent);
+        expect(useMatrixStore.getState().serverState.global.mode).toBe('music');
+    });
+
+    it('ignores the older of two overlapping refreshes', async () => {
+        const respondFirst = deferredSelf();
+        const first = state().refreshUser();
+        getSelf.mockResolvedValue({ ok: true, data: user });
+        await state().refreshUser();
+        respondFirst();
+        await first;
+
+        expect(useMatrixStore.getState().matrixState.global.mode).toBe('text');
+    });
+
+    it('skips the request when the user is newer than maxAgeMs', async () => {
+        getSelf.mockResolvedValue({ ok: true, data: user });
+        await state().refreshUser();
+        getSelf.mockClear();
+
+        await state().refreshUser({ maxAgeMs: 5000 });
+        expect(getSelf).not.toHaveBeenCalled();
+
+        jest.advanceTimersByTime(5000);
+        await state().refreshUser({ maxAgeMs: 5000 });
+        expect(getSelf).toHaveBeenCalledTimes(1);
     });
 });

@@ -27,7 +27,8 @@ export function useSaveToMatrix(
 ): SaveToMatrixState {
     const { t } = useTranslation();
     const setGlobalMode = useMatrixStore((s) => s.setGlobalMode);
-    const markSaved = useMatrixStore((s) => s.markSaved);
+    const beginSave = useMatrixStore((s) => s.beginSave);
+    const endSave = useMatrixStore((s) => s.endSave);
 
     const [saving, setSaving] = useState(false);
     const [feedback, setFeedback] = useState<Feedback>(null);
@@ -38,16 +39,14 @@ export function useSaveToMatrix(
         setFeedback(null);
 
         try {
-            let response: ApiResponse<unknown>;
-            if (send) {
-                response = await send();
-            } else {
-                setGlobalMode(mode);
-                const sent = useMatrixStore.getState().matrixState;
-                response = await restService.updateLastState(sent);
-                if (response.ok && useMatrixStore.getState().matrixState === sent) {
-                    markSaved();
-                }
+            if (!send) setGlobalMode(mode);
+            const sent = beginSave();
+            let response: ApiResponse<unknown> | undefined;
+            try {
+                response = send ? await send() : await restService.updateLastState(sent);
+            } finally {
+                // A custom send() does not save the matrix state, so serverState stays as it is
+                endSave(response?.ok && !send ? sent : undefined);
             }
 
             if (response.ok) {

@@ -35,8 +35,9 @@ interface AuthState {
     // Actions
     login: (username: string, password: string, stayLoggedIn?: boolean) => Promise<void>;
     logout: () => Promise<void>;
-    // preserveDrafts (default) keeps unsaved mode edits; false replaces the whole matrix state
-    refreshUser: (options?: { preserveDrafts?: boolean }) => Promise<void>;
+    // preserveDrafts (default) keeps unsaved mode edits; false replaces the whole matrix state.
+    // maxAgeMs skips the request when the user was loaded more recently than that.
+    refreshUser: (options?: { preserveDrafts?: boolean; maxAgeMs?: number }) => Promise<void>;
     checkAuthStatus: () => Promise<void>;
     setHydrated: () => void;
     clearError: () => void;
@@ -69,7 +70,7 @@ export const useAuthStore = create<AuthState>()(
                         return;
                     }
 
-                    const user = await fetchUserAndInitMatrix();
+                    const user = await fetchUserAndInitMatrix('replace');
                     set({
                         isAuthenticated: !!user,
                         authenticatedUser: user,
@@ -126,7 +127,7 @@ export const useAuthStore = create<AuthState>()(
                         set({ token });
                     }
 
-                    const user = await fetchUserAndInitMatrix();
+                    const user = await fetchUserAndInitMatrix('replace');
 
                     set({
                         error: null,
@@ -162,12 +163,13 @@ export const useAuthStore = create<AuthState>()(
                 }
             },
 
-            refreshUser: async ({ preserveDrafts = true } = {}) => {
+            refreshUser: async ({ preserveDrafts = true, maxAgeMs } = {}) => {
                 const state = get();
 
                 if (Platform.OS !== 'web' && !state.token) return;
+                if (maxAgeMs !== undefined && Date.now() - lastUserFetchAt < maxAgeMs) return;
 
-                const user = await fetchUserAndInitMatrix(preserveDrafts);
+                const user = await fetchUserAndInitMatrix(preserveDrafts ? 'preserveDrafts' : 'replace');
                 if (user) {
                     set({ authenticatedUser: user });
                 }
@@ -206,24 +208,27 @@ function scheduleAuthRetry() {
     }, AUTH_RETRY_DELAY_MS);
 }
 
+let lastUserFetchAt = 0;
+
 async function fetchUser(): Promise<User | null> {
     const response = await restService.getSelf();
     if (!response.ok || !response.data) {
         return null;
     }
+    lastUserFetchAt = Date.now();
     return response.data;
 }
 
-async function fetchUserAndInitMatrix(preserveDrafts = false): Promise<User | null> {
-    const serverStateBefore = useMatrixStore.getState().serverState;
+async function fetchUserAndInitMatrix(matrixUpdate: 'replace' | 'preserveDrafts'): Promise<User | null> {
+    const generationBefore = useMatrixStore.getState().generation;
     const user = await fetchUser();
     if (!user?.lastState) return user;
 
     const matrix = useMatrixStore.getState();
-    if (!preserveDrafts) {
+    if (matrixUpdate === 'replace') {
         matrix.initializeFromUser(user.lastState);
-    } else if (matrix.serverState === serverStateBefore) {
-        // Skipped when a save or another sync landed meanwhile: this response may be older than that
+    } else if (matrix.generation === generationBefore && matrix.savesInFlight === 0) {
+        // Otherwise a save started or another state was applied meanwhile, and this response may be older
         matrix.syncFromServer(user.lastState);
     }
     return user;

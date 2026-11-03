@@ -96,11 +96,43 @@ describe('syncFromServer', () => {
         expect(state().matrixState.global).toBe(before.global);
     });
 
-    it('treats a section as saved again after markSaved', () => {
+    it('treats a section as saved again after a successful save', () => {
         state().updateModeConfig('text', { text: 'Saved' });
-        state().markSaved();
+        state().endSave(state().beginSave());
         state().syncFromServer(server({ text: { ...state().matrixState.text, text: 'From API' } }));
 
         expect(state().matrixState.text.text).toBe('From API');
+    });
+});
+
+describe('beginSave / endSave', () => {
+    it('counts saves in flight and bumps the generation', () => {
+        const generation = state().generation;
+        const sent = state().beginSave();
+
+        expect(sent).toBe(state().matrixState);
+        expect(state().savesInFlight).toBe(1);
+        state().endSave();
+        expect(state().savesInFlight).toBe(0);
+        expect(state().generation).toBeGreaterThan(generation);
+    });
+
+    it('keeps edits made during the request as drafts', () => {
+        const sent = state().beginSave();
+        state().updateModeConfig('clock', { color: [1, 2, 3] });
+        state().endSave(sent);
+
+        expect(state().serverState).toBe(sent);
+        expect(state().matrixState.clock).not.toBe(state().serverState.clock);
+        expect(state().matrixState.text).toBe(state().serverState.text);
+    });
+
+    it('leaves serverState alone when the save failed', () => {
+        const before = state().serverState;
+        state().setGlobalMode('music');
+        state().beginSave();
+        state().endSave();
+
+        expect(state().serverState).toBe(before);
     });
 });

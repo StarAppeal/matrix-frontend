@@ -41,20 +41,29 @@ interface MatrixStore {
     matrixState: MatrixState;
     // Last state known to be on the server; a section whose reference differs from matrixState is an unsaved draft
     serverState: MatrixState;
+    // Bumped by every save and every applied server state, so a refresh can tell it is outdated
+    generation: number;
+    savesInFlight: number;
 
     // Actions
     setGlobalMode: (mode: MatrixState['global']['mode']) => void;
     updateModeConfig: <K extends ModeConfigKey>(mode: K, config: Partial<MatrixState[K]>) => void;
     initializeFromUser: (lastState?: MatrixState | null) => void;
-    // Like initializeFromUser, but keeps unsaved drafts of mode sections
+    // Like initializeFromUser, but keeps unsaved drafts of mode sections. `global` is not a draft:
+    // it is only set right before or after a save, and a save in flight blocks syncing.
     syncFromServer: (lastState?: MatrixState | null) => void;
-    markSaved: () => void;
+    // Returns the state to send
+    beginSave: () => MatrixState;
+    // saved: the state now on the server, or undefined if the save failed or did not send the matrix state
+    endSave: (saved?: MatrixState) => void;
     resetToDefaults: () => void;
 }
 
-export const useMatrixStore = create<MatrixStore>()((set) => ({
+export const useMatrixStore = create<MatrixStore>()((set, get) => ({
     matrixState: defaultMatrixState,
     serverState: defaultMatrixState,
+    generation: 0,
+    savesInFlight: 0,
 
     setGlobalMode: (mode) =>
         set((state) => ({
@@ -74,7 +83,7 @@ export const useMatrixStore = create<MatrixStore>()((set) => ({
 
     initializeFromUser: (lastState) => {
         const next = fromLastState(lastState);
-        set(() => ({matrixState: next, serverState: next}));
+        set((state) => ({matrixState: next, serverState: next, generation: state.generation + 1}));
     },
 
     syncFromServer: (lastState) =>
@@ -92,14 +101,26 @@ export const useMatrixStore = create<MatrixStore>()((set) => ({
                     (serverState as Record<ModeConfigKey, unknown>)[key] = value;
                 }
             }
-            return {matrixState, serverState};
+            return {matrixState, serverState, generation: state.generation + 1};
         }),
 
-    markSaved: () => set((state) => ({serverState: state.matrixState})),
+    beginSave: () => {
+        set((state) => ({generation: state.generation + 1, savesInFlight: state.savesInFlight + 1}));
+        return get().matrixState;
+    },
+
+    // Sections edited during the request differ from `saved` and so stay drafts
+    endSave: (saved) =>
+        set((state) => ({
+            savesInFlight: Math.max(0, state.savesInFlight - 1),
+            generation: state.generation + 1,
+            ...(saved ? {serverState: saved} : {}),
+        })),
 
     resetToDefaults: () =>
         set(() => ({
             matrixState: defaultMatrixState,
             serverState: defaultMatrixState,
+            savesInFlight: 0,
         })),
 }));
