@@ -27,6 +27,9 @@
         "testPathIgnorePatterns": [
           "/node_modules/",
           "\\.web\\.test\\.tsx?$"
+        ],
+        "setupFilesAfterEnv": [
+          "<rootDir>/jest.setup.ts"
         ]
       },
       {
@@ -37,6 +40,9 @@
         },
         "testMatch": [
           "**/*.web.test.ts?(x)"
+        ],
+        "setupFilesAfterEnv": [
+          "<rootDir>/jest.setup.ts"
         ]
       }
     ]
