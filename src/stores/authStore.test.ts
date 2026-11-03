@@ -1,0 +1,254 @@
+import { AxiosError } from 'axios';
+import type { User } from '@/src/model/User';
+import { restService, setUnauthorizedHandler } from '@/src/services/RestService';
+import { useAuthStore } from './authStore';
+import { useMatrixStore } from './matrixStore';
+
+jest.mock('expo-secure-store', () => ({
+    getItemAsync: jest.fn().mockResolvedValue(null),
+    setItemAsync: jest.fn().mockResolvedValue(undefined),
+    deleteItemAsync: jest.fn().mockResolvedValue(undefined),
+}));
+
+jest.mock('@/src/services/RestService', () => ({
+    restService: { getSelf: jest.fn(), login: jest.fn(), logout: jest.fn() },
+    setTokenProvider: jest.fn(),
+    setUnauthorizedHandler: jest.fn(),
+}));
+
+
+// Registered once when authStore is loaded, so grab it before any mock gets cleared
+const unauthorizedHandler = (setUnauthorizedHandler as jest.Mock).mock.calls[0][0] as () => void;
+
+const getSelf = restService.getSelf as jest.Mock;
+const login = restService.login as jest.Mock;
+const logoutApi = restService.logout as jest.Mock;
+
+const user = {
+    id: 'u1',
+    username: 'alice',
+    lastState: { global: { mode: 'text', brightness: 42 }, text: { text: 'Hi' } },
+} as unknown as User;
+
+const initialState = {
+    isAuthenticated: null,
+    token: null,
+    authenticatedUser: null,
+    error: null,
+    loading: true,
+    offline: false,
+};
+const state = () => useAuthStore.getState();
+
+const networkError = () => new AxiosError('Network Error', 'ERR_NETWORK');
+const httpError = (status: number) =>
+    new AxiosError('fail', 'ERR_BAD_RESPONSE', undefined, undefined, { status } as never);
+
+beforeEach(() => {
+    jest.useFakeTimers();
+    jest.clearAllMocks();
+    useAuthStore.setState(initialState);
+    useMatrixStore.getState().resetToDefaults();
+});
+
+afterEach(async () => {
+    // Let a pending retry fire (it is a no-op once offline is false) so the module-level timer is released
+    useAuthStore.setState({ offline: false });
+    await jest.runOnlyPendingTimersAsync();
+    jest.useRealTimers();
+});
+
+describe('login', () => {
+    it('authenticates, stores the native token and initializes the matrix store', async () => {
+        login.mockResolvedValue({ ok: true, data: { token: 'tok' } });
+        getSelf.mockResolvedValue({ ok: true, data: user });
+
+        await state().login('alice', 'pw');
+
+        expect(state()).toMatchObject({
+            isAuthenticated: true,
+            authenticatedUser: user,
+            token: 'tok',
+            loading: false,
+            error: null,
+        });
+        expect(useMatrixStore.getState().matrixState.global).toMatchObject({ mode: 'text', brightness: 42 });
+        expect(useMatrixStore.getState().matrixState.text.text).toBe('Hi');
+    });
+
+    it('takes the error field from details.field', async () => {
+        login.mockResolvedValue({
+            ok: false,
+            data: { message: 'nope', details: { field: 'password' }, status: 401 },
+        });
+
+        await state().login('alice', 'wrong');
+
+        expect(state()).toMatchObject({ isAuthenticated: false, loading: false });
+        expect(state().error?.field).toBe('password');
+        expect(getSelf).not.toHaveBeenCalled();
+    });
+
+    it('falls back to the general field without details', async () => {
+        login.mockResolvedValue({ ok: false, data: { message: 'nope' } });
+
+        await state().login('alice', 'wrong');
+
+        expect(state().error?.field).toBe('general');
+    });
+
+    it('reports a general error when the request throws', async () => {
+        login.mockRejectedValue(networkError());
+
+        await state().login('alice', 'pw');
+
+        expect(state()).toMatchObject({
+            isAuthenticated: false,
+            loading: false,
+            error: { field: 'general', message: '' },
+        });
+    });
+
+    it('does nothing when already authenticated', async () => {
+        useAuthStore.setState({ isAuthenticated: true });
+
+        await state().login('alice', 'pw');
+
+        expect(login).not.toHaveBeenCalled();
+    });
+});
+
+describe('checkAuthStatus', () => {
+    it('skips the request on native without a token', async () => {
+        await state().checkAuthStatus();
+
+        expect(getSelf).not.toHaveBeenCalled();
+        expect(state()).toMatchObject({ isAuthenticated: false, loading: false });
+    });
+
+    it('authenticates with a stored token', async () => {
+        useAuthStore.setState({ token: 'tok' });
+        getSelf.mockResolvedValue({ ok: true, data: user });
+
+        await state().checkAuthStatus();
+
+        expect(state()).toMatchObject({ isAuthenticated: true, authenticatedUser: user, offline: false });
+    });
+
+    it('logs out locally when the backend answers without a user (rejected token)', async () => {
+        useAuthStore.setState({ token: 'tok' });
+        getSelf.mockResolvedValue({ ok: false, data: { message: '', status: 401 } });
+
+        await state().checkAuthStatus();
+
+        expect(state()).toMatchObject({ isAuthenticated: false, authenticatedUser: null, offline: false });
+        expect(state().token).toBe('tok');
+    });
+
+    it.each([
+        ['network error', networkError],
+        ['5xx response', () => httpError(503)],
+    ])('goes offline on %s and recovers on the retry after 5s', async (_name, makeError) => {
+        useAuthStore.setState({ token: 'tok' });
+        getSelf.mockRejectedValueOnce(makeError()).mockResolvedValueOnce({ ok: true, data: user });
+
+        await state().checkAuthStatus();
+        expect(state()).toMatchObject({ offline: true, isAuthenticated: false, token: 'tok' });
+
+        await jest.advanceTimersByTimeAsync(4999);
+        expect(getSelf).toHaveBeenCalledTimes(1);
+
+        await jest.advanceTimersByTimeAsync(1);
+        expect(getSelf).toHaveBeenCalledTimes(2);
+        expect(state()).toMatchObject({ offline: false, isAuthenticated: true });
+    });
+
+    it('keeps retrying while the backend stays unreachable', async () => {
+        useAuthStore.setState({ token: 'tok' });
+        getSelf.mockRejectedValue(networkError());
+
+        await state().checkAuthStatus();
+        await jest.advanceTimersByTimeAsync(5000);
+        await jest.advanceTimersByTimeAsync(5000);
+
+        expect(getSelf).toHaveBeenCalledTimes(3);
+        expect(state().offline).toBe(true);
+    });
+
+    it('does not go offline or retry on other errors', async () => {
+        useAuthStore.setState({ token: 'tok' });
+        getSelf.mockRejectedValue(httpError(400));
+
+        await state().checkAuthStatus();
+        await jest.advanceTimersByTimeAsync(20000);
+
+        expect(state()).toMatchObject({ offline: false, isAuthenticated: false, loading: false });
+        expect(getSelf).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not schedule a second retry while one is pending', async () => {
+        useAuthStore.setState({ token: 'tok' });
+        getSelf.mockRejectedValue(networkError());
+
+        await state().checkAuthStatus();
+        await state().checkAuthStatus();
+        expect(getSelf).toHaveBeenCalledTimes(2);
+
+        await jest.advanceTimersByTimeAsync(5000);
+        expect(getSelf).toHaveBeenCalledTimes(3);
+    });
+});
+
+describe('unauthorized handler', () => {
+    it('logs out when authenticated', async () => {
+        useAuthStore.setState({ isAuthenticated: true, token: 'tok', authenticatedUser: user });
+
+        unauthorizedHandler();
+        await jest.advanceTimersByTimeAsync(0);
+
+        expect(state()).toMatchObject({ isAuthenticated: false, token: null, authenticatedUser: null });
+    });
+
+    it('ignores 401s while not authenticated', () => {
+        useAuthStore.setState({ isAuthenticated: false, token: 'tok' });
+
+        unauthorizedHandler();
+
+        expect(state().token).toBe('tok');
+    });
+
+    it('logs out only once for parallel 401s', async () => {
+        useAuthStore.setState({ isAuthenticated: true, token: 'tok' });
+        const resetSpy = jest.spyOn(useMatrixStore.getState(), 'resetToDefaults');
+
+        unauthorizedHandler();
+        unauthorizedHandler();
+        await jest.advanceTimersByTimeAsync(0);
+
+        expect(resetSpy).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('logout', () => {
+    it('clears auth state and resets the matrix store', async () => {
+        useAuthStore.setState({ isAuthenticated: true, token: 'tok', authenticatedUser: user });
+        useMatrixStore.getState().setGlobalMode('clock');
+
+        await state().logout();
+
+        expect(state()).toMatchObject({
+            isAuthenticated: false,
+            token: null,
+            authenticatedUser: null,
+            error: null,
+            offline: false,
+        });
+        expect(useMatrixStore.getState().matrixState.global.mode).toBe('idle');
+    });
+
+    it('does not call the logout endpoint on native', async () => {
+        await state().logout();
+
+        expect(logoutApi).not.toHaveBeenCalled();
+    });
+});
