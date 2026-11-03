@@ -44,3 +44,8 @@ app-example
 # npm cache (local)
 .npm
 .cache/
+
+# Playwright
+serve/
+test-results/
+playwright-report/
