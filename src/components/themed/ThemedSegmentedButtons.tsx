@@ -4,8 +4,9 @@ import { SegmentedButtons } from 'react-native-paper';
 
 export type SegmentedButton<T extends string> = {
     value: T;
-    label: string;
+    label?: string;
     icon?: string;
+    accessibilityLabel?: string;
     disabled?: boolean;
 };
 

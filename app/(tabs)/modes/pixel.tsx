@@ -12,6 +12,7 @@ import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButto
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import { PixelTool, usePixelEditor } from "@/src/hooks/usePixelEditor";
 import { useTimeout } from "@/src/hooks/useTimeout";
+import { useIsWide } from "@/src/hooks/useIsWide";
 import { useMatrixStore } from "@/src/stores";
 import { useAuth } from "@/src/stores/authStore";
 import { restService } from "@/src/services/RestService";
@@ -53,6 +54,7 @@ export default function PixelScreen() {
     const livePendingRef = useRef(false);
 
     const editor = usePixelEditor();
+    const isWide = useIsWide();
     const { load } = editor;
     const ready = loadState === "ready";
 
@@ -211,9 +213,9 @@ export default function PixelScreen() {
                         value={editor.tool}
                         onValueChange={editor.setTool}
                         buttons={[
-                            { value: "pen", label: t("modes.pixelScreen.pen"), icon: "pencil" },
-                            { value: "eraser", label: t("modes.pixelScreen.eraser"), icon: "eraser" },
-                            { value: "fill", label: t("modes.pixelScreen.fill"), icon: "format-color-fill" },
+                            { value: "pen", label: isWide ? t("modes.pixelScreen.pen") : undefined, accessibilityLabel: t("modes.pixelScreen.pen"), icon: "pencil" },
+                            { value: "eraser", label: isWide ? t("modes.pixelScreen.eraser") : undefined, accessibilityLabel: t("modes.pixelScreen.eraser"), icon: "eraser" },
+                            { value: "fill", label: isWide ? t("modes.pixelScreen.fill") : undefined, accessibilityLabel: t("modes.pixelScreen.fill"), icon: "format-color-fill" },
                         ]}
                         className="my-0"
                     />
