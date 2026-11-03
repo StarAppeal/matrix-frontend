@@ -27,6 +27,7 @@ export function useSaveToMatrix(
 ): SaveToMatrixState {
     const { t } = useTranslation();
     const setGlobalMode = useMatrixStore((s) => s.setGlobalMode);
+    const markSaved = useMatrixStore((s) => s.markSaved);
 
     const [saving, setSaving] = useState(false);
     const [feedback, setFeedback] = useState<Feedback>(null);
@@ -42,7 +43,11 @@ export function useSaveToMatrix(
                 response = await send();
             } else {
                 setGlobalMode(mode);
-                response = await restService.updateLastState(useMatrixStore.getState().matrixState);
+                const sent = useMatrixStore.getState().matrixState;
+                response = await restService.updateLastState(sent);
+                if (response.ok && useMatrixStore.getState().matrixState === sent) {
+                    markSaved();
+                }
             }
 
             if (response.ok) {

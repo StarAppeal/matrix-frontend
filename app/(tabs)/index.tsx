@@ -23,6 +23,7 @@ export default function HomeScreen() {
     const { t } = useTranslation();
     const globalMode = useMatrixStore(s => s.matrixState.global.mode);
     const setGlobalMode = useMatrixStore(s => s.setGlobalMode);
+    const markSaved = useMatrixStore(s => s.markSaved);
 
     const [isSaving, setIsSaving] = useState(false);
     const router = useRouter();
@@ -78,7 +79,9 @@ export default function HomeScreen() {
             setGlobalMode(newMode);
             const updatedState = useMatrixStore.getState().matrixState;
             const response = await restService.updateLastState(updatedState);
-            if (!response.ok) {
+            if (response.ok) {
+                markSaved();
+            } else {
                 setGlobalMode(previousMode);
             }
         } catch (e) {

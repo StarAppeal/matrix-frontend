@@ -252,3 +252,49 @@ describe('logout', () => {
         expect(logoutApi).not.toHaveBeenCalled();
     });
 });
+
+describe('refreshUser', () => {
+    const updatedUser = {
+        ...user,
+        lastState: { global: { mode: 'clock', brightness: 42 }, text: { text: 'From API' } },
+    } as unknown as User;
+
+    beforeEach(() => {
+        useAuthStore.setState({ isAuthenticated: true, token: 't' });
+        useMatrixStore.getState().initializeFromUser(user.lastState);
+    });
+
+    it('keeps unsaved drafts by default', async () => {
+        useMatrixStore.getState().updateModeConfig('text', { text: 'Draft' });
+        getSelf.mockResolvedValue({ ok: true, data: updatedUser });
+
+        await state().refreshUser();
+
+        const { matrixState } = useMatrixStore.getState();
+        expect(matrixState.global.mode).toBe('clock');
+        expect(matrixState.text.text).toBe('Draft');
+        expect(state().authenticatedUser).toBe(updatedUser);
+    });
+
+    it('replaces drafts with preserveDrafts: false', async () => {
+        useMatrixStore.getState().updateModeConfig('text', { text: 'Draft' });
+        getSelf.mockResolvedValue({ ok: true, data: updatedUser });
+
+        await state().refreshUser({ preserveDrafts: false });
+
+        expect(useMatrixStore.getState().matrixState.text.text).toBe('From API');
+    });
+
+    it('ignores a response when a save landed while it was in flight', async () => {
+        let resolve!: (value: unknown) => void;
+        getSelf.mockReturnValue(new Promise((r) => { resolve = r; }));
+
+        const refresh = state().refreshUser();
+        useMatrixStore.getState().setGlobalMode('music');
+        useMatrixStore.getState().markSaved();
+        resolve({ ok: true, data: updatedUser });
+        await refresh;
+
+        expect(useMatrixStore.getState().matrixState.global.mode).toBe('music');
+    });
+});

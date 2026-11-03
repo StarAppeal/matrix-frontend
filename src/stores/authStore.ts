@@ -35,7 +35,8 @@ interface AuthState {
     // Actions
     login: (username: string, password: string, stayLoggedIn?: boolean) => Promise<void>;
     logout: () => Promise<void>;
-    refreshUser: () => Promise<void>;
+    // preserveDrafts (default) keeps unsaved mode edits; false replaces the whole matrix state
+    refreshUser: (options?: { preserveDrafts?: boolean }) => Promise<void>;
     checkAuthStatus: () => Promise<void>;
     setHydrated: () => void;
     clearError: () => void;
@@ -161,12 +162,12 @@ export const useAuthStore = create<AuthState>()(
                 }
             },
 
-            refreshUser: async () => {
+            refreshUser: async ({ preserveDrafts = true } = {}) => {
                 const state = get();
 
                 if (Platform.OS !== 'web' && !state.token) return;
 
-                const user = await fetchUserAndInitMatrix();
+                const user = await fetchUserAndInitMatrix(preserveDrafts);
                 if (user) {
                     set({ authenticatedUser: user });
                 }
@@ -213,10 +214,17 @@ async function fetchUser(): Promise<User | null> {
     return response.data;
 }
 
-async function fetchUserAndInitMatrix(): Promise<User | null> {
+async function fetchUserAndInitMatrix(preserveDrafts = false): Promise<User | null> {
+    const serverStateBefore = useMatrixStore.getState().serverState;
     const user = await fetchUser();
-    if (user?.lastState) {
-        useMatrixStore.getState().initializeFromUser(user.lastState);
+    if (!user?.lastState) return user;
+
+    const matrix = useMatrixStore.getState();
+    if (!preserveDrafts) {
+        matrix.initializeFromUser(user.lastState);
+    } else if (matrix.serverState === serverStateBefore) {
+        // Skipped when a save or another sync landed meanwhile: this response may be older than that
+        matrix.syncFromServer(user.lastState);
     }
     return user;
 }
