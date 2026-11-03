@@ -29,8 +29,8 @@ RUN npm ci
 
 COPY . .
 
-# Fail the build before exporting if types or lint are broken
-RUN npm run typecheck && npx eslint src app
+# Fail the build before exporting if types, lint or tests are broken
+RUN npm run typecheck && npx eslint src app && npm test
 
 RUN npm run build-web
 RUN npx tsc --project tsconfig.server.json

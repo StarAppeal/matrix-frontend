@@ -4,6 +4,7 @@
     "strict": true,
     "composite": true,
     "allowJs": true,
+    "types": ["jest", "node"],
     "paths": {
       "@/*": [
         "./*"
