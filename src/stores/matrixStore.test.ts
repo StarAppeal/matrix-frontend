@@ -137,6 +137,28 @@ describe('beginSave / endSave', () => {
     });
 });
 
+describe('beginGlobalSave', () => {
+    it('sends the local global with the saved mode sections', () => {
+        state().updateModeConfig('text', { text: 'Draft' });
+        state().setGlobalBrightness(30);
+        const sent = state().beginGlobalSave();
+
+        expect(sent.global).toBe(state().matrixState.global);
+        expect(sent.text).toBe(state().serverState.text);
+        expect(state().savesInFlight).toBe(1);
+    });
+
+    it('keeps unsaved mode drafts as drafts after the save', () => {
+        state().updateModeConfig('text', { text: 'Draft' });
+        state().setGlobalBrightness(30);
+        state().endSave(state().beginGlobalSave());
+
+        expect(state().serverState.global.brightness).toBe(30);
+        expect(state().serverState.text.text).not.toBe('Draft');
+        expect(state().matrixState.text).not.toBe(state().serverState.text);
+    });
+});
+
 describe('setGlobalBrightness', () => {
     it('changes only the brightness', () => {
         state().setGlobalMode('clock');

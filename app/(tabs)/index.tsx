@@ -30,11 +30,13 @@ export default function HomeScreen() {
     const setGlobalMode = useMatrixStore(s => s.setGlobalMode);
     const brightness = useMatrixStore(s => s.matrixState.global.brightness);
     const setGlobalBrightness = useMatrixStore(s => s.setGlobalBrightness);
-    const beginSave = useMatrixStore(s => s.beginSave);
+    const beginGlobalSave = useMatrixStore(s => s.beginGlobalSave);
     const endSave = useMatrixStore(s => s.endSave);
     const refreshUser = useAuth((s) => s.refreshUser);
 
-    const [isSaving, setIsSaving] = useState(false);
+    // One save at a time: each one sends the whole global section, so overlapping saves could undo each other
+    const [saving, setSaving] = useState<"idle" | "brightness" | null>(null);
+    const isSaving = saving !== null;
     const [brightnessError, setBrightnessError] = useState(false);
     const router = useRouter();
     const isFocused = useIsFocused();
@@ -86,7 +88,7 @@ export default function HomeScreen() {
     }, [isFocused, hasLiveMatrix, refreshUser]);
 
     const handleIdleToggle = async (val: boolean) => {
-        setIsSaving(true);
+        setSaving("idle");
         const previousMode = globalMode;
 
         try {
@@ -102,7 +104,7 @@ export default function HomeScreen() {
             }
 
             setGlobalMode(newMode);
-            const sent = beginSave();
+            const sent = beginGlobalSave();
             let ok = false;
             try {
                 ok = (await restService.updateLastState(sent)).ok;
@@ -114,7 +116,7 @@ export default function HomeScreen() {
             console.error("Error while toggling idle", e);
             setGlobalMode(previousMode);
         } finally {
-            setIsSaving(false);
+            setSaving(null);
         }
     };
 
@@ -123,9 +125,10 @@ export default function HomeScreen() {
         const previous = useMatrixStore.getState().matrixState.global.brightness;
         if (value === previous) return;
 
+        setSaving("brightness");
         setBrightnessError(false);
         setGlobalBrightness(value);
-        const sent = beginSave();
+        const sent = beginGlobalSave();
         let ok = false;
         try {
             ok = (await restService.updateLastState(sent)).ok;
@@ -133,6 +136,7 @@ export default function HomeScreen() {
             console.error("Error while saving brightness", e);
         } finally {
             endSave(ok ? sent : undefined);
+            setSaving(null);
         }
         if (!ok) {
             setBrightnessError(true);
@@ -224,7 +228,7 @@ export default function HomeScreen() {
             <Card title={t('home.quickSettings')}>
                 <SwitchRow
                     label={t('home.energySaving')}
-                    description={isSaving ? t('home.saving') : t('home.energySavingDescription')}
+                    description={saving === "idle" ? t('home.saving') : t('home.energySavingDescription')}
                     value={isIdle}
                     onValueChange={handleIdleToggle}
                     disabled={isSaving}
@@ -239,6 +243,7 @@ export default function HomeScreen() {
                     step={5}
                     formatValue={(v) => `${Math.round(v)} %`}
                     onCommit={handleBrightnessCommit}
+                    disabled={isSaving}
                 />
             </Card>
         </Screen>

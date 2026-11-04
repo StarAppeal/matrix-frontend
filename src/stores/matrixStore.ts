@@ -55,6 +55,8 @@ interface MatrixStore {
     syncFromServer: (lastState?: MatrixState | null) => void;
     // Returns the state to send
     beginSave: () => MatrixState;
+    // Like beginSave, but sends only the local `global`, so unsaved mode drafts stay drafts
+    beginGlobalSave: () => MatrixState;
     // saved: the state now on the server, or undefined if the save failed or did not send the matrix state
     endSave: (saved?: MatrixState) => void;
     resetToDefaults: () => void;
@@ -116,6 +118,12 @@ export const useMatrixStore = create<MatrixStore>()((set, get) => ({
     beginSave: () => {
         set((state) => ({generation: state.generation + 1, savesInFlight: state.savesInFlight + 1}));
         return get().matrixState;
+    },
+
+    beginGlobalSave: () => {
+        set((state) => ({generation: state.generation + 1, savesInFlight: state.savesInFlight + 1}));
+        const {serverState, matrixState} = get();
+        return {...serverState, global: matrixState.global};
     },
 
     // Sections edited during the request differ from `saved` and so stay drafts
