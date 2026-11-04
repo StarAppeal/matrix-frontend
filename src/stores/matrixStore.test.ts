@@ -62,3 +62,77 @@ describe('setGlobalMode', () => {
         expect(state().matrixState.global).toEqual({ mode: 'game_of_life', brightness: 100 });
     });
 });
+
+describe('syncFromServer', () => {
+    const server = (overrides: Partial<MatrixState>) => ({ ...state().serverState, ...overrides }) as MatrixState;
+
+    it('takes global and unchanged sections from the server', () => {
+        state().syncFromServer(server({
+            global: { mode: 'text', brightness: 50 },
+            text: { ...state().matrixState.text, text: 'From API' },
+        }));
+
+        expect(state().matrixState.global).toEqual({ mode: 'text', brightness: 50 });
+        expect(state().matrixState.text.text).toBe('From API');
+    });
+
+    it('keeps an unsaved draft and still updates global', () => {
+        state().updateModeConfig('text', { text: 'Draft' });
+        state().syncFromServer(server({
+            global: { mode: 'clock', brightness: 100 },
+            text: { ...state().serverState.text, text: 'From API' },
+        }));
+
+        expect(state().matrixState.text.text).toBe('Draft');
+        expect(state().matrixState.global.mode).toBe('clock');
+        expect(state().serverState.text.text).toBe('From API');
+    });
+
+    it('keeps references of sections whose content did not change', () => {
+        const before = state().matrixState;
+        state().syncFromServer(JSON.parse(JSON.stringify(before)));
+
+        expect(state().matrixState.clock).toBe(before.clock);
+        expect(state().matrixState.global).toBe(before.global);
+    });
+
+    it('treats a section as saved again after a successful save', () => {
+        state().updateModeConfig('text', { text: 'Saved' });
+        state().endSave(state().beginSave());
+        state().syncFromServer(server({ text: { ...state().matrixState.text, text: 'From API' } }));
+
+        expect(state().matrixState.text.text).toBe('From API');
+    });
+});
+
+describe('beginSave / endSave', () => {
+    it('counts saves in flight and bumps the generation', () => {
+        const generation = state().generation;
+        const sent = state().beginSave();
+
+        expect(sent).toBe(state().matrixState);
+        expect(state().savesInFlight).toBe(1);
+        state().endSave();
+        expect(state().savesInFlight).toBe(0);
+        expect(state().generation).toBeGreaterThan(generation);
+    });
+
+    it('keeps edits made during the request as drafts', () => {
+        const sent = state().beginSave();
+        state().updateModeConfig('clock', { color: [1, 2, 3] });
+        state().endSave(sent);
+
+        expect(state().serverState).toBe(sent);
+        expect(state().matrixState.clock).not.toBe(state().serverState.clock);
+        expect(state().matrixState.text).toBe(state().serverState.text);
+    });
+
+    it('leaves serverState alone when the save failed', () => {
+        const before = state().serverState;
+        state().setGlobalMode('music');
+        state().beginSave();
+        state().endSave();
+
+        expect(state().serverState).toBe(before);
+    });
+});

@@ -6,6 +6,7 @@ import {useTheme} from "@/src/stores";
 import AuthenticatedWrapper from "@/src/components/AuthenticatedWrapper";
 import SideNav from "@/src/components/SideNav";
 import {useIsWide} from "@/src/hooks/useIsWide";
+import {useRefreshOnForeground} from "@/src/hooks/useRefreshOnForeground";
 import { useTranslation } from "react-i18next";
 
 
@@ -14,6 +15,7 @@ export default function TabLayout() {
     const {t} = useTranslation();
     // Desktop gets a sidebar instead of a bottom bar
     const isWide = useIsWide();
+    useRefreshOnForeground();
 
     return (
         <AuthenticatedWrapper>

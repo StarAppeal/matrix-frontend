@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { AppState, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { useIsFocused, useRouter } from "expo-router";
 import { useAuth } from "@/src/stores/authStore";
@@ -18,11 +18,18 @@ import { useTranslation } from "react-i18next";
 import { MatrixState } from "@/src/model/User";
 import { MODE_BEFORE_IDLE_KEY, storage } from "@/src/utils/secureStorage";
 
+const LIVE_REFRESH_INTERVAL_MS = 30_000;
+// Right after login or a foreground refresh the user is fresh enough
+const FOCUS_REFRESH_MAX_AGE_MS = 5_000;
+
 export default function HomeScreen() {
     const authenticatedUser = useAuth((s) => s.authenticatedUser);
     const { t } = useTranslation();
     const globalMode = useMatrixStore(s => s.matrixState.global.mode);
     const setGlobalMode = useMatrixStore(s => s.setGlobalMode);
+    const beginSave = useMatrixStore(s => s.beginSave);
+    const endSave = useMatrixStore(s => s.endSave);
+    const refreshUser = useAuth((s) => s.refreshUser);
 
     const [isSaving, setIsSaving] = useState(false);
     const router = useRouter();
@@ -59,6 +66,21 @@ export default function HomeScreen() {
         };
     }, [isFocused, t]);
 
+    // The app has no push channel from the backend, so the current mode is reloaded while Home is visible
+    useEffect(() => {
+        if (isFocused) refreshUser({ maxAgeMs: FOCUS_REFRESH_MAX_AGE_MS }).catch(() => {});
+    }, [isFocused, refreshUser]);
+
+    const hasLiveMatrix = !!virtualDevice;
+    useEffect(() => {
+        if (!isFocused || !hasLiveMatrix) return;
+        const interval = setInterval(() => {
+            // Hidden tabs keep their timers; the foreground refresh catches up when it comes back
+            if (AppState.currentState === 'active') refreshUser().catch(() => {});
+        }, LIVE_REFRESH_INTERVAL_MS);
+        return () => clearInterval(interval);
+    }, [isFocused, hasLiveMatrix, refreshUser]);
+
     const handleIdleToggle = async (val: boolean) => {
         setIsSaving(true);
         const previousMode = globalMode;
@@ -76,11 +98,14 @@ export default function HomeScreen() {
             }
 
             setGlobalMode(newMode);
-            const updatedState = useMatrixStore.getState().matrixState;
-            const response = await restService.updateLastState(updatedState);
-            if (!response.ok) {
-                setGlobalMode(previousMode);
+            const sent = beginSave();
+            let ok = false;
+            try {
+                ok = (await restService.updateLastState(sent)).ok;
+            } finally {
+                endSave(ok ? sent : undefined);
             }
+            if (!ok) setGlobalMode(previousMode);
         } catch (e) {
             console.error("Error while toggling idle", e);
             setGlobalMode(previousMode);
