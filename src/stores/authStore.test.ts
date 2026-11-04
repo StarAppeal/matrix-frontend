@@ -328,6 +328,15 @@ describe('logout', () => {
 
         expect(logoutApi).not.toHaveBeenCalled();
     });
+
+    it('calls the logout endpoint on native for a guest, so its demo slot is freed', async () => {
+        const guest = { ...user, config: { isVisible: false, isAdmin: false, isGuest: true } } as unknown as User;
+        useAuthStore.setState({ isAuthenticated: true, token: 'gtok', authenticatedUser: guest });
+
+        await state().logout();
+
+        expect(logoutApi).toHaveBeenCalledTimes(1);
+    });
 });
 
 describe('refreshUser', () => {

@@ -195,7 +195,8 @@ export const useAuthStore = create<AuthState>()(
 
             logout: async () => {
                 try {
-                    if (Platform.OS === 'web') {
+                    // Native has no cookie to clear, but a guest still has to free its demo slot
+                    if (Platform.OS === 'web' || isGuestUser(get().authenticatedUser)) {
                         await restService.logout();
                     }
                 } catch {
