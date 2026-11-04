@@ -136,3 +136,17 @@ describe('beginSave / endSave', () => {
         expect(state().serverState).toBe(before);
     });
 });
+
+describe('setGlobalBrightness', () => {
+    it('changes only the brightness', () => {
+        state().setGlobalMode('clock');
+        state().setGlobalBrightness(40);
+        expect(state().matrixState.global).toEqual({ mode: 'clock', brightness: 40 });
+    });
+
+    it('is taken over by the next server sync like the mode', () => {
+        state().setGlobalBrightness(40);
+        state().syncFromServer({ global: { mode: 'idle', brightness: 70 } } as unknown as MatrixState);
+        expect(state().matrixState.global.brightness).toBe(70);
+    });
+});

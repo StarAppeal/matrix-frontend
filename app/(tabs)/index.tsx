@@ -5,6 +5,7 @@ import { useIsFocused, useRouter } from "expo-router";
 import { useAuth } from "@/src/stores/authStore";
 import Screen from "@/src/components/Screen";
 import SwitchRow from "@/src/components/SwitchRow";
+import SliderRow from "@/src/components/SliderRow";
 import Card from "@/src/components/Card";
 import Banner from "@/src/components/Banner";
 import StatusDot from "@/src/components/devices/StatusDot";
@@ -27,11 +28,14 @@ export default function HomeScreen() {
     const { t } = useTranslation();
     const globalMode = useMatrixStore(s => s.matrixState.global.mode);
     const setGlobalMode = useMatrixStore(s => s.setGlobalMode);
+    const brightness = useMatrixStore(s => s.matrixState.global.brightness);
+    const setGlobalBrightness = useMatrixStore(s => s.setGlobalBrightness);
     const beginSave = useMatrixStore(s => s.beginSave);
     const endSave = useMatrixStore(s => s.endSave);
     const refreshUser = useAuth((s) => s.refreshUser);
 
     const [isSaving, setIsSaving] = useState(false);
+    const [brightnessError, setBrightnessError] = useState(false);
     const router = useRouter();
     const isFocused = useIsFocused();
     const { colors } = useColors();
@@ -111,6 +115,28 @@ export default function HomeScreen() {
             setGlobalMode(previousMode);
         } finally {
             setIsSaving(false);
+        }
+    };
+
+    // Saved right away: `global` is not kept as a draft, so the next server refresh would reset it
+    const handleBrightnessCommit = async (value: number) => {
+        const previous = useMatrixStore.getState().matrixState.global.brightness;
+        if (value === previous) return;
+
+        setBrightnessError(false);
+        setGlobalBrightness(value);
+        const sent = beginSave();
+        let ok = false;
+        try {
+            ok = (await restService.updateLastState(sent)).ok;
+        } catch (e) {
+            console.error("Error while saving brightness", e);
+        } finally {
+            endSave(ok ? sent : undefined);
+        }
+        if (!ok) {
+            setBrightnessError(true);
+            if (useMatrixStore.getState().matrixState.global.brightness === value) setGlobalBrightness(previous);
         }
     };
 
@@ -202,6 +228,17 @@ export default function HomeScreen() {
                     value={isIdle}
                     onValueChange={handleIdleToggle}
                     disabled={isSaving}
+                />
+                <View className="h-px bg-outline dark:bg-outline-dark" />
+                <SliderRow
+                    label={t('home.brightness')}
+                    description={brightnessError ? t('common.saveError') : undefined}
+                    value={brightness}
+                    minimumValue={5}
+                    maximumValue={100}
+                    step={5}
+                    formatValue={(v) => `${Math.round(v)} %`}
+                    onCommit={handleBrightnessCommit}
                 />
             </Card>
         </Screen>

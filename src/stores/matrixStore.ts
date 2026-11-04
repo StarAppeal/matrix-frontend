@@ -47,6 +47,7 @@ interface MatrixStore {
 
     // Actions
     setGlobalMode: (mode: MatrixState['global']['mode']) => void;
+    setGlobalBrightness: (brightness: number) => void;
     updateModeConfig: <K extends ModeConfigKey>(mode: K, config: Partial<MatrixState[K]>) => void;
     initializeFromUser: (lastState?: MatrixState | null) => void;
     // Like initializeFromUser, but keeps unsaved drafts of mode sections. `global` is not a draft:
@@ -70,6 +71,14 @@ export const useMatrixStore = create<MatrixStore>()((set, get) => ({
             matrixState: {
                 ...state.matrixState,
                 global: {...state.matrixState.global, mode},
+            },
+        })),
+
+    setGlobalBrightness: (brightness) =>
+        set((state) => ({
+            matrixState: {
+                ...state.matrixState,
+                global: {...state.matrixState.global, brightness},
             },
         })),
 
