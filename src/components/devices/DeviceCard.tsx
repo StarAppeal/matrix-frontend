@@ -10,6 +10,8 @@ import Banner from "@/src/components/Banner";
 import DialogCard from "@/src/components/DialogCard";
 import StatusDot from "@/src/components/devices/StatusDot";
 import { ApiResponse, Device, restService } from "@/src/services/RestService";
+import { useAuth } from "@/src/stores/authStore";
+import { isGuestUser } from "@/src/model/User";
 
 type Dialog = "rename" | "wifiReset" | "remove" | null;
 
@@ -22,6 +24,8 @@ export default function DeviceCard({ device, onChanged }: Props) {
     const { t, i18n } = useTranslation();
     const router = useRouter();
     const isVirtual = device.kind === "virtual";
+    // A demo keeps exactly its one virtual matrix
+    const isGuest = useAuth((s) => isGuestUser(s.authenticatedUser));
     const [dialog, setDialog] = useState<Dialog>(null);
     const [newName, setNewName] = useState(device.name);
     const [isBusy, setIsBusy] = useState(false);
@@ -110,17 +114,19 @@ export default function DeviceCard({ device, onChanged }: Props) {
                         onPress={() => router.push({ pathname: "/live", params: { device: device.id } })}
                     />
                 ) : null}
-                <ThemedButton
-                    mode="outlined"
-                    compact
-                    icon="pencil"
-                    title={t('devices.rename.button')}
-                    disabled={isBusy}
-                    onPress={() => {
-                        setNewName(device.name);
-                        setDialog("rename");
-                    }}
-                />
+                {!isGuest ? (
+                    <ThemedButton
+                        mode="outlined"
+                        compact
+                        icon="pencil"
+                        title={t('devices.rename.button')}
+                        disabled={isBusy}
+                        onPress={() => {
+                            setNewName(device.name);
+                            setDialog("rename");
+                        }}
+                    />
+                ) : null}
                 {!isVirtual ? (
                     <ThemedButton
                         mode="outlined"
@@ -131,14 +137,16 @@ export default function DeviceCard({ device, onChanged }: Props) {
                         onPress={() => setDialog("wifiReset")}
                     />
                 ) : null}
-                <ThemedButton
-                    mode="text"
-                    compact
-                    icon="link-variant-off"
-                    title={t('devices.remove.button')}
-                    disabled={isBusy}
-                    onPress={() => setDialog("remove")}
-                />
+                {!isGuest ? (
+                    <ThemedButton
+                        mode="text"
+                        compact
+                        icon="link-variant-off"
+                        title={t('devices.remove.button')}
+                        disabled={isBusy}
+                        onPress={() => setDialog("remove")}
+                    />
+                ) : null}
             </View>
             {!device.online && !isVirtual ? (
                 <Text className="text-xs text-muted dark:text-muted-dark mt-1">
