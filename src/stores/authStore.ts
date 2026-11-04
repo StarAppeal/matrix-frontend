@@ -3,8 +3,9 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import { Platform } from 'react-native';
 import { isAxiosError } from 'axios';
 import { storage } from '@/src/utils/secureStorage';
-import { User } from '@/src/model/User';
-import { restService, setTokenProvider, setUnauthorizedHandler } from '@/src/services/RestService';
+import { isGuestUser, User } from '@/src/model/User';
+import { GUEST_TOUR_DONE_KEY, guestKeyStorage } from '@/src/utils/guestSession';
+import { ApiError, restService, setTokenProvider, setUnauthorizedHandler } from '@/src/services/RestService';
 import { useMatrixStore } from './matrixStore';
 import { apiErrorMessage } from '@/src/i18n/apiError';
 
@@ -31,9 +32,12 @@ interface AuthState {
     isHydrated: boolean;
     // Backend unreachable at the last auth check; the stored token is kept and the check is retried
     offline: boolean;
+    // Plain demo API key of a guest session; the backend only returns it once
+    guestApiKey: string | null;
 
     // Actions
     login: (username: string, password: string, stayLoggedIn?: boolean) => Promise<void>;
+    loginAsGuest: () => Promise<void>;
     logout: () => Promise<void>;
     // preserveDrafts (default) keeps unsaved mode edits; false replaces the whole matrix state.
     // maxAgeMs skips the request when the user was loaded more recently than that.
@@ -54,6 +58,7 @@ export const useAuthStore = create<AuthState>()(
             loading: true,
             isHydrated: false,
             offline: false,
+            guestApiKey: null,
 
             // Actions
             setHydrated: () => set({ isHydrated: true }),
@@ -71,11 +76,13 @@ export const useAuthStore = create<AuthState>()(
                     }
 
                     const user = await fetchUserAndInitMatrix('replace');
+                    const guestApiKey = isGuestUser(user) ? await guestKeyStorage.get() : null;
                     set({
                         isAuthenticated: !!user,
                         authenticatedUser: user,
                         loading: false,
                         offline: false,
+                        guestApiKey,
                     });
                 } catch (e) {
                     // A bug on our side would fail on every attempt, so only retry when the backend is unreachable
@@ -144,6 +151,48 @@ export const useAuthStore = create<AuthState>()(
                 }
             },
 
+            loginAsGuest: async () => {
+                if (get().isAuthenticated) return;
+
+                set({ loading: true, error: null });
+                try {
+                    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                    const response = await restService.createGuest(timezone);
+                    if (!response.ok) {
+                        set({
+                            error: { field: 'general', message: apiErrorMessage(response.data) },
+                            isAuthenticated: false,
+                            loading: false,
+                        });
+                        return;
+                    }
+
+                    if (Platform.OS !== 'web') {
+                        set({ token: response.data.token });
+                    }
+                    await guestKeyStorage.set(response.data.apiKey);
+                    // Every guest is a new visitor, even in a browser that already finished the tour
+                    await storage.removeItem(GUEST_TOUR_DONE_KEY);
+
+                    const user = await fetchUserAndInitMatrix('replace');
+                    set({
+                        error: null,
+                        isAuthenticated: !!user,
+                        authenticatedUser: user,
+                        guestApiKey: response.data.apiKey,
+                        loading: false,
+                    });
+                } catch (e) {
+                    // The demo limit is a 503, which RestService throws instead of returning
+                    const body = isAxiosError(e) ? (e.response?.data as { data?: ApiError } | undefined) : undefined;
+                    set({
+                        error: { field: 'general', message: body?.data ? apiErrorMessage(body.data) : '' },
+                        isAuthenticated: false,
+                        loading: false,
+                    });
+                }
+            },
+
             logout: async () => {
                 try {
                     if (Platform.OS === 'web') {
@@ -152,6 +201,7 @@ export const useAuthStore = create<AuthState>()(
                 } catch {
                     // The server session may outlive this, but the user still has to be logged out locally
                 } finally {
+                    guestKeyStorage.clear().catch(() => {});
                     useMatrixStore.getState().resetToDefaults();
                     set({
                         token: null,
@@ -159,6 +209,7 @@ export const useAuthStore = create<AuthState>()(
                         authenticatedUser: null,
                         error: null,
                         offline: false,
+                        guestApiKey: null,
                     });
                 }
             },

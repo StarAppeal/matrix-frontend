@@ -11,7 +11,7 @@ jest.mock('expo-secure-store', () => ({
 }));
 
 jest.mock('@/src/services/RestService', () => ({
-    restService: { getSelf: jest.fn(), login: jest.fn(), logout: jest.fn() },
+    restService: { getSelf: jest.fn(), login: jest.fn(), logout: jest.fn(), createGuest: jest.fn() },
     setTokenProvider: jest.fn(),
     setUnauthorizedHandler: jest.fn(),
 }));
@@ -23,6 +23,7 @@ const unauthorizedHandler = (setUnauthorizedHandler as jest.Mock).mock.calls[0][
 const getSelf = restService.getSelf as jest.Mock;
 const login = restService.login as jest.Mock;
 const logoutApi = restService.logout as jest.Mock;
+const createGuest = restService.createGuest as jest.Mock;
 
 const user = {
     id: 'u1',
@@ -37,6 +38,7 @@ const initialState = {
     error: null,
     loading: true,
     offline: false,
+    guestApiKey: null,
 };
 const state = () => useAuthStore.getState();
 
@@ -56,6 +58,81 @@ afterEach(async () => {
     useAuthStore.setState({ offline: false });
     await jest.runOnlyPendingTimersAsync();
     jest.useRealTimers();
+});
+
+describe('loginAsGuest', () => {
+    const SecureStore = jest.requireMock('expo-secure-store');
+    const guest = { ...user, name: 'Guest-AB12', config: { isVisible: false, isAdmin: false, isGuest: true } } as unknown as User;
+
+    it('creates a guest with the device timezone, keeps the demo key and loads the user', async () => {
+        createGuest.mockResolvedValue({ ok: true, data: { token: 'gtok', expiresAt: '2026-11-05T00:00:00Z', apiKey: 'lmx_demo' } });
+        getSelf.mockResolvedValue({ ok: true, data: guest });
+
+        await state().loginAsGuest();
+
+        expect(createGuest).toHaveBeenCalledWith(Intl.DateTimeFormat().resolvedOptions().timeZone);
+        expect(state()).toMatchObject({
+            isAuthenticated: true,
+            authenticatedUser: guest,
+            token: 'gtok',
+            guestApiKey: 'lmx_demo',
+            loading: false,
+            error: null,
+        });
+        expect(SecureStore.setItemAsync).toHaveBeenCalledWith('guestApiKey', 'lmx_demo');
+        expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('guestTourDone');
+    });
+
+    it('shows the localized limit error when the demo is full', async () => {
+        const full = httpError(503);
+        full.response!.data = { ok: false, data: { message: 'Too many', code: 'GUEST_LIMIT_REACHED' } };
+        createGuest.mockRejectedValue(full);
+
+        await state().loginAsGuest();
+
+        expect(state().isAuthenticated).toBe(false);
+        expect(state().error?.field).toBe('general');
+        expect(state().error?.message).toMatch(/busy|ausgelastet/);
+        expect(getSelf).not.toHaveBeenCalled();
+    });
+
+    it('shows the localized error for a refused request below 500', async () => {
+        createGuest.mockResolvedValue({ ok: false, data: { message: 'Too many', code: 'TOO_MANY_REQUESTS', status: 429 } });
+
+        await state().loginAsGuest();
+
+        expect(state().error?.message).toMatch(/Too many requests|Zu viele/);
+    });
+
+    it('forgets the demo key on logout', async () => {
+        useAuthStore.setState({ isAuthenticated: true, authenticatedUser: guest, guestApiKey: 'lmx_demo' });
+
+        await state().logout();
+
+        expect(state().guestApiKey).toBeNull();
+        expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('guestApiKey');
+    });
+
+    it('restores the demo key when a guest session is checked again', async () => {
+        useAuthStore.setState({ token: 'gtok' });
+        SecureStore.getItemAsync.mockResolvedValueOnce('lmx_demo');
+        getSelf.mockResolvedValue({ ok: true, data: guest });
+
+        await state().checkAuthStatus();
+
+        expect(state().guestApiKey).toBe('lmx_demo');
+    });
+
+    it('does not read a demo key for regular users', async () => {
+        useAuthStore.setState({ token: 'tok' });
+        getSelf.mockResolvedValue({ ok: true, data: user });
+        SecureStore.getItemAsync.mockClear();
+
+        await state().checkAuthStatus();
+
+        expect(state().guestApiKey).toBeNull();
+        expect(SecureStore.getItemAsync).not.toHaveBeenCalledWith('guestApiKey');
+    });
 });
 
 describe('login', () => {

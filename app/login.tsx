@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import {View, useWindowDimensions} from "react-native";
+import {Text, View, useWindowDimensions} from "react-native";
 
 import ThemedBackground from "../src/components/themed/ThemedBackground";
 import PixelWordmark from "@/src/components/PixelWordmark";
@@ -15,9 +15,15 @@ import PasswordInput from "@/src/components/PasswordInput";
 import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
 import Banner from "@/src/components/Banner";
 import {useShallow} from "zustand/react/shallow";
+import {isGuestAccessEnabled} from "@/src/utils/guestSession";
 
 export default function LoginScreen() {
-    const {isAuthenticated, login, error} = useAuth(useShallow((s) => ({isAuthenticated: s.isAuthenticated, login: s.login, error: s.error})));
+    const {isAuthenticated, login, loginAsGuest, error} = useAuth(useShallow((s) => ({
+        isAuthenticated: s.isAuthenticated,
+        login: s.login,
+        loginAsGuest: s.loginAsGuest,
+        error: s.error,
+    })));
     const router = useRouter();
     const {t} = useTranslation();
     const isDark = useThemeStore((s) => s.isDark);
@@ -46,6 +52,17 @@ export default function LoginScreen() {
         setSubmitting(true);
         try {
             await login(username, password, stayLoggedIn);
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    const onGuestPressed = async () => {
+        if (submitting) return;
+        setMissingFields(false);
+        setSubmitting(true);
+        try {
+            await loginAsGuest();
         } finally {
             setSubmitting(false);
         }
@@ -104,6 +121,22 @@ export default function LoginScreen() {
                         loading={submitting}
                     />
                 </View>
+
+                {isGuestAccessEnabled() ? (
+                    <View className="mt-6 items-center gap-2">
+                        <ThemedButton
+                            mode="outlined"
+                            icon="play-circle-outline"
+                            onPress={onGuestPressed}
+                            title={t('guest.tryLive')}
+                            disabled={submitting}
+                            className="w-full"
+                        />
+                        <Text className="text-xs text-center text-muted dark:text-muted-dark">
+                            {t('guest.privacy')}
+                        </Text>
+                    </View>
+                ) : null}
 
                 <View className="items-center mt-8">
                     <IconButton

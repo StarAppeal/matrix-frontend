@@ -300,7 +300,11 @@
       "PASSWORD_NO_SPECIAL_CHAR": "The password must contain at least one special character.",
       "PASSWORD_MISMATCH": "The passwords don't match.",
       "INVALID_CURRENT_PASSWORD": "The current password is incorrect.",
-      "TOO_MANY_REQUESTS": "Too many requests. Please try again later."
+      "TOO_MANY_REQUESTS": "Too many requests. Please try again later.",
+      "GUEST_LIMIT_REACHED": "The demo is busy right now. Please try again later.",
+      "GUEST_FORBIDDEN": "Not available in demo access.",
+      "GUEST_FILE_LIMIT_REACHED": "Demo access can store at most 5 images.",
+      "GUEST_FILE_TOO_LARGE": "Images in demo access can be at most 5 MB."
     },
     "status": {
       "401": "Not signed in.",
@@ -320,5 +324,42 @@
     "noDevice": "You don't have a virtual matrix yet. Create one under “Devices”.",
     "draft": "Draft",
     "live": "Live"
+  },
+  "guest": {
+    "tryLive": "Try it live",
+    "privacy": "No account needed: we set a login cookie. The demo access and everything in it is deleted after 24 hours.",
+    "banner_one": "Demo access · expires in {{count}} hour",
+    "banner_other": "Demo access · expires in {{count}} hours",
+    "end": "End",
+    "noPairing": "Demo access can't connect a real matrix. Try everything on the virtual matrix.",
+    "api": {
+      "title": "Try the API",
+      "description": "With your demo key you can also control the matrix from a script.",
+      "keyLost": "The demo key is only shown once and is no longer available in this tab. Start a new demo to see it again.",
+      "textExample": "Show text:",
+      "imageExample": "Show an image:",
+      "sampleText": "Hello from the terminal!",
+      "copy": "Copy command"
+    },
+    "tour": {
+      "progress": "{{step}}/{{total}}",
+      "next": "Next",
+      "skip": "Skip",
+      "done": "Done",
+      "modes": {
+        "title": "Switch modes",
+        "description": "Clock, text, images, music, Game of Life and more: choose what the matrix shows.",
+        "action": "View modes"
+      },
+      "text": {
+        "title": "Write some text",
+        "description": "Write a scrolling text and watch it appear on the live matrix.",
+        "action": "Write text"
+      },
+      "api": {
+        "title": "Try the API",
+        "description": "Further down you find ready-made curl commands with your demo key."
+      }
+    }
   }
 }
