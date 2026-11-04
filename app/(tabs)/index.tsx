@@ -15,8 +15,10 @@ import LiveMatrix from "@/src/components/LiveMatrix";
 import { useColors } from "@/src/hooks/useColors";
 import { modeIcon } from "@/src/core/modes";
 import { useTranslation } from "react-i18next";
-import { MatrixState } from "@/src/model/User";
+import { isGuestUser, MatrixState } from "@/src/model/User";
 import { MODE_BEFORE_IDLE_KEY, storage } from "@/src/utils/secureStorage";
+import GuestTour from "@/src/components/GuestTour";
+import GuestApiCard from "@/src/components/GuestApiCard";
 
 const LIVE_REFRESH_INTERVAL_MS = 30_000;
 // Right after login or a foreground refresh the user is fresh enough
@@ -30,6 +32,8 @@ export default function HomeScreen() {
     const beginSave = useMatrixStore(s => s.beginSave);
     const endSave = useMatrixStore(s => s.endSave);
     const refreshUser = useAuth((s) => s.refreshUser);
+    const guestApiKey = useAuth((s) => s.guestApiKey);
+    const isGuest = isGuestUser(authenticatedUser);
 
     const [isSaving, setIsSaving] = useState(false);
     const router = useRouter();
@@ -122,6 +126,8 @@ export default function HomeScreen() {
 
     return (
         <Screen title={t('home.welcome', { name: authenticatedUser?.name ? `, ${authenticatedUser.name}` : '' })}>
+            {isGuest ? <GuestTour /> : null}
+
             {virtualDevice ? (
                 <Card
                     title={t('live.title')}
@@ -194,6 +200,8 @@ export default function HomeScreen() {
                     </View>
                 </Card>
             )}
+
+            {isGuest ? <GuestApiCard apiKey={guestApiKey} /> : null}
 
             <Card title={t('home.quickSettings')}>
                 <SwitchRow

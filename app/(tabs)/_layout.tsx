@@ -1,6 +1,6 @@
 import {Tabs} from 'expo-router';
 import React from "react";
-import {Platform} from "react-native";
+import {Platform, View} from "react-native";
 import {Feather} from "@expo/vector-icons";
 import {useTheme} from "@/src/stores";
 import AuthenticatedWrapper from "@/src/components/AuthenticatedWrapper";
@@ -8,6 +8,7 @@ import SideNav from "@/src/components/SideNav";
 import {useIsWide} from "@/src/hooks/useIsWide";
 import {useRefreshOnForeground} from "@/src/hooks/useRefreshOnForeground";
 import { useTranslation } from "react-i18next";
+import GuestBanner from "@/src/components/GuestBanner";
 
 
 export default function TabLayout() {
@@ -19,6 +20,8 @@ export default function TabLayout() {
 
     return (
         <AuthenticatedWrapper>
+            <View className="flex-1">
+            <GuestBanner/>
             <Tabs
                 tabBar={isWide ? (props) => <SideNav {...props}/> : undefined}
                 screenOptions={{
@@ -73,6 +76,7 @@ export default function TabLayout() {
                 />
 
             </Tabs>
+            </View>
         </AuthenticatedWrapper>
     );
 }
