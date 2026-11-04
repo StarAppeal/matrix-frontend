@@ -8,19 +8,9 @@ import ThemedButton from "@/src/components/themed/ThemedButton";
 import ThemedTextInput from "@/src/components/themed/ThemedTextInput";
 import { ApiKey, restService } from "@/src/services/RestService";
 import { apiErrorMessage } from '@/src/i18n/apiError';
+import { apiBaseUrl } from "@/src/utils/apiBaseUrl";
 
 const MAX_API_KEYS = 10;
-
-// EXPO_PUBLIC_API_URL may be relative on web; the example needs an absolute URL
-const apiBaseUrl = () => {
-    const configured = process.env.EXPO_PUBLIC_API_URL ?? "";
-    try {
-        const origin = Platform.OS === "web" && typeof window !== "undefined" ? window.location.origin : undefined;
-        return new URL(configured, origin).href.replace(/\/$/, "");
-    } catch {
-        return configured;
-    }
-};
 
 export default function ApiKeysFeature() {
     const { t, i18n } = useTranslation();

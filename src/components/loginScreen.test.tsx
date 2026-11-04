@@ -4,7 +4,12 @@ import LoginScreen from '@/app/login';
 import '@/src/i18n';
 
 const mockReplace = jest.fn();
-let mockAuth: { isAuthenticated: boolean | null; login: jest.Mock; error: { field: string; message: string } | null };
+let mockAuth: {
+    isAuthenticated: boolean | null;
+    login: jest.Mock;
+    loginAsGuest: jest.Mock;
+    error: { field: string; message: string } | null;
+};
 
 jest.mock('expo-router', () => ({ useRouter: () => ({ replace: mockReplace }) }));
 jest.mock('@/src/stores/authStore', () => ({ useAuth: (selector: (s: unknown) => unknown) => selector(mockAuth) }));
@@ -20,10 +25,29 @@ const typeCredentials = async (user: string, pass: string) => {
 
 beforeEach(() => {
     mockReplace.mockReset();
-    mockAuth = { isAuthenticated: false, login: jest.fn().mockResolvedValue(undefined), error: null };
+    mockAuth = {
+        isAuthenticated: false,
+        login: jest.fn().mockResolvedValue(undefined),
+        loginAsGuest: jest.fn().mockResolvedValue(undefined),
+        error: null,
+    };
+    delete process.env.EXPO_PUBLIC_GUEST_ACCESS;
 });
 
 describe('LoginScreen', () => {
+    it('hides the guest button unless guest access is enabled', async () => {
+        await render(<LoginScreen />);
+        expect(screen.queryByText('Try it live')).toBeNull();
+    });
+
+    it('starts a guest session from the guest button', async () => {
+        process.env.EXPO_PUBLIC_GUEST_ACCESS = 'true';
+        await render(<LoginScreen />);
+        await fireEvent.press(screen.getByText('Try it live'));
+        expect(mockAuth.loginAsGuest).toHaveBeenCalledTimes(1);
+        expect(mockAuth.login).not.toHaveBeenCalled();
+    });
+
     it('asks for both fields instead of calling login', async () => {
         await render(<LoginScreen />);
         await typeCredentials('alice', '');

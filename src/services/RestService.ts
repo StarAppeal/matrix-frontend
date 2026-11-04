@@ -62,6 +62,13 @@ export interface ApiKey {
     createdAt: string;
 }
 
+export interface GuestSession {
+    token: string;
+    expiresAt: string;
+    // Plain demo API key, only returned when the guest is created
+    apiKey: string;
+}
+
 // Token provider function type - will be set from authStore
 type TokenProvider = () => string | null;
 // Kept in an object: on web the only read is dead-code eliminated, and the minifier then drops a bare
@@ -81,7 +88,7 @@ export const setUnauthorizedHandler = (handler: UnauthorizedHandler) => {
 };
 
 // A 401 here means wrong credentials or an already invalid session, not an expired one
-const AUTH_ENDPOINTS = ['/auth/login', '/auth/logout'];
+const AUTH_ENDPOINTS = ['/auth/login', '/auth/logout', '/auth/guest'];
 
 const handleUnauthorized = (status: number | undefined, url: string | undefined) => {
     if (status === 401 && !AUTH_ENDPOINTS.some((endpoint) => url?.startsWith(endpoint))) {
@@ -177,6 +184,15 @@ class RestService {
             "POST",
             '/auth/login',
             {username, password, stayLoggedIn},
+            {'Content-Type': 'application/json'}
+        );
+    }
+
+    async createGuest(timezone?: string): Promise<ApiResponse<GuestSession>> {
+        return this.request<ApiResponse<GuestSession>>(
+            "POST",
+            '/auth/guest',
+            {timezone},
             {'Content-Type': 'application/json'}
         );
     }

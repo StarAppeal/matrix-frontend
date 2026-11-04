@@ -300,7 +300,11 @@
       "PASSWORD_NO_SPECIAL_CHAR": "Das Passwort muss mindestens ein Sonderzeichen enthalten.",
       "PASSWORD_MISMATCH": "Die Passwörter stimmen nicht überein.",
       "INVALID_CURRENT_PASSWORD": "Das aktuelle Passwort ist falsch.",
-      "TOO_MANY_REQUESTS": "Zu viele Anfragen. Bitte versuche es später erneut."
+      "TOO_MANY_REQUESTS": "Zu viele Anfragen. Bitte versuche es später erneut.",
+      "GUEST_LIMIT_REACHED": "Die Demo ist gerade ausgelastet. Bitte versuche es später erneut.",
+      "GUEST_FORBIDDEN": "Im Demo-Zugang nicht verfügbar.",
+      "GUEST_FILE_LIMIT_REACHED": "Im Demo-Zugang kannst du höchstens 5 Bilder speichern.",
+      "GUEST_FILE_TOO_LARGE": "Im Demo-Zugang dürfen Bilder höchstens 5 MB groß sein."
     },
     "status": {
       "401": "Nicht angemeldet.",
@@ -320,5 +324,47 @@
     "noDevice": "Du hast noch keine virtuelle Matrix. Lege unter „Geräte“ eine an.",
     "draft": "Entwurf",
     "live": "Live"
+  },
+  "guest": {
+    "tryLive": "Live ausprobieren",
+    "privacy": "Ohne Konto: Wir setzen ein Anmelde-Cookie. Der Demo-Zugang und alle Inhalte werden nach 24 Stunden gelöscht.",
+    "banner_one": "Demo-Zugang · läuft in {{count}} Stunde ab",
+    "banner_other": "Demo-Zugang · läuft in {{count}} Stunden ab",
+    "end": "Beenden",
+    "noPairing": "Im Demo-Zugang kannst du keine echte Matrix verbinden. Probier alles an der virtuellen Matrix aus.",
+    "api": {
+      "title": "API ausprobieren",
+      "description": "Mit deinem Demo-Schlüssel kannst du die Matrix auch per Skript steuern.",
+      "keyLost": "Der Demo-Schlüssel wird nur einmal angezeigt und ist in diesem Tab nicht mehr verfügbar. Starte einen neuen Demo-Zugang, um ihn wieder zu sehen.",
+      "textExample": "Text anzeigen:",
+      "imageExample": "Bild anzeigen:",
+      "sampleText": "Hallo aus dem Terminal!",
+      "copy": "Befehl kopieren"
+    },
+    "tour": {
+      "progress": "{{step}}/{{total}}",
+      "next": "Weiter",
+      "skip": "Überspringen",
+      "done": "Fertig",
+      "pet": {
+        "title": "Dein Haustier",
+        "description": "Es lebt auf der Matrix und braucht dich: füttern, spielen, schlafen legen.",
+        "action": "Kümmern"
+      },
+      "modes": {
+        "title": "Modus wechseln",
+        "description": "Text, Bilder, Musik, Uhr, Game of Life und mehr: Wähle, was die Matrix zeigen soll.",
+        "action": "Modi ansehen"
+      },
+      "text": {
+        "title": "Text schreiben",
+        "description": "Schreib einen Lauftext und sieh ihn sofort auf der Live-Matrix.",
+        "action": "Text schreiben"
+      },
+      "api": {
+        "title": "API ausprobieren",
+        "description": "Weiter unten findest du fertige curl-Befehle mit deinem Demo-Schlüssel."
+      }
+    }
   }
 }

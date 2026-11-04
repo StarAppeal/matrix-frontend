@@ -10,13 +10,18 @@ export interface User {
     lat: number,
     lon: number
   },
-  timezone: string
+  timezone: string,
+  // Only set for guest accounts (ISO date); the account is deleted afterwards
+  guestExpiresAt?: string
 }
 
 export interface UserConfig {
   isVisible: boolean,
-  isAdmin: boolean
+  isAdmin: boolean,
+  isGuest?: boolean
 }
+
+export const isGuestUser = (user: User | null | undefined): boolean => !!user?.config?.isGuest;
 
 export type ImageFitMode = "contain" | "cover" | "fill";
 

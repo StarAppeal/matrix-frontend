@@ -26,6 +26,7 @@ jobs:
           docker buildx build --builder heavy-builder --load \
             --build-arg EXPO_PUBLIC_API_URL=${{ secrets.EXPO_PUBLIC_API_URL }} \
             --build-arg EXPO_PUBLIC_PREVIEW_WS_URL=${{ secrets.EXPO_PUBLIC_PREVIEW_WS_URL }} \
+            --build-arg EXPO_PUBLIC_GUEST_ACCESS=${{ vars.EXPO_PUBLIC_GUEST_ACCESS }} \
             -t ledmatrix/frontend:latest \
             -t ledmatrix/frontend:${{ github.sha }} .
 
