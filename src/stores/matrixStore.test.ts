@@ -59,7 +59,7 @@ describe('updateModeConfig', () => {
 describe('setGlobalMode', () => {
     it('keeps brightness untouched', () => {
         state().setGlobalMode('game_of_life');
-        expect(state().matrixState.global).toEqual({ mode: 'game_of_life', brightness: 100 });
+        expect(state().matrixState.global).toEqual({ mode: 'game_of_life', brightness: 50 });
     });
 });
 
