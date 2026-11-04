@@ -29,6 +29,7 @@ export default function MatrixPreview({
     const isFocused = useIsFocused();
     const {status, isConnected, hasFrame, source, send, clearFrame} = useSidecarFrames({enabled: isFocused});
     const [isFullScreen, setIsFullScreen] = useState(false);
+    const brightness = useMatrixStore(s => s.matrixState.global.brightness);
 
     const sendStateUpdate = useCallback(() => {
         const fullState = useMatrixStore.getState().matrixState;
@@ -81,6 +82,7 @@ export default function MatrixPreview({
                 hasFrame={hasFrame}
                 onPress={() => setIsFullScreen(true)}
                 accessibilityLabel={t('preview.openFullscreen')}
+                brightness={brightness}
                 badge={
                     <View className="bg-black/40 p-2 rounded-full border border-white/5 opacity-50">
                         <Feather name="maximize-2" size={18} color="rgba(255,255,255,0.6)"/>
@@ -105,7 +107,7 @@ export default function MatrixPreview({
                     </TouchableOpacity>
 
                     <View className="w-full max-w-[80vw] max-h-[80vh] aspect-square bg-black border border-white/10 rounded-xl overflow-hidden shadow-2xl">
-                        <LedMatrixCanvas source={source}/>
+                        <LedMatrixCanvas source={source} brightness={brightness}/>
                     </View>
 
                     <Text className="text-white/50 mt-8 text-sm font-mono">

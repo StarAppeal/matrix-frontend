@@ -15,6 +15,7 @@ interface Props {
     /** Rendered in the top right corner once a frame is shown. */
     badge?: ReactNode;
     bezel?: boolean;
+    brightness?: number;
 }
 
 /** The matrix with its housing, plus the connecting / busy / unavailable states. */
@@ -27,6 +28,7 @@ export default function MatrixFrame({
     className = "w-64 h-64 md:w-80 md:h-80",
     badge,
     bezel = true,
+    brightness,
 }: Props) {
     const { t } = useTranslation();
 
@@ -46,7 +48,7 @@ export default function MatrixFrame({
             style={bezel ? { elevation: 15 } : undefined}
         >
             <View className="absolute inset-0" style={{ opacity: hasFrame ? 1 : 0 }}>
-                <LedMatrixCanvas source={source} />
+                <LedMatrixCanvas source={source} brightness={brightness} />
             </View>
 
             {!hasFrame && notice ? (
