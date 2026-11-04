@@ -10,12 +10,16 @@ import Banner from "@/src/components/Banner";
 import AddDeviceForm from "@/src/components/devices/AddDeviceForm";
 import DeviceCard from "@/src/components/devices/DeviceCard";
 import { Device, restService } from "@/src/services/RestService";
+import { useAuth } from "@/src/stores/authStore";
+import { isGuestUser } from "@/src/model/User";
 
 const REFRESH_INTERVAL_MS = 10 * 1000;
 
 export default function DevicesScreen() {
     const { t } = useTranslation();
     const isFocused = useIsFocused();
+    // Guests only get the virtual matrix; pairing hardware is refused by the backend
+    const isGuest = useAuth((s) => isGuestUser(s.authenticatedUser));
     const [devices, setDevices] = useState<Device[] | null>(null);
     const [loadError, setLoadError] = useState("");
     const [isAdding, setIsAdding] = useState(false);
@@ -90,7 +94,9 @@ export default function DevicesScreen() {
                 <DeviceCard key={device.id} device={device} onChanged={reload} />
             ))}
 
-            {devices !== null ? (
+            {isGuest ? <Banner variant="info" message={t('guest.noPairing')} /> : null}
+
+            {devices !== null && !isGuest ? (
                 <ThemedButton
                     mode="contained"
                     icon="plus"

@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import {useShallow} from "zustand/react/shallow";
 import { useThemeStore } from "@/src/stores/themeStore";
 import { apiErrorMessage } from '@/src/i18n/apiError';
+import { isGuestUser } from "@/src/model/User";
 
 export default function SettingsScreen() {
     const { authenticatedUser, logout, refreshUser } = useAuth(useShallow((s) => ({
@@ -26,6 +27,8 @@ export default function SettingsScreen() {
     })));
     const router = useRouter();
     const { t } = useTranslation();
+    // Credentials, Last.fm and key management are closed to guests (the backend answers 403)
+    const isGuest = isGuestUser(authenticatedUser);
     const isDark = useThemeStore((s) => s.isDark);
     const toggleTheme = useThemeStore((s) => s.toggleTheme);
 
@@ -134,10 +137,13 @@ export default function SettingsScreen() {
                 </View>
             </Card>
 
+            {isGuest ? null : (
             <Card title={t('settings.account.title')}>
                 <ChangePasswordFeature />
             </Card>
+            )}
 
+            {isGuest ? null : (
             <Card
                 title={t('settings.lastFm.title')}
                 description={authenticatedUser?.lastFmUsername ? undefined : t('settings.lastFm.description')}
@@ -181,10 +187,13 @@ export default function SettingsScreen() {
                     </View>
                 )}
             </Card>
+            )}
 
+            {isGuest ? null : (
             <Card title={t('settings.apiKeys.title')} description={t('settings.apiKeys.description')}>
                 <ApiKeysFeature />
             </Card>
+            )}
 
             <View className="mt-auto pt-4">
                 <ThemedButton
