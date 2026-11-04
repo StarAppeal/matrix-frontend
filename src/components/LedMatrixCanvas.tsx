@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Image, Platform, View } from "react-native";
 import { FrameSource, MatrixFrame } from "@/src/hooks/useSidecarFrames";
+import { displayBrightnessFactor } from "@/src/utils/ledBrightness";
 
 const SIZE = 64;
 const LED_RADIUS = 0.36;
@@ -9,6 +10,8 @@ const OFF_LEVEL = 22;
 
 interface Props {
     source: FrameSource;
+    /** Percent, like `global.brightness`. */
+    brightness?: number;
 }
 
 function createCanvas(width: number, height: number) {
@@ -32,7 +35,7 @@ function createLedMask(cell: number) {
  * Draws the frame as round LEDs with glow: the 64x64 frame is scaled up twice, once blurred for
  * the glow and once sharp, masked to circles. Three drawImage calls per frame instead of 4096 arcs.
  */
-function WebLedMatrix({ source }: Props) {
+function WebLedMatrix({ source, brightness = 100 }: Props) {
     const containerRef = useRef<HTMLDivElement | null>(null);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const [pixelSize, setPixelSize] = useState(0);
@@ -64,6 +67,7 @@ function WebLedMatrix({ source }: Props) {
         const glowData = glowCtx.createImageData(SIZE, SIZE);
         const dotData = dotSrcCtx.createImageData(SIZE, SIZE);
         const maskPattern = dotsCtx.createPattern(createLedMask(cell), "repeat")!;
+        const factor = displayBrightnessFactor(brightness);
 
         let rafId: number | null = null;
 
@@ -73,9 +77,9 @@ function WebLedMatrix({ source }: Props) {
             const rgb = frame instanceof Uint8Array && frame.length >= SIZE * SIZE * 3 ? frame : null;
 
             for (let i = 0; i < SIZE * SIZE; i++) {
-                const r = rgb ? rgb[i * 3] : 0;
-                const g = rgb ? rgb[i * 3 + 1] : 0;
-                const b = rgb ? rgb[i * 3 + 2] : 0;
+                const r = rgb ? rgb[i * 3] * factor : 0;
+                const g = rgb ? rgb[i * 3 + 1] * factor : 0;
+                const b = rgb ? rgb[i * 3 + 2] * factor : 0;
                 const o = i * 4;
                 glowData.data[o] = r;
                 glowData.data[o + 1] = g;
@@ -121,7 +125,7 @@ function WebLedMatrix({ source }: Props) {
             unsubscribe();
             if (rafId !== null) cancelAnimationFrame(rafId);
         };
-    }, [source, pixelSize]);
+    }, [source, pixelSize, brightness]);
 
     return (
         <div
@@ -138,7 +142,7 @@ function WebLedMatrix({ source }: Props) {
     );
 }
 
-function NativeLedMatrix({ source }: Props) {
+function NativeLedMatrix({ source, brightness = 100 }: Props) {
     const [frame, setFrame] = useState<MatrixFrame | null>(source.latest);
 
     useEffect(() => source.subscribe(setFrame), [source]);
@@ -148,12 +152,16 @@ function NativeLedMatrix({ source }: Props) {
             source={{ uri: frame }}
             className="w-full h-full"
             resizeMode="contain"
+            // The view behind is black, so opacity dims like the panel does
+            style={{ opacity: displayBrightnessFactor(brightness) }}
             fadeDuration={0}
             accessibilityIgnoresInvertColors
         />
     ) : <View className="w-full h-full" />;
 }
 
-export default function LedMatrixCanvas({ source }: Props) {
-    return Platform.OS === "web" ? <WebLedMatrix source={source} /> : <NativeLedMatrix source={source} />;
+export default function LedMatrixCanvas({ source, brightness }: Props) {
+    return Platform.OS === "web"
+        ? <WebLedMatrix source={source} brightness={brightness} />
+        : <NativeLedMatrix source={source} brightness={brightness} />;
 }

@@ -4,6 +4,7 @@ import { useIsFocused } from "expo-router";
 import { useTranslation } from "react-i18next";
 import MatrixFrame from "@/src/components/MatrixFrame";
 import { useSidecarFrames } from "@/src/hooks/useSidecarFrames";
+import { useMatrixStore } from "@/src/stores";
 
 interface Props {
     deviceId: string;
@@ -28,6 +29,7 @@ export default function LiveMatrix({ deviceId, onPress, className, bezel, showBa
     const { t } = useTranslation();
     const isFocused = useIsFocused();
     const { status, hasFrame, source } = useSidecarFrames({ device: deviceId, enabled: isFocused });
+    const brightness = useMatrixStore(s => s.matrixState.global.brightness);
 
     return (
         <MatrixFrame
@@ -38,6 +40,7 @@ export default function LiveMatrix({ deviceId, onPress, className, bezel, showBa
             accessibilityLabel={t('live.open')}
             className={className}
             bezel={bezel}
+            brightness={brightness}
             badge={showBadge ? <LiveBadge /> : undefined}
         />
     );
