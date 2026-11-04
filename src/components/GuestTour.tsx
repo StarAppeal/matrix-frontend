@@ -7,8 +7,13 @@ import ThemedButton from "@/src/components/themed/ThemedButton";
 import { storage } from "@/src/utils/secureStorage";
 import { GUEST_TOUR_DONE_KEY } from "@/src/utils/guestSession";
 
-type Step = { key: "modes" | "text" | "api"; route?: "/modes" | "/modes/text" };
-const STEPS: Step[] = [{ key: "modes", route: "/modes" }, { key: "text", route: "/modes/text" }, { key: "api" }];
+type Step = { key: "pet" | "modes" | "text" | "api"; route?: "/modes/tamagotchi" | "/modes" | "/modes/text" };
+const STEPS: Step[] = [
+    { key: "pet", route: "/modes/tamagotchi" },
+    { key: "modes", route: "/modes" },
+    { key: "text", route: "/modes/text" },
+    { key: "api" },
+];
 
 export default function GuestTour() {
     const { t } = useTranslation();

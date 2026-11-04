@@ -346,9 +346,14 @@
       "next": "Next",
       "skip": "Skip",
       "done": "Done",
+      "pet": {
+        "title": "Meet your pet",
+        "description": "It lives on the matrix and needs you: feed it, play with it, and put it to bed.",
+        "action": "Look after it"
+      },
       "modes": {
         "title": "Switch modes",
-        "description": "Clock, text, images, music, Game of Life and more: choose what the matrix shows.",
+        "description": "Text, images, music, clock, Game of Life and more: choose what the matrix shows.",
         "action": "View modes"
       },
       "text": {

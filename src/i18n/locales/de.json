@@ -346,9 +346,14 @@
       "next": "Weiter",
       "skip": "Überspringen",
       "done": "Fertig",
+      "pet": {
+        "title": "Dein Haustier",
+        "description": "Es lebt auf der Matrix und braucht dich: füttern, spielen, schlafen legen.",
+        "action": "Kümmern"
+      },
       "modes": {
         "title": "Modus wechseln",
-        "description": "Uhr, Text, Bilder, Musik, Game of Life und mehr: Wähle, was die Matrix zeigen soll.",
+        "description": "Text, Bilder, Musik, Uhr, Game of Life und mehr: Wähle, was die Matrix zeigen soll.",
         "action": "Modi ansehen"
       },
       "text": {
