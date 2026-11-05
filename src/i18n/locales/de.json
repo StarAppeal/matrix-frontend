@@ -157,7 +157,8 @@
     "energySavingDescription": "Schaltet das Display der Matrix sofort aus",
     "currentMode": "Aktueller Modus",
     "displayOff": "Display aus",
-    "chooseMode": "Modus wählen"
+    "chooseMode": "Modus wählen",
+    "brightness": "Helligkeit"
   },
   "password": {
     "fillAllFields": "Bitte alle Felder ausfüllen.",

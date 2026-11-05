@@ -5,6 +5,7 @@ import { useIsFocused, useRouter } from "expo-router";
 import { useAuth } from "@/src/stores/authStore";
 import Screen from "@/src/components/Screen";
 import SwitchRow from "@/src/components/SwitchRow";
+import SliderRow from "@/src/components/SliderRow";
 import Card from "@/src/components/Card";
 import Banner from "@/src/components/Banner";
 import StatusDot from "@/src/components/devices/StatusDot";
@@ -29,13 +30,18 @@ export default function HomeScreen() {
     const { t } = useTranslation();
     const globalMode = useMatrixStore(s => s.matrixState.global.mode);
     const setGlobalMode = useMatrixStore(s => s.setGlobalMode);
-    const beginSave = useMatrixStore(s => s.beginSave);
+    const brightness = useMatrixStore(s => s.matrixState.global.brightness);
+    const setGlobalBrightness = useMatrixStore(s => s.setGlobalBrightness);
+    const beginGlobalSave = useMatrixStore(s => s.beginGlobalSave);
     const endSave = useMatrixStore(s => s.endSave);
     const refreshUser = useAuth((s) => s.refreshUser);
     const guestApiKey = useAuth((s) => s.guestApiKey);
     const isGuest = isGuestUser(authenticatedUser);
 
-    const [isSaving, setIsSaving] = useState(false);
+    // One save at a time: each one sends the whole global section, so overlapping saves could undo each other
+    const [saving, setSaving] = useState<"idle" | "brightness" | null>(null);
+    const isSaving = saving !== null;
+    const [brightnessError, setBrightnessError] = useState(false);
     const router = useRouter();
     const isFocused = useIsFocused();
     const { colors } = useColors();
@@ -86,7 +92,7 @@ export default function HomeScreen() {
     }, [isFocused, hasLiveMatrix, refreshUser]);
 
     const handleIdleToggle = async (val: boolean) => {
-        setIsSaving(true);
+        setSaving("idle");
         const previousMode = globalMode;
 
         try {
@@ -102,7 +108,7 @@ export default function HomeScreen() {
             }
 
             setGlobalMode(newMode);
-            const sent = beginSave();
+            const sent = beginGlobalSave();
             let ok = false;
             try {
                 ok = (await restService.updateLastState(sent)).ok;
@@ -114,7 +120,31 @@ export default function HomeScreen() {
             console.error("Error while toggling idle", e);
             setGlobalMode(previousMode);
         } finally {
-            setIsSaving(false);
+            setSaving(null);
+        }
+    };
+
+    // Saved right away: `global` is not kept as a draft, so the next server refresh would reset it
+    const handleBrightnessCommit = async (value: number) => {
+        const previous = useMatrixStore.getState().matrixState.global.brightness;
+        if (value === previous) return;
+
+        setSaving("brightness");
+        setBrightnessError(false);
+        setGlobalBrightness(value);
+        const sent = beginGlobalSave();
+        let ok = false;
+        try {
+            ok = (await restService.updateLastState(sent)).ok;
+        } catch (e) {
+            console.error("Error while saving brightness", e);
+        } finally {
+            endSave(ok ? sent : undefined);
+            setSaving(null);
+        }
+        if (!ok) {
+            setBrightnessError(true);
+            if (useMatrixStore.getState().matrixState.global.brightness === value) setGlobalBrightness(previous);
         }
     };
 
@@ -206,9 +236,21 @@ export default function HomeScreen() {
             <Card title={t('home.quickSettings')}>
                 <SwitchRow
                     label={t('home.energySaving')}
-                    description={isSaving ? t('home.saving') : t('home.energySavingDescription')}
+                    description={saving === "idle" ? t('home.saving') : t('home.energySavingDescription')}
                     value={isIdle}
                     onValueChange={handleIdleToggle}
+                    disabled={isSaving}
+                />
+                <View className="h-px bg-outline dark:bg-outline-dark" />
+                <SliderRow
+                    label={t('home.brightness')}
+                    description={brightnessError ? t('common.saveError') : undefined}
+                    value={brightness}
+                    minimumValue={5}
+                    maximumValue={100}
+                    step={5}
+                    formatValue={(v) => `${Math.round(v)} %`}
+                    onCommit={handleBrightnessCommit}
                     disabled={isSaving}
                 />
             </Card>

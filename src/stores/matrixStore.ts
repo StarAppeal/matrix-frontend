@@ -2,7 +2,7 @@ import {create} from 'zustand';
 import {MatrixState} from '@/src/model/User';
 
 const defaultMatrixState: MatrixState = {
-    global: {mode: 'idle', brightness: 100},
+    global: {mode: 'idle', brightness: 50},
     text: { text: 'Hello World', align: 'center', speed: 5, size: 3, color: [255, 255, 255] },
     image: {
         s3_key: "",
@@ -47,6 +47,7 @@ interface MatrixStore {
 
     // Actions
     setGlobalMode: (mode: MatrixState['global']['mode']) => void;
+    setGlobalBrightness: (brightness: number) => void;
     updateModeConfig: <K extends ModeConfigKey>(mode: K, config: Partial<MatrixState[K]>) => void;
     initializeFromUser: (lastState?: MatrixState | null) => void;
     // Like initializeFromUser, but keeps unsaved drafts of mode sections. `global` is not a draft:
@@ -54,6 +55,8 @@ interface MatrixStore {
     syncFromServer: (lastState?: MatrixState | null) => void;
     // Returns the state to send
     beginSave: () => MatrixState;
+    // Like beginSave, but sends only the local `global`, so unsaved mode drafts stay drafts
+    beginGlobalSave: () => MatrixState;
     // saved: the state now on the server, or undefined if the save failed or did not send the matrix state
     endSave: (saved?: MatrixState) => void;
     resetToDefaults: () => void;
@@ -70,6 +73,14 @@ export const useMatrixStore = create<MatrixStore>()((set, get) => ({
             matrixState: {
                 ...state.matrixState,
                 global: {...state.matrixState.global, mode},
+            },
+        })),
+
+    setGlobalBrightness: (brightness) =>
+        set((state) => ({
+            matrixState: {
+                ...state.matrixState,
+                global: {...state.matrixState.global, brightness},
             },
         })),
 
@@ -107,6 +118,12 @@ export const useMatrixStore = create<MatrixStore>()((set, get) => ({
     beginSave: () => {
         set((state) => ({generation: state.generation + 1, savesInFlight: state.savesInFlight + 1}));
         return get().matrixState;
+    },
+
+    beginGlobalSave: () => {
+        set((state) => ({generation: state.generation + 1, savesInFlight: state.savesInFlight + 1}));
+        const {serverState, matrixState} = get();
+        return {...serverState, global: matrixState.global};
     },
 
     // Sections edited during the request differ from `saved` and so stay drafts
