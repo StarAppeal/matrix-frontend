@@ -29,7 +29,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 heading: "4. Server-Protokolle",
                 blocks: [
                     "Der Server protokolliert technische Ereignisse, um Fehler zu finden und Missbrauch zu erkennen: Zeitpunkt, Kontokennung, aufgerufene Funktion und Fehlermeldungen; die IP-Adresse nur, wenn eine Verbindung abgelehnt wird. Die Protokolle werden nach 14 Tagen gelöscht.",
-                    "Zum Schutz vor Missbrauch (etwa zu vielen Anmeldeversuchen) zählt der Server Anfragen je IP-Adresse. Diese Zähler liegen nur im Arbeitsspeicher und verfallen nach höchstens einer Stunde.",
+                    "Zum Schutz vor Missbrauch (etwa zu vielen Anmeldeversuchen) zählt der Server Anfragen je IP-Adresse. Diese Zähler liegen nur im Arbeitsspeicher und verfallen nach höchstens 24 Stunden.",
                     "Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.",
                 ],
             },
@@ -45,14 +45,14 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                         "verbundene Geräte: Name, Hardware-Kennung, Online-Status und letzter Kontakt; WLAN-Zugangsdaten bleiben auf dem Gerät",
                         "API-Schlüssel (nur als Hash)",
                     ],
-                    "Rechtsgrundlage ist die Bereitstellung des Dienstes, den du nutzt (Art. 6 Abs. 1 lit. b DSGVO). Die Daten bleiben gespeichert, bis das Konto gelöscht wird. Ein gelöschtes Konto kann 30 Tage lang wiederhergestellt werden und wird danach mit allen Inhalten endgültig entfernt. Um dein Konto löschen zu lassen, schreib an die oben genannte E-Mail-Adresse.",
+                    "Rechtsgrundlage ist die Bereitstellung des Dienstes, den du nutzt (Art. 6 Abs. 1 lit. b DSGVO). Ohne Benutzername und Passwort können wir kein Konto führen. Die Daten bleiben gespeichert, bis das Konto gelöscht wird. Ein gelöschtes Konto kann 30 Tage lang wiederhergestellt werden und wird danach mit allen Inhalten endgültig entfernt. Um dein Konto löschen zu lassen, schreib an die oben genannte E-Mail-Adresse. Verlangst du ausdrücklich die Löschung, entfernen wir das Konto sofort endgültig, ohne die 30 Tage abzuwarten.",
                 ],
             },
             {
                 heading: "6. Cookie und Speicher im Browser",
                 blocks: [
                     "Nach der Anmeldung setzen wir das Cookie „auth-token“. Es enthält dein Anmeldetoken, ist für Skripte nicht lesbar und gilt 24 Stunden, mit „Angemeldet bleiben“ 30 Tage, im Demo-Zugang bis zu dessen Ablauf.",
-                    "Im Speicher deines Browsers (localStorage) merken wir uns die gewählte Sprache und die Darstellung (hell oder dunkel). Im Demo-Zugang liegt der Demo-API-Schlüssel nur für die Dauer des Tabs im sessionStorage. In der App für Mobilgeräte liegt das Anmeldetoken im geschützten Speicher des Geräts.",
+                    "Im Speicher deines Browsers (localStorage) merken wir uns die gewählte Sprache, die Darstellung (hell oder dunkel), unfertige Zeichnungen (unter deiner Kontokennung), den Modus vor dem Ruhezustand und ob du die Einführung im Demo-Zugang schon gesehen hast. Im Demo-Zugang liegt der Demo-API-Schlüssel nur für die Dauer des Tabs im sessionStorage. In der App für Mobilgeräte liegt das Anmeldetoken im geschützten Speicher des Geräts.",
                     "Diese Speicherungen sind für den Dienst, den du ausdrücklich nutzt, unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Andere Cookies setzen wir nicht.",
                 ],
             },
@@ -60,7 +60,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 heading: "7. Demo-Zugang",
                 blocks: [
                     "Wenn du den Demo-Zugang startest, legen wir ein vorübergehendes Konto mit einem zufälligen Namen an, ohne Angaben zu deiner Person. Aus der Zeitzone deines Browsers wählen wir eine nahe Großstadt für das Wetter. Musik kommt aus einer festen Demo-Liste, ohne Last.fm.",
-                    "Das Konto und alle Inhalte, die du darin anlegst, werden nach 24 Stunden automatisch gelöscht. Pro IP-Adresse sind nur wenige Starts je Stunde möglich (Zähler wie unter 4). Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO.",
+                    "Das Konto und alle Inhalte, die du darin anlegst, werden nach 24 Stunden automatisch gelöscht. Pro IP-Adresse sind nur wenige Starts je Stunde und je Tag möglich (Zähler wie unter 4). Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO.",
                 ],
             },
             {
@@ -94,7 +94,13 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 ],
             },
             {
-                heading: "13. Deine Rechte",
+                heading: "13. Kontakt per E-Mail",
+                blocks: [
+                    "Wenn du uns eine E-Mail schreibst, verarbeiten wir deine E-Mail-Adresse und den Inhalt deiner Nachricht, um deine Anfrage zu beantworten. Die E-Mail liegt dafür im Postfach bei unserem E-Mail-Anbieter mailbox.org (Heinlein Hosting GmbH, Schwedter Straße 8/9A, 10119 Berlin), mit dem ein Vertrag zur Auftragsverarbeitung besteht. Wir löschen sie, wenn deine Anfrage erledigt ist und keine gesetzliche Aufbewahrungspflicht entgegensteht. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO, wenn es um dein Konto geht, sonst Art. 6 Abs. 1 lit. f DSGVO.",
+                ],
+            },
+            {
+                heading: "14. Deine Rechte",
                 blocks: [
                     "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f kannst du aus Gründen deiner besonderen Situation widersprechen (Art. 21). Schreib dafür an die oben genannte E-Mail-Adresse.",
                     "Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem EU-Staat, in dem du wohnst (Art. 77 DSGVO).",
@@ -102,7 +108,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 ],
             },
             {
-                heading: "14. Änderungen",
+                heading: "15. Änderungen",
                 blocks: [
                     "Wir passen diese Erklärung an, wenn sich der Dienst ändert. Es gilt die hier veröffentlichte Fassung.",
                 ],
@@ -135,7 +141,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 heading: "4. Server logs",
                 blocks: [
                     "The server logs technical events to find errors and detect abuse: time, account identifier, the function called and error messages; the IP address only when a connection is refused. Logs are deleted after 14 days.",
-                    "To prevent abuse (such as too many login attempts), the server counts requests per IP address. These counters exist only in memory and expire after one hour at most.",
+                    "To prevent abuse (such as too many login attempts), the server counts requests per IP address. These counters exist only in memory and expire after 24 hours at most.",
                     "Legal basis: Art. 6(1)(f) GDPR.",
                 ],
             },
@@ -151,14 +157,14 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                         "connected devices: name, hardware ID, online status and last contact; Wi-Fi credentials stay on the device",
                         "API keys (only as a hash)",
                     ],
-                    "The legal basis is providing the service you use (Art. 6(1)(b) GDPR). The data is kept until the account is deleted. A deleted account can be restored for 30 days and is then removed permanently with all its content. To have your account deleted, write to the email address above.",
+                    "The legal basis is providing the service you use (Art. 6(1)(b) GDPR). We cannot run an account without a username and password. The data is kept until the account is deleted. A deleted account can be restored for 30 days and is then removed permanently with all its content. To have your account deleted, write to the email address above. If you explicitly request erasure, we remove the account permanently right away instead of waiting 30 days.",
                 ],
             },
             {
                 heading: "6. Cookie and browser storage",
                 blocks: [
                     "After you sign in we set the cookie “auth-token”. It holds your sign-in token, cannot be read by scripts and is valid for 24 hours, 30 days with “Stay logged in”, and in the demo until the demo expires.",
-                    "Your browser's storage (localStorage) keeps your chosen language and theme (light or dark). In the demo, the demo API key is kept in sessionStorage for the lifetime of the tab only. In the mobile app, the sign-in token is kept in the device's protected storage.",
+                    "Your browser's storage (localStorage) keeps your chosen language, theme (light or dark), unfinished drawings (under your account identifier), the mode before idle and whether you have seen the demo introduction. In the demo, the demo API key is kept in sessionStorage for the lifetime of the tab only. In the mobile app, the sign-in token is kept in the device's protected storage.",
                     "This storage is strictly necessary for the service you explicitly use (§ 25(2) no. 2 TDDDG). We set no other cookies.",
                 ],
             },
@@ -166,7 +172,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 heading: "7. Demo access",
                 blocks: [
                     "When you start the demo, we create a temporary account with a random name and no details about you. From your browser's timezone we pick a nearby big city for the weather. Music comes from a fixed demo list, without Last.fm.",
-                    "The account and everything you create in it are deleted automatically after 24 hours. Only a few starts per hour are possible per IP address (counters as in section 4). Legal basis: Art. 6(1)(b) and (f) GDPR.",
+                    "The account and everything you create in it are deleted automatically after 24 hours. Only a few starts per hour and per day are possible per IP address (counters as in section 4). Legal basis: Art. 6(1)(b) and (f) GDPR.",
                 ],
             },
             {
@@ -200,7 +206,13 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 ],
             },
             {
-                heading: "13. Your rights",
+                heading: "13. Contact by email",
+                blocks: [
+                    "If you email us, we process your email address and the content of your message to answer your request. For that, the email is kept in our mailbox at our email provider mailbox.org (Heinlein Hosting GmbH, Schwedter Straße 8/9A, 10119 Berlin, Germany), with whom we have a data processing agreement. We delete it once your request is settled, unless a statutory retention period applies. Legal basis: Art. 6(1)(b) GDPR where it concerns your account, otherwise Art. 6(1)(f) GDPR.",
+                ],
+            },
+            {
+                heading: "14. Your rights",
                 blocks: [
                     "You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). You may object to processing based on Art. 6(1)(f) on grounds relating to your particular situation (Art. 21). To do so, write to the email address above.",
                     "You can also lodge a complaint with a data protection supervisory authority, in particular in the EU country where you live (Art. 77 GDPR).",
@@ -208,7 +220,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 ],
             },
             {
-                heading: "14. Changes",
+                heading: "15. Changes",
                 blocks: ["We update this policy when the service changes. The version published here applies."],
             },
         ],
