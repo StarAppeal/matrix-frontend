@@ -367,5 +367,11 @@
         "description": "Further down you find ready-made curl commands with your demo key."
       }
     }
+  },
+  "legal": {
+    "imprint": "Legal notice",
+    "privacy": "Privacy",
+    "back": "Back",
+    "privacyMore": "More in the privacy policy"
   }
 }

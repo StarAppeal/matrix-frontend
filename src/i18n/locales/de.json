@@ -367,5 +367,11 @@
         "description": "Weiter unten findest du fertige curl-Befehle mit deinem Demo-Schlüssel."
       }
     }
+  },
+  "legal": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "back": "Zurück",
+    "privacyMore": "Mehr dazu im Datenschutz"
   }
 }

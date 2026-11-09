@@ -11,7 +11,10 @@ let mockAuth: {
     error: { field: string; message: string } | null;
 };
 
-jest.mock('expo-router', () => ({ useRouter: () => ({ replace: mockReplace }) }));
+jest.mock('expo-router', () => ({
+    useRouter: () => ({ replace: mockReplace }),
+    Link: ({ children }: { children: React.ReactNode }) => children,
+}));
 jest.mock('@/src/stores/authStore', () => ({ useAuth: (selector: (s: unknown) => unknown) => selector(mockAuth) }));
 jest.mock('@/src/components/PixelWordmark', () => () => null);
 jest.mock('@/src/components/themed/ThemedBackground', () => ({ children }: { children: React.ReactNode }) => children);
@@ -95,6 +98,14 @@ describe('LoginScreen', () => {
         await first;
         await fireEvent.press(screen.getByText('Sign in'));
         expect(mockAuth.login).toHaveBeenCalledTimes(2);
+    });
+
+    it('links the legal pages, and the privacy policy from the guest notice', async () => {
+        process.env.EXPO_PUBLIC_GUEST_ACCESS = 'true';
+        await render(<LoginScreen />);
+        expect(screen.getByText('Legal notice')).toBeTruthy();
+        expect(screen.getByText('Privacy')).toBeTruthy();
+        expect(screen.getByText('More in the privacy policy')).toBeTruthy();
     });
 
     it('redirects once authenticated', async () => {

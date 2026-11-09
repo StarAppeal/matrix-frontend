@@ -16,6 +16,7 @@ import ThemedCheckbox from "@/src/components/themed/ThemedCheckbox";
 import Banner from "@/src/components/Banner";
 import {useShallow} from "zustand/react/shallow";
 import {isGuestAccessEnabled} from "@/src/utils/guestSession";
+import LegalLinks, {PrivacyLink} from "@/src/components/LegalLinks";
 
 export default function LoginScreen() {
     const {isAuthenticated, login, loginAsGuest, error} = useAuth(useShallow((s) => ({
@@ -133,7 +134,7 @@ export default function LoginScreen() {
                             className="w-full"
                         />
                         <Text className="text-xs text-center text-muted dark:text-muted-dark">
-                            {t('guest.privacy')}
+                            {t('guest.privacy')} <PrivacyLink>{t('legal.privacyMore')}</PrivacyLink>
                         </Text>
                     </View>
                 ) : null}
@@ -145,6 +146,10 @@ export default function LoginScreen() {
                         label={isDark ? t('settings.appearance.lightMode') : t('settings.appearance.darkMode')}
                         onPress={toggleTheme}
                     />
+                </View>
+
+                <View className="mt-6">
+                    <LegalLinks />
                 </View>
             </View>
         </ThemedBackground>

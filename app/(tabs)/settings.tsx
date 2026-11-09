@@ -18,6 +18,7 @@ import {useShallow} from "zustand/react/shallow";
 import { useThemeStore } from "@/src/stores/themeStore";
 import { apiErrorMessage } from '@/src/i18n/apiError';
 import { isGuestUser } from "@/src/model/User";
+import LegalLinks from "@/src/components/LegalLinks";
 
 export default function SettingsScreen() {
     const { authenticatedUser, logout, refreshUser } = useAuth(useShallow((s) => ({
@@ -205,6 +206,9 @@ export default function SettingsScreen() {
                         });
                     }}
                 />
+                <View className="mt-4">
+                    <LegalLinks />
+                </View>
             </View>
 
             <CustomModal
