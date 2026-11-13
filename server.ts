@@ -19,9 +19,15 @@ app.disable('x-powered-by');
 // The app holds a cookie session, so it must not be framed by other sites
 app.use((req: any, res: any, next: any) => {
     res.setHeader('X-Frame-Options', 'DENY');
-    res.setHeader('Content-Security-Policy', "frame-ancestors 'none'");
+    res.setHeader(
+        'Content-Security-Policy',
+        "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+    );
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    // Browsers ignore it over plain HTTP, so it is harmless in local development
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
     next();
 });
 
