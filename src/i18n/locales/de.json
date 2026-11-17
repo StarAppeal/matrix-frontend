@@ -28,7 +28,7 @@
     "music": "Musik",
     "clock": "Uhr",
     "game_of_life": "Game of Life",
-    "tamagotchi": "Tamagotchi",
+    "tamagotchi": "Haustier",
     "pixel": "Zeichnen",
     "descriptions": {
       "text": "Laufschrift in eigener Farbe",
@@ -36,7 +36,7 @@
       "music": "Was gerade auf Last.fm läuft",
       "clock": "Uhrzeit mit aktuellem Wetter",
       "game_of_life": "Conways Zellautomat",
-      "tamagotchi": "Virtuelles Haustier",
+      "tamagotchi": "Füttern, spielen, schlafen legen",
       "pixel": "Pixel für Pixel zeichnen"
     },
     "dashboard": {
@@ -107,7 +107,7 @@
       "cellColor": "Farbe der Zellen"
     },
     "tamagotchiScreen": {
-      "title": "Tamagotchi",
+      "title": "Haustier",
       "subtitle": "Dein virtuelles Haustier",
       "hunger": "Hunger",
       "happiness": "Glück",
@@ -118,7 +118,7 @@
       "clean": "Putzen",
       "wakeUp": "Aufwecken",
       "sleep": "Schlafen",
-      "dead": "Dein Tamagotchi ist gestorben.",
+      "dead": "Dein Haustier ist gestorben.",
       "revive": "Wiederbeleben"
     },
     "pixelScreen": {
@@ -367,5 +367,11 @@
         "description": "Weiter unten findest du fertige curl-Befehle mit deinem Demo-Schlüssel."
       }
     }
+  },
+  "legal": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "back": "Zurück",
+    "privacyMore": "Mehr dazu im Datenschutz"
   }
 }

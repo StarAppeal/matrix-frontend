@@ -28,7 +28,7 @@
     "music": "Music",
     "clock": "Clock",
     "game_of_life": "Game of Life",
-    "tamagotchi": "Tamagotchi",
+    "tamagotchi": "Pet",
     "pixel": "Drawing",
     "descriptions": {
       "text": "Scrolling text in any color",
@@ -36,7 +36,7 @@
       "music": "What's playing on Last.fm",
       "clock": "Time with current weather",
       "game_of_life": "Conway's cellular automaton",
-      "tamagotchi": "Virtual pet",
+      "tamagotchi": "Feed it, play, put it to bed",
       "pixel": "Draw pixel by pixel"
     },
     "dashboard": {
@@ -107,7 +107,7 @@
       "cellColor": "Cell color"
     },
     "tamagotchiScreen": {
-      "title": "Tamagotchi",
+      "title": "Pet",
       "subtitle": "Your virtual pet",
       "hunger": "Hunger",
       "happiness": "Happiness",
@@ -118,7 +118,7 @@
       "clean": "Clean",
       "wakeUp": "Wake up",
       "sleep": "Sleep",
-      "dead": "Your Tamagotchi has died.",
+      "dead": "Your pet has died.",
       "revive": "Revive"
     },
     "pixelScreen": {
@@ -367,5 +367,11 @@
         "description": "Further down you find ready-made curl commands with your demo key."
       }
     }
+  },
+  "legal": {
+    "imprint": "Legal notice",
+    "privacy": "Privacy",
+    "back": "Back",
+    "privacyMore": "More in the privacy policy"
   }
 }
