@@ -1,49 +1,17 @@
-import React, { useState } from "react";
-import { Platform, Text, View } from "react-native";
+import React from "react";
+import { Text } from "react-native";
 import { useTranslation } from "react-i18next";
 import Card from "@/src/components/Card";
-import IconButton from "@/src/components/IconButton";
+import CodeBlock from "@/src/components/CodeBlock";
 import { apiBaseUrl } from "@/src/utils/apiBaseUrl";
 
-export function guestCurlExamples(baseUrl: string, apiKey: string, sampleText: string) {
+export function curlExamples(baseUrl: string, apiKey: string, sampleText: string) {
     const auth = `-H "Authorization: Bearer ${apiKey}"`;
     return {
         text: `curl -X POST ${baseUrl}/v1/display/text \\\n  ${auth} \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify({ text: sampleText, color: "#ff8800" })}'`,
         image: `curl -X POST "${baseUrl}/v1/display/image?fit=cover" \\\n  ${auth} \\\n  -H "Content-Type: image/png" \\\n  --data-binary @image.png`,
+        pixels: `python3 -c "import sys; sys.stdout.buffer.write(bytes([245, 165, 36]) * 4096)" |\n  curl -X POST ${baseUrl}/v1/display/pixels \\\n  ${auth} \\\n  -H "Content-Type: application/octet-stream" \\\n  --data-binary @-`,
     };
-}
-
-function CodeBlock({ code, copyLabel }: { code: string; copyLabel: string }) {
-    const [copied, setCopied] = useState(false);
-    const canCopy = Platform.OS === "web" && typeof navigator !== "undefined" && !!navigator.clipboard;
-
-    const copy = async () => {
-        try {
-            await navigator.clipboard.writeText(code);
-            setCopied(true);
-        } catch {
-            // Clipboard can be blocked; the text stays selectable
-        }
-    };
-
-    return (
-        <View className="flex-row items-start gap-2">
-            <Text
-                selectable
-                className="flex-1 font-mono text-xs p-3 rounded-lg bg-surfaceVariant dark:bg-surfaceVariant-dark text-onSurface dark:text-onSurface-dark"
-            >
-                {code}
-            </Text>
-            {canCopy ? (
-                <IconButton
-                    icon={copied ? "check" : "copy"}
-                    label={copyLabel}
-                    onPress={copy}
-                    tone={copied ? "accent" : "default"}
-                />
-            ) : null}
-        </View>
-    );
 }
 
 export default function GuestApiCard({ apiKey }: { apiKey: string | null }) {
@@ -53,7 +21,7 @@ export default function GuestApiCard({ apiKey }: { apiKey: string | null }) {
         return <Card title={t("guest.api.title")} description={t("guest.api.keyLost")} />;
     }
 
-    const examples = guestCurlExamples(apiBaseUrl(), apiKey, t("guest.api.sampleText"));
+    const examples = curlExamples(apiBaseUrl(), apiKey, t("guest.api.sampleText"));
 
     return (
         <Card title={t("guest.api.title")} description={t("guest.api.description")}>

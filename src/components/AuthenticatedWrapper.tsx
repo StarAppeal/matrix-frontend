@@ -2,7 +2,8 @@ import React, { useEffect } from "react";
 import {useAuth} from "@/src/stores/authStore";
 import {useThemeStore} from "@/src/stores/themeStore";
 import * as SplashScreen from 'expo-splash-screen';
-import { Redirect } from "expo-router";
+import { Redirect, usePathname } from "expo-router";
+import { Platform } from "react-native";
 import SplashScreenComponent from "@/src/components/SplashScreenComponent";
 import {useShallow} from "zustand/react/shallow";
 
@@ -14,6 +15,7 @@ const AuthenticatedWrapper: React.FC<{ children: React.ReactNode }> = ({children
         isHydrated: s.isHydrated,
     })));
     const themeHydrated = useThemeStore((s) => s.isHydrated);
+    const pathname = usePathname();
 
     useEffect(() => {
         if (authHydrated && themeHydrated && !loading) {
@@ -26,7 +28,8 @@ const AuthenticatedWrapper: React.FC<{ children: React.ReactNode }> = ({children
     }
 
     if (!isAuthenticated || !authenticatedUser) {
-        return <Redirect href="/login" />;
+        // Visitors of the start page get the landing page; deep links and the native app go to the login
+        return <Redirect href={Platform.OS === "web" && pathname === "/" ? "/welcome" : "/login"} />;
     }
 
     return <>{children}</>;

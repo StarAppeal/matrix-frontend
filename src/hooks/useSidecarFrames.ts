@@ -35,7 +35,7 @@ export class FrameSource {
     }
 }
 
-function usePageVisible() {
+export function usePageVisible() {
     const [visible, setVisible] = useState(
         Platform.OS !== "web" || typeof document === "undefined" || document.visibilityState === "visible"
     );

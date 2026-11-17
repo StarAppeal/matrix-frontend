@@ -373,5 +373,75 @@
     "privacy": "Privacy",
     "back": "Back",
     "privacyMore": "More in the privacy policy"
+  },
+  "landing": {
+    "pageTitle": "LED Matrix – a 64 × 64 LED display you program yourself",
+    "metaDescription": "A 64 × 64 LED matrix with an app and an open HTTP API for pixels, images and text. Try it in the browser without hardware.",
+    "title": "64 × 64 pixels you program yourself",
+    "problem": "With most smart displays, the maker decides what runs on them: your own content gets on them only through their app store, or not at all.",
+    "solution": "You control this matrix from the app or through an open HTTP API, with pixels, images or text. A virtual matrix in the browser shows exactly what the real one shows.",
+    "tryNote": "Try it without hardware.",
+    "openApp": "Open app",
+    "developers": "For developers",
+    "demoLabel": "Recorded preview of the matrix: clock, text, music, pet and Game of Life",
+    "features": {
+      "setup": {
+        "title": "Set up by QR code",
+        "text": "Plug it in, scan the code, pick your Wi-Fi. The matrix pairs with your account using a short code, without a cable to your computer."
+      },
+      "modes": {
+        "title": "Modes",
+        "text": "Clock with weather, music from Last.fm, scrolling text, images, drawing, Game of Life and a pet that needs looking after."
+      },
+      "api": {
+        "title": "Developer API",
+        "text": "Send text, images or single pixels over HTTP, with API keys, an OpenAPI spec and curl examples."
+      },
+      "virtual": {
+        "title": "Virtual matrix",
+        "text": "Runs in the browser just like the real one: for trying things out without hardware, or as a second display on a tablet."
+      }
+    },
+    "interest": {
+      "title": "Not for sale yet",
+      "text": "The matrix can't be bought yet. If you are interested, send us a non-binding email. It shows us whether a small batch is worth it.",
+      "button": "Register interest",
+      "subject": "Interest in the LED Matrix"
+    }
+  },
+  "developers": {
+    "pageTitle": "Developer API – LED Matrix",
+    "title": "Developer API",
+    "subtitle": "Control the matrix over HTTP",
+    "intro": "Send text, images or single pixels to your matrix from scripts, home automation or anything else that speaks HTTP. Without hardware, the virtual matrix in the app shows the result.",
+    "sampleText": "Hello from curl",
+    "start": {
+      "title": "Getting started",
+      "account": {
+        "title": "Sign in",
+        "text": "Accounts are created by invitation for now. The demo access, when it is open, comes with a virtual matrix and its own API key."
+      },
+      "key": {
+        "title": "Create an API key",
+        "text": "In the settings under \"Developer API\". The key is shown only once."
+      },
+      "request": {
+        "title": "Send requests",
+        "text": "Send the key as \"Authorization: Bearer lmx_...\" with every request."
+      }
+    },
+    "examples": {
+      "title": "Examples",
+      "description": "Replace lmx_... with your key.",
+      "text": "Show text:",
+      "image": "Show an image:",
+      "pixels": "Fill all 4096 pixels with one color:"
+    },
+    "reference": {
+      "title": "Reference",
+      "text": "The OpenAPI spec describes every endpoint, field and error. Load it into Swagger Editor, Postman or a client generator.",
+      "limits": "Limits: 60 requests per minute per key, about one frame per second. Every response carries RateLimit headers.",
+      "spec": "Open OpenAPI spec"
+    }
   }
 }
