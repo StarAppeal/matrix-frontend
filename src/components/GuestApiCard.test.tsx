@@ -1,12 +1,12 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react-native';
-import GuestApiCard, { guestCurlExamples } from '@/src/components/GuestApiCard';
+import GuestApiCard, { curlExamples } from '@/src/components/GuestApiCard';
 import { hoursLeft } from '@/src/utils/guestSession';
 import '@/src/i18n';
 
 describe('GuestApiCard', () => {
     it('builds ready-to-run curl commands with the demo key', () => {
-        const examples = guestCurlExamples('https://matrix.example/api', 'lmx_demo', 'Hi!');
+        const examples = curlExamples('https://matrix.example/api', 'lmx_demo', 'Hi!');
 
         expect(examples.text).toContain('curl -X POST https://matrix.example/api/v1/display/text');
         expect(examples.text).toContain('-H "Authorization: Bearer lmx_demo"');
