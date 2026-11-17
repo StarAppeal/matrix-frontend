@@ -1,5 +1,8 @@
 import {expect, test} from "@playwright/test";
 import {json, mockBackend, user} from "./helpers";
+import {hasOperatorPlaceholders} from "../src/legal/operator";
+
+test.skip(hasOperatorPlaceholders(), "The guest button stays hidden until the imprint has a real address");
 
 const guest = {
     ...user,

@@ -1,10 +1,12 @@
 import { Platform } from "react-native";
 import { storage } from "@/src/utils/secureStorage";
+import { hasOperatorPlaceholders } from "@/src/legal/operator";
 
 export const GUEST_API_KEY = "guestApiKey";
 export const GUEST_TOUR_DONE_KEY = "guestTourDone";
 
-export const isGuestAccessEnabled = () => process.env.EXPO_PUBLIC_GUEST_ACCESS === "true";
+// The demo is public, so it stays off until the imprint names a real operator and address
+export const isGuestAccessEnabled = () => process.env.EXPO_PUBLIC_GUEST_ACCESS === "true" && !hasOperatorPlaceholders();
 
 // Web keeps the demo key per tab (sessionStorage); native uses SecureStore
 const hasSessionStorage = () => Platform.OS === "web" && typeof sessionStorage !== "undefined";
