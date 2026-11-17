@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
 import { restService } from "@/src/services/RestService";
+import { canInflateRaw, inflateRaw } from "@/src/utils/inflateFrame";
 
 const PREVIEW_WS_URL = process.env.EXPO_PUBLIC_PREVIEW_WS_URL!;
 const RECONNECT_BASE_DELAY_MS = 1000;
@@ -87,6 +88,8 @@ export function useSidecarFrames({ device, enabled }: Options) {
         let rejected = false;
         let authRejections = 0;
         const raw = Platform.OS === "web";
+        // About 30x less data per frame, which is what limits how many viewers the server can feed
+        const deflate = raw && canInflateRaw();
 
         const onFrame = (frame: MatrixFrame) => {
             source.push(frame);
@@ -129,13 +132,25 @@ export function useSidecarFrames({ device, enabled }: Options) {
                         type: "AUTH",
                         token,
                         ...(device ? { device } : {}),
-                        ...(raw ? { format: "raw" } : {}),
+                        ...(raw ? { format: deflate ? "deflate" : "raw" } : {}),
                     }));
                 };
 
+                // Inflating is async, chaining keeps the frames in order
+                let decoding = Promise.resolve();
                 ws.onmessage = (event) => {
                     if (event.data instanceof ArrayBuffer) {
-                        onFrame(new Uint8Array(event.data));
+                        if (!deflate) {
+                            onFrame(new Uint8Array(event.data));
+                            return;
+                        }
+                        const data = event.data;
+                        decoding = decoding
+                            .then(() => inflateRaw(data))
+                            .then((frame) => {
+                                if (isMounted) onFrame(frame);
+                            })
+                            .catch((e) => console.error("Sidecar frame inflate error:", e));
                         return;
                     }
                     try {
