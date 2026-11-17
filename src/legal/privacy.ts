@@ -21,14 +21,14 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
             {
                 heading: "3. Hosting und Cloudflare",
                 blocks: [
-                    "Die Anwendung läuft auf einem eigenen Server des Verantwortlichen in Deutschland. Alle Anfragen erreichen ihn über Cloudflare (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA), das die Verbindung weiterleitet und vor Angriffen schützt. Dabei verarbeitet Cloudflare deine IP-Adresse, die aufgerufene Adresse, den Zeitpunkt und Angaben deines Browsers.",
-                    "Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und erreichbaren Dienst (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert (Angemessenheitsbeschluss, Art. 45 DSGVO).",
+                    "Die Anwendung läuft auf einem eigenen Server des Verantwortlichen in Deutschland. Alle Anfragen erreichen ihn über Cloudflare (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA), das die Verbindung weiterleitet und vor Angriffen schützt. Cloudflare entschlüsselt dafür die Verbindung und verarbeitet deine IP-Adresse, die aufgerufene Adresse, den Zeitpunkt, Angaben deines Browsers und die übertragenen Inhalte.",
+                    "Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und erreichbaren Dienst (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert (Angemessenheitsbeschluss, Art. 45 DSGVO); ergänzend gelten Standardvertragsklauseln (Art. 46 DSGVO).",
                 ],
             },
             {
                 heading: "4. Server-Protokolle",
                 blocks: [
-                    "Der Server protokolliert technische Ereignisse, um Fehler zu finden und Missbrauch zu erkennen: Zeitpunkt, Kontokennung, aufgerufene Funktion und Fehlermeldungen; die IP-Adresse nur, wenn eine Verbindung abgelehnt wird. Die Protokolle werden nach 14 Tagen gelöscht.",
+                    "Der Server protokolliert technische Ereignisse, um Fehler zu finden und Missbrauch zu erkennen: Zeitpunkt, Kontokennung und Benutzername, aufgerufene Funktion und Fehlermeldungen. Einzelne Einträge enthalten weitere Angaben zum Vorgang: die Koordinaten deines Standorts (Wetter), die Adresse eines geladenen Covers (Musik), den Speicherpfad eines hochgeladenen Bildes oder die Kennung eines API-Schlüssels. Die IP-Adresse steht nur im Protokoll, wenn eine Verbindung abgelehnt wird. Die Protokolle werden nach 14 Tagen gelöscht.",
                     "Zum Schutz vor Missbrauch (etwa zu vielen Anmeldeversuchen) zählt der Server Anfragen je IP-Adresse. Diese Zähler liegen nur im Arbeitsspeicher und verfallen nach höchstens 24 Stunden.",
                     "Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.",
                 ],
@@ -42,8 +42,8 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                         "Zeitzone und Standort (Ortsname und Koordinaten, für Uhrzeit und Wetter)",
                         "optional deinen Last.fm-Benutzernamen",
                         "Einstellungen und Inhalte der Matrix: Modus, Texte, Zeichnungen, Farben, Werte des Haustiers",
-                        "verbundene Geräte: Name, Hardware-Kennung, Online-Status und letzter Kontakt; WLAN-Zugangsdaten bleiben auf dem Gerät",
-                        "API-Schlüssel (nur als Hash)",
+                        "verbundene Geräte: Name, Hardware-Kennung, Firmware-Version, Zeitpunkt der Kopplung, Online-Status und letzter Kontakt; WLAN-Zugangsdaten bleiben auf dem Gerät",
+                        "API-Schlüssel (nur als Hash), dazu Name, Anfang des Schlüssels und Zeitpunkt der letzten Nutzung",
                     ],
                     "Rechtsgrundlage ist die Bereitstellung des Dienstes, den du nutzt (Art. 6 Abs. 1 lit. b DSGVO). Ohne Benutzername und Passwort können wir kein Konto führen. Die Daten bleiben gespeichert, bis das Konto gelöscht wird. Ein gelöschtes Konto kann 30 Tage lang wiederhergestellt werden und wird danach mit allen Inhalten endgültig entfernt. Um dein Konto löschen zu lassen, schreib an die oben genannte E-Mail-Adresse. Verlangst du ausdrücklich die Löschung, entfernen wir das Konto sofort endgültig, ohne die 30 Tage abzuwarten.",
                 ],
@@ -102,13 +102,19 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
             {
                 heading: "14. Deine Rechte",
                 blocks: [
-                    "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f kannst du aus Gründen deiner besonderen Situation widersprechen (Art. 21). Schreib dafür an die oben genannte E-Mail-Adresse.",
+                    "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Schreib dafür an die oben genannte E-Mail-Adresse.",
                     "Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem EU-Staat, in dem du wohnst (Art. 77 DSGVO).",
                     "Eine automatisierte Entscheidungsfindung oder ein Profiling findet nicht statt.",
                 ],
             },
             {
-                heading: "15. Änderungen",
+                heading: "15. Widerspruchsrecht",
+                blocks: [
+                    "Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten (Abschnitte 3, 4, 7, 12 und 13), kannst du dieser Verarbeitung jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben (Art. 21 DSGVO). Schreib dafür an die oben genannte E-Mail-Adresse.",
+                ],
+            },
+            {
+                heading: "16. Änderungen",
                 blocks: [
                     "Wir passen diese Erklärung an, wenn sich der Dienst ändert. Es gilt die hier veröffentlichte Fassung.",
                 ],
@@ -133,14 +139,14 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
             {
                 heading: "3. Hosting and Cloudflare",
                 blocks: [
-                    "The application runs on the controller's own server in Germany. All requests reach it through Cloudflare (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA), which forwards the connection and protects against attacks. In doing so, Cloudflare processes your IP address, the requested address, the time and details about your browser.",
-                    "The legal basis is our legitimate interest in a secure and available service (Art. 6(1)(f) GDPR). Cloudflare is certified under the EU-US Data Privacy Framework (adequacy decision, Art. 45 GDPR).",
+                    "The application runs on the controller's own server in Germany. All requests reach it through Cloudflare (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA), which forwards the connection and protects against attacks. To do so, Cloudflare decrypts the connection and processes your IP address, the requested address, the time, details about your browser and the transmitted content.",
+                    "The legal basis is our legitimate interest in a secure and available service (Art. 6(1)(f) GDPR). Cloudflare is certified under the EU-US Data Privacy Framework (adequacy decision, Art. 45 GDPR); standard contractual clauses apply in addition (Art. 46 GDPR).",
                 ],
             },
             {
                 heading: "4. Server logs",
                 blocks: [
-                    "The server logs technical events to find errors and detect abuse: time, account identifier, the function called and error messages; the IP address only when a connection is refused. Logs are deleted after 14 days.",
+                    "The server logs technical events to find errors and detect abuse: time, account identifier and username, the function called and error messages. Some entries hold further details about the event: the coordinates of your location (weather), the address of a loaded cover (music), the storage path of an uploaded image or the identifier of an API key. The IP address is logged only when a connection is refused. Logs are deleted after 14 days.",
                     "To prevent abuse (such as too many login attempts), the server counts requests per IP address. These counters exist only in memory and expire after 24 hours at most.",
                     "Legal basis: Art. 6(1)(f) GDPR.",
                 ],
@@ -154,8 +160,8 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                         "timezone and location (place name and coordinates, for time and weather)",
                         "optionally your Last.fm username",
                         "matrix settings and content: mode, texts, drawings, colors, pet stats",
-                        "connected devices: name, hardware ID, online status and last contact; Wi-Fi credentials stay on the device",
-                        "API keys (only as a hash)",
+                        "connected devices: name, hardware ID, firmware version, time of pairing, online status and last contact; Wi-Fi credentials stay on the device",
+                        "API keys (only as a hash), plus their name, the start of the key and the time of last use",
                     ],
                     "The legal basis is providing the service you use (Art. 6(1)(b) GDPR). We cannot run an account without a username and password. The data is kept until the account is deleted. A deleted account can be restored for 30 days and is then removed permanently with all its content. To have your account deleted, write to the email address above. If you explicitly request erasure, we remove the account permanently right away instead of waiting 30 days.",
                 ],
@@ -214,13 +220,19 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
             {
                 heading: "14. Your rights",
                 blocks: [
-                    "You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). You may object to processing based on Art. 6(1)(f) on grounds relating to your particular situation (Art. 21). To do so, write to the email address above.",
+                    "You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). To do so, write to the email address above.",
                     "You can also lodge a complaint with a data protection supervisory authority, in particular in the EU country where you live (Art. 77 GDPR).",
                     "There is no automated decision-making or profiling.",
                 ],
             },
             {
-                heading: "15. Changes",
+                heading: "15. Right to object",
+                blocks: [
+                    "Where we process data on the basis of Art. 6(1)(f) GDPR (sections 3, 4, 7, 12 and 13), you may object to that processing at any time on grounds relating to your particular situation (Art. 21 GDPR). To do so, write to the email address above.",
+                ],
+            },
+            {
+                heading: "16. Changes",
                 blocks: ["We update this policy when the service changes. The version published here applies."],
             },
         ],
