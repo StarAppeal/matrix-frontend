@@ -1,0 +1,177 @@
+import React, { useState } from "react";
+import { Text, View, useWindowDimensions } from "react-native";
+import { Feather } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import Head from "expo-router/head";
+import { useTranslation } from "react-i18next";
+import { useShallow } from "zustand/react/shallow";
+import Screen from "@/src/components/Screen";
+import Card from "@/src/components/Card";
+import Banner from "@/src/components/Banner";
+import IconButton from "@/src/components/IconButton";
+import LanguageSwitcher from "@/src/components/LanguageSwitcher";
+import LegalLinks, { PrivacyLink } from "@/src/components/LegalLinks";
+import PixelWordmark from "@/src/components/PixelWordmark";
+import ThemedButton from "@/src/components/themed/ThemedButton";
+import DemoMatrix from "@/src/components/landing/DemoMatrix";
+import { useAuth, useAuthStore } from "@/src/stores/authStore";
+import { useThemeStore } from "@/src/stores/themeStore";
+import { useColors } from "@/src/hooks/useColors";
+import { isGuestAccessEnabled } from "@/src/utils/guestSession";
+import { openMailto } from "@/src/utils/openUrl";
+
+export const INTEREST_EMAIL = "interest@starappeal.tech";
+
+const FEATURES = [
+    { key: "setup", icon: "wifi" },
+    { key: "modes", icon: "grid" },
+    { key: "api", icon: "code" },
+    { key: "virtual", icon: "monitor" },
+] as const;
+
+function Feature({ icon, title, text }: { icon: keyof typeof Feather.glyphMap; title: string; text: string }) {
+    const { colors } = useColors();
+    return (
+        <Card className="flex-1 min-w-[220px]">
+            <View className="w-10 h-10 rounded-lg bg-surfaceVariant dark:bg-surfaceVariant-dark items-center justify-center">
+                <Feather name={icon} size={20} color={colors.onSurface} />
+            </View>
+            <View className="gap-1">
+                <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark">{title}</Text>
+                <Text className="text-sm leading-6 text-muted dark:text-muted-dark">{text}</Text>
+            </View>
+        </Card>
+    );
+}
+
+function Header() {
+    const { t } = useTranslation();
+    const isDark = useThemeStore((s) => s.isDark);
+    const toggleTheme = useThemeStore((s) => s.toggleTheme);
+
+    return (
+        <View className="flex-row items-center justify-between gap-4">
+            <PixelWordmark pixel={3} accessibilityLabel={t("login.title")} />
+            <View className="flex-row items-center gap-2">
+                <LanguageSwitcher />
+                <IconButton
+                    icon={isDark ? "sun" : "moon"}
+                    label={isDark ? t("settings.appearance.lightMode") : t("settings.appearance.darkMode")}
+                    onPress={toggleTheme}
+                />
+            </View>
+        </View>
+    );
+}
+
+export default function LandingScreen() {
+    const { t } = useTranslation();
+    const router = useRouter();
+    const { isAuthenticated, loginAsGuest, error } = useAuth(
+        useShallow((s) => ({ isAuthenticated: s.isAuthenticated, loginAsGuest: s.loginAsGuest, error: s.error }))
+    );
+    const [startingGuest, setStartingGuest] = useState(false);
+    const [guestFailed, setGuestFailed] = useState(false);
+    const guestAccess = isGuestAccessEnabled() && !isAuthenticated;
+    const matrixSize = useWindowDimensions().width < 400 ? "w-64 h-64" : "w-72 h-72 md:w-96 md:h-96";
+
+    const startGuest = async () => {
+        if (startingGuest) return;
+        setStartingGuest(true);
+        setGuestFailed(false);
+        try {
+            await loginAsGuest();
+            if (useAuthStore.getState().isAuthenticated) {
+                router.replace("/");
+            } else {
+                setGuestFailed(true);
+            }
+        } finally {
+            setStartingGuest(false);
+        }
+    };
+
+    const mailInterest = () =>
+        openMailto(`mailto:${INTEREST_EMAIL}?subject=${encodeURIComponent(t("landing.interest.subject"))}`);
+
+    return (
+        <Screen width="wide">
+            <Head>
+                <title>{t("landing.pageTitle")}</title>
+                <meta name="description" content={t("landing.metaDescription")} />
+            </Head>
+
+            <View className="gap-12">
+                <Header />
+
+                <View className="flex-col md:flex-row items-center gap-10">
+                    <View className="flex-1 w-full gap-4">
+                        <Text accessibilityRole="header" className="text-2xl font-display text-onSurface dark:text-onSurface-dark">
+                            {t("landing.title")}
+                        </Text>
+                        <Text className="text-sm leading-6 text-muted dark:text-muted-dark">{t("landing.problem")}</Text>
+                        <Text className="text-sm leading-6 text-onSurface dark:text-onSurface-dark">{t("landing.solution")}</Text>
+
+                        <View className="flex-row flex-wrap gap-x-3">
+                            {guestAccess ? (
+                                <ThemedButton
+                                    mode="contained"
+                                    icon="play-circle-outline"
+                                    title={t("guest.tryLive")}
+                                    onPress={startGuest}
+                                    loading={startingGuest}
+                                    disabled={startingGuest}
+                                />
+                            ) : null}
+                            <ThemedButton
+                                mode={guestAccess ? "outlined" : "contained"}
+                                title={isAuthenticated ? t("landing.openApp") : t("login.submit")}
+                                onPress={() => router.push(isAuthenticated ? "/" : "/login")}
+                            />
+                            <ThemedButton
+                                mode="outlined"
+                                icon="code-tags"
+                                title={t("landing.developers")}
+                                onPress={() => router.push("/developers")}
+                            />
+                        </View>
+
+                        {guestFailed && error ? <Banner message={error.message || t("login.failed")} /> : null}
+
+                        {guestAccess ? (
+                            <Text className="text-xs text-muted dark:text-muted-dark">
+                                {t("landing.tryNote")} {t("guest.privacy")} <PrivacyLink>{t("legal.privacyMore")}</PrivacyLink>
+                            </Text>
+                        ) : null}
+                    </View>
+
+                    <DemoMatrix className={matrixSize} />
+                </View>
+
+                <View className="flex-row flex-wrap gap-4">
+                    {FEATURES.map(({ key, icon }) => (
+                        <Feature
+                            key={key}
+                            icon={icon}
+                            title={t(`landing.features.${key}.title`)}
+                            text={t(`landing.features.${key}.text`)}
+                        />
+                    ))}
+                </View>
+
+                <Card title={t("landing.interest.title")} description={t("landing.interest.text")}>
+                    <View className="self-start">
+                        <ThemedButton
+                            mode="outlined"
+                            icon="email-outline"
+                            title={t("landing.interest.button")}
+                            onPress={mailInterest}
+                        />
+                    </View>
+                </Card>
+
+                <LegalLinks />
+            </View>
+        </Screen>
+    );
+}

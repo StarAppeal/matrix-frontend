@@ -373,5 +373,75 @@
     "privacy": "Datenschutz",
     "back": "Zurück",
     "privacyMore": "Mehr dazu im Datenschutz"
+  },
+  "landing": {
+    "pageTitle": "LED Matrix – ein 64 × 64-LED-Display, das du selbst programmierst",
+    "metaDescription": "Eine LED-Matrix mit 64 × 64 Pixeln, App und offener HTTP-API für Pixel, Bilder und Text. Im Browser ohne Hardware ausprobieren.",
+    "title": "64 × 64 Pixel, die du selbst programmierst",
+    "problem": "Bei den meisten Smart-Displays entscheidet der Hersteller, was darauf läuft: Eigene Inhalte kommen nur über seinen App-Store darauf oder gar nicht.",
+    "solution": "Diese Matrix steuerst du per App oder über eine offene HTTP-API, mit Pixeln, Bildern oder Text. Eine virtuelle Matrix im Browser zeigt genau das, was die echte zeigt.",
+    "tryNote": "Ausprobieren geht ohne Hardware.",
+    "openApp": "Zur App",
+    "developers": "Für Entwickler",
+    "demoLabel": "Aufgezeichnete Vorschau der Matrix: Uhr, Text, Musik, Haustier und Game of Life",
+    "features": {
+      "setup": {
+        "title": "Einrichtung per QR-Code",
+        "text": "Einstecken, Code scannen, WLAN wählen. Die Matrix koppelt sich über einen kurzen Code mit deinem Konto, ohne Kabel am Rechner."
+      },
+      "modes": {
+        "title": "Modi",
+        "text": "Uhr mit Wetter, Musik von Last.fm, Laufschrift, Bilder, Zeichnen, Game of Life und ein Haustier, das versorgt werden will."
+      },
+      "api": {
+        "title": "Entwickler-API",
+        "text": "Text, Bilder oder einzelne Pixel per HTTP, mit API-Schlüsseln, OpenAPI-Spezifikation und curl-Beispielen."
+      },
+      "virtual": {
+        "title": "Virtuelle Matrix",
+        "text": "Läuft im Browser genau wie die echte: zum Ausprobieren ohne Hardware oder als zweites Display auf dem Tablet."
+      }
+    },
+    "interest": {
+      "title": "Noch nicht zu kaufen",
+      "text": "Die Matrix gibt es noch nicht zu kaufen. Wenn du Interesse hast, schreib uns unverbindlich. Daran sehen wir, ob sich eine kleine Serie lohnt.",
+      "button": "Interesse melden",
+      "subject": "Interesse an der LED Matrix"
+    }
+  },
+  "developers": {
+    "pageTitle": "Entwickler-API – LED Matrix",
+    "title": "Entwickler-API",
+    "subtitle": "Die Matrix per HTTP steuern",
+    "intro": "Schick Text, Bilder oder einzelne Pixel an deine Matrix, aus Skripten, der Hausautomation oder allem anderen, das HTTP spricht. Ohne Hardware zeigt die virtuelle Matrix in der App das Ergebnis.",
+    "sampleText": "Hallo aus curl",
+    "start": {
+      "title": "So fängst du an",
+      "account": {
+        "title": "Anmelden",
+        "text": "Konten gibt es vorerst auf Einladung. Der Demo-Zugang bringt, wenn er offen ist, eine virtuelle Matrix und einen eigenen API-Schlüssel mit."
+      },
+      "key": {
+        "title": "API-Schlüssel anlegen",
+        "text": "In den Einstellungen unter „Entwickler-API“. Der Schlüssel wird nur einmal angezeigt."
+      },
+      "request": {
+        "title": "Anfragen senden",
+        "text": "Schick den Schlüssel bei jeder Anfrage als „Authorization: Bearer lmx_...“ mit."
+      }
+    },
+    "examples": {
+      "title": "Beispiele",
+      "description": "Ersetze lmx_... durch deinen Schlüssel.",
+      "text": "Text anzeigen:",
+      "image": "Bild anzeigen:",
+      "pixels": "Alle 4096 Pixel in einer Farbe füllen:"
+    },
+    "reference": {
+      "title": "Referenz",
+      "text": "Die OpenAPI-Spezifikation beschreibt alle Endpunkte, Felder und Fehler. Du kannst sie in Swagger Editor, Postman oder einen Client-Generator laden.",
+      "limits": "Limits: 60 Anfragen pro Minute und Schlüssel, also etwa ein Bild pro Sekunde. Jede Antwort enthält RateLimit-Header.",
+      "spec": "OpenAPI-Spezifikation öffnen"
+    }
   }
 }

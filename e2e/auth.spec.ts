@@ -4,7 +4,7 @@ import {json, mockBackend} from "./helpers";
 
 test("redirects to login when not authenticated", async ({page}) => {
     await mockBackend(page, {loggedIn: false});
-    await page.goto("/");
+    await page.goto("/settings");
     await expect(page).toHaveURL(/\/login/);
 });
 
