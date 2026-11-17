@@ -6,3 +6,5 @@ export const OPERATOR = {
 } as const;
 
 export const operatorAddress = () => [OPERATOR.name, ...OPERATOR.addressLines];
+
+export const hasOperatorPlaceholders = () => operatorAddress().some((line) => /\[[^\]]*\]/.test(line));

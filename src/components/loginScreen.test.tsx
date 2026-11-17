@@ -18,6 +18,11 @@ jest.mock('expo-router', () => ({
 jest.mock('@/src/stores/authStore', () => ({ useAuth: (selector: (s: unknown) => unknown) => selector(mockAuth) }));
 jest.mock('@/src/components/PixelWordmark', () => () => null);
 jest.mock('@/src/components/themed/ThemedBackground', () => ({ children }: { children: React.ReactNode }) => children);
+let mockOperatorPlaceholders = false;
+jest.mock('@/src/legal/operator', () => ({
+    ...jest.requireActual('@/src/legal/operator'),
+    hasOperatorPlaceholders: () => mockOperatorPlaceholders,
+}));
 
 const typeCredentials = async (user: string, pass: string) => {
     // Paper does not expose the label to queries; the inputs come in DOM order
@@ -35,10 +40,18 @@ beforeEach(() => {
         error: null,
     };
     delete process.env.EXPO_PUBLIC_GUEST_ACCESS;
+    mockOperatorPlaceholders = false;
 });
 
 describe('LoginScreen', () => {
     it('hides the guest button unless guest access is enabled', async () => {
+        await render(<LoginScreen />);
+        expect(screen.queryByText('Try it live')).toBeNull();
+    });
+
+    it('hides the guest button while the imprint still has placeholders', async () => {
+        process.env.EXPO_PUBLIC_GUEST_ACCESS = 'true';
+        mockOperatorPlaceholders = true;
         await render(<LoginScreen />);
         expect(screen.queryByText('Try it live')).toBeNull();
     });

@@ -30,7 +30,7 @@ describe('LegalPage', () => {
 
     it('renders list blocks item by item', async () => {
         await render(<LegalPage content={PRIVACY} />);
-        expect(screen.getByText('API keys (only as a hash)')).toBeTruthy();
+        expect(screen.getByText('optionally your Last.fm username')).toBeTruthy();
     });
 
     it('goes back when there is history, otherwise to the start page', async () => {
