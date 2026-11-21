@@ -62,6 +62,9 @@ export interface ApiKey {
     createdAt: string;
 }
 
+// Anonymous daily counters on the backend; demo starts are counted there by itself
+export type UsageEvent = 'landing_view' | 'interest_click';
+
 export interface GuestSession {
     token: string;
     expiresAt: string;
@@ -385,6 +388,11 @@ class RestService {
 
     async deleteApiKey(id: string): Promise<ApiResponse<{ removed: boolean }>> {
         return this.request<ApiResponse<{ removed: boolean }>>('DELETE', `/api-keys/${encodeURIComponent(id)}`);
+    }
+
+    // Fire and forget: a lost count must never bother the visitor
+    reportUsage(event: UsageEvent): void {
+        this.request('POST', '/usage', {event}, {'Content-Type': 'application/json'}).catch(() => {});
     }
 
     private async request<T>(method: Method, url: string, data?: any, headers?: any): Promise<T> {
