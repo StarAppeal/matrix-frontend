@@ -155,7 +155,10 @@ export default function HomeScreen() {
         virtualDevice && router.push({ pathname: "/live", params: { device: virtualDevice.id } });
 
     return (
-        <Screen title={t('home.welcome', { name: authenticatedUser?.name ? `, ${authenticatedUser.name}` : '' })}>
+        <Screen
+            title={t('home.welcome', { name: authenticatedUser?.name ? `, ${authenticatedUser.name}` : '' })}
+            pageTitle={t('tabs.home')}
+        >
             {isGuest ? <GuestTour /> : null}
 
             {virtualDevice ? (

@@ -5,6 +5,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import AuthenticatedWrapper from "@/src/components/AuthenticatedWrapper";
 import LiveMatrix from "@/src/components/LiveMatrix";
+import PageTitle from "@/src/components/PageTitle";
 import { useVirtualDevice } from "@/src/hooks/useVirtualDevice";
 
 const CONTROLS_HIDE_MS = 3000;
@@ -74,6 +75,7 @@ function LiveScreen() {
             className="flex-1 bg-black items-center justify-center"
             style={Platform.OS === "web" && !controlsVisible ? ({ cursor: "none" } as object) : undefined}
         >
+            <PageTitle title={t('live.title')} />
             {deviceId ? (
                 <View className="w-full h-full max-w-[100vh] max-h-[100vw] aspect-square p-4">
                     <LiveMatrix deviceId={deviceId} className="w-full h-full" bezel={false} showBadge={false} />

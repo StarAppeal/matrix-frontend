@@ -31,7 +31,6 @@ export default function DevelopersScreen() {
     return (
         <Screen title={t("developers.title")} subtitle={t("developers.subtitle")}>
             <Head>
-                <title>{t("developers.pageTitle")}</title>
                 <meta name="description" content={t("developers.intro")} />
             </Head>
 

@@ -1,5 +1,6 @@
 {
   "common": {
+    "pageTitle": "{{page}} – LED Matrix",
     "loading": "Wird geladen...",
     "error": "Fehler",
     "save": "Speichern",
@@ -410,7 +411,6 @@
     }
   },
   "developers": {
-    "pageTitle": "Entwickler-API – LED Matrix",
     "title": "Entwickler-API",
     "subtitle": "Die Matrix per HTTP steuern",
     "intro": "Schick Text, Bilder oder einzelne Pixel an deine Matrix, aus Skripten, der Hausautomation oder allem anderen, das HTTP spricht. Ohne Hardware zeigt die virtuelle Matrix in der App das Ergebnis.",
