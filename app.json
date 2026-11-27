@@ -23,8 +23,7 @@
     },
     "web": {
       "bundler": "metro",
-      "output": "server",
-      "favicon": "./assets/images/racoon-icon.png"
+      "output": "server"
     },
     "plugins": [
       [

@@ -17,6 +17,7 @@ import Banner from "@/src/components/Banner";
 import {useShallow} from "zustand/react/shallow";
 import {isGuestAccessEnabled} from "@/src/utils/guestSession";
 import LegalLinks, {PrivacyLink} from "@/src/components/LegalLinks";
+import PageTitle from "@/src/components/PageTitle";
 
 export default function LoginScreen() {
     const {isAuthenticated, login, loginAsGuest, error} = useAuth(useShallow((s) => ({
@@ -73,6 +74,7 @@ export default function LoginScreen() {
 
     return (
         <ThemedBackground>
+            <PageTitle title={t('login.submit')} />
 
             <View className="flex-1 justify-center w-full max-w-sm self-center px-4 py-8">
                 <View className="items-center mb-10">

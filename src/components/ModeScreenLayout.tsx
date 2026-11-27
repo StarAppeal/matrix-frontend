@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import ThemedBackground from "@/src/components/themed/ThemedBackground";
 import ThemedHeader from "@/src/components/themed/ThemedHeader";
+import PageTitle from "@/src/components/PageTitle";
 import SaveToMatrixButton, { useSaveToMatrix } from "@/src/components/SaveToMatrixButton";
 import Banner from "@/src/components/Banner";
 import Card from "@/src/components/Card";
@@ -77,6 +78,7 @@ export default function ModeScreenLayout({
 
     return (
         <ThemedBackground>
+            <PageTitle title={title} />
             <ScrollView
                 className="flex-1 w-full"
                 contentContainerStyle={{ alignItems: 'center', paddingBottom: 32 }}

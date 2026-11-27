@@ -1,5 +1,6 @@
 {
   "common": {
+    "pageTitle": "{{page}} – LED Matrix",
     "loading": "Loading...",
     "error": "Error",
     "save": "Save",
@@ -410,7 +411,6 @@
     }
   },
   "developers": {
-    "pageTitle": "Developer API – LED Matrix",
     "title": "Developer API",
     "subtitle": "Control the matrix over HTTP",
     "intro": "Send text, images or single pixels to your matrix from scripts, home automation or anything else that speaks HTTP. Without hardware, the virtual matrix in the app shows the result.",
