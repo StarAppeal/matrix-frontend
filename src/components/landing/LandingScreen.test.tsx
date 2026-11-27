@@ -2,6 +2,7 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import LandingScreen from '@/src/components/landing/LandingScreen';
 import { openMailto } from '@/src/utils/openUrl';
+import { restService } from '@/src/services/RestService';
 import '@/src/i18n';
 
 const mockReplace = jest.fn();
@@ -26,11 +27,13 @@ jest.mock('@/src/components/landing/DemoMatrix', () => () => null);
 jest.mock('@/src/components/PixelWordmark', () => () => null);
 jest.mock('@/src/components/themed/ThemedBackground', () => ({ children }: { children: React.ReactNode }) => children);
 jest.mock('@/src/utils/openUrl', () => ({ openMailto: jest.fn(), openExternal: jest.fn() }));
+jest.mock('@/src/services/RestService', () => ({ restService: { reportUsage: jest.fn() } }));
 
 beforeEach(() => {
     mockReplace.mockReset();
     mockPush.mockReset();
     jest.mocked(openMailto).mockReset();
+    jest.mocked(restService.reportUsage).mockReset();
     mockAuth = { isAuthenticated: false, loginAsGuest: jest.fn(), error: null };
     mockOperatorPlaceholders = false;
     delete process.env.EXPO_PUBLIC_GUEST_ACCESS;
@@ -92,6 +95,15 @@ describe('LandingScreen', () => {
         expect(openMailto).toHaveBeenCalledWith(
             'mailto:interest@starappeal.tech?subject=Interest%20in%20the%20LED%20Matrix'
         );
+    });
+
+    it('counts the page view once and every click on register interest', async () => {
+        const { rerender } = await render(<LandingScreen />);
+        await rerender(<LandingScreen />);
+        expect(jest.mocked(restService.reportUsage).mock.calls).toEqual([['landing_view']]);
+
+        await fireEvent.press(screen.getByText('Register interest'));
+        expect(restService.reportUsage).toHaveBeenLastCalledWith('interest_click');
     });
 
     it('leads signed-in users back to the app', async () => {

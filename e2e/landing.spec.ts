@@ -25,3 +25,14 @@ test("explains the developer API with copyable examples", async ({page}) => {
     await expect(page.getByText(/\/api\/v1\/display\/text/)).toBeVisible();
     await expect(page.getByText(/Bearer lmx_\.\.\./).first()).toBeVisible();
 });
+
+test("counts the visit and a click on register interest", async ({page}) => {
+    await mockBackend(page, {loggedIn: false});
+    const view = page.waitForRequest((r) => r.url().endsWith("/api/usage") && r.method() === "POST");
+    await page.goto("/welcome");
+    expect((await view).postDataJSON()).toEqual({event: "landing_view"});
+
+    const click = page.waitForRequest((r) => r.url().endsWith("/api/usage") && r.postDataJSON()?.event === "interest_click");
+    await page.getByRole("button", {name: "Register interest"}).click();
+    await click;
+});
