@@ -6,7 +6,7 @@ import { LegalDocument, LegalLanguage } from "./types";
 export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
     de: {
         title: "Datenschutzerklärung",
-        updated: "Stand: 9. November 2026",
+        updated: "Stand: 21. November 2026",
         sections: [
             {
                 heading: "1. Verantwortlicher",
@@ -30,6 +30,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 blocks: [
                     "Der Server protokolliert technische Ereignisse, um Fehler zu finden und Missbrauch zu erkennen: Zeitpunkt, Kontokennung und Benutzername, aufgerufene Funktion und Fehlermeldungen. Einzelne Einträge enthalten weitere Angaben zum Vorgang: die Koordinaten deines Standorts (Wetter), die Adresse eines geladenen Covers (Musik), den Speicherpfad eines hochgeladenen Bildes oder die Kennung eines API-Schlüssels. Die IP-Adresse steht nur im Protokoll, wenn eine Verbindung abgelehnt wird. Die Protokolle werden nach 14 Tagen gelöscht.",
                     "Zum Schutz vor Missbrauch (etwa zu vielen Anmeldeversuchen) zählt der Server Anfragen je IP-Adresse. Diese Zähler liegen nur im Arbeitsspeicher und verfallen nach höchstens 24 Stunden.",
+                    "Außerdem zählt der Server, wie oft die Startseite aufgerufen, die Demo gestartet und „Interesse melden“ angeklickt wird. Gespeichert wird nur die Summe pro Tag, ohne IP-Adresse, Cookie oder andere Kennung; auf dich lässt sich daraus nicht schließen.",
                     "Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.",
                 ],
             },
@@ -123,7 +124,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
     },
     en: {
         title: "Privacy policy",
-        updated: "Last updated: 9 November 2026",
+        updated: "Last updated: 21 November 2026",
         note: "This translation is provided for convenience; the German version is legally binding.",
         sections: [
             {
@@ -148,6 +149,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 blocks: [
                     "The server logs technical events to find errors and detect abuse: time, account identifier and username, the function called and error messages. Some entries hold further details about the event: the coordinates of your location (weather), the address of a loaded cover (music), the storage path of an uploaded image or the identifier of an API key. The IP address is logged only when a connection is refused. Logs are deleted after 14 days.",
                     "To prevent abuse (such as too many login attempts), the server counts requests per IP address. These counters exist only in memory and expire after 24 hours at most.",
+                    "The server also counts how often the start page is opened, the demo is started and “Register interest” is clicked. Only the total per day is stored, without IP address, cookie or any other identifier; it cannot be traced back to you.",
                     "Legal basis: Art. 6(1)(f) GDPR.",
                 ],
             },

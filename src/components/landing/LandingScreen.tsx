@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, View, useWindowDimensions } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
@@ -19,6 +19,7 @@ import { useThemeStore } from "@/src/stores/themeStore";
 import { useColors } from "@/src/hooks/useColors";
 import { isGuestAccessEnabled } from "@/src/utils/guestSession";
 import { openMailto } from "@/src/utils/openUrl";
+import { restService } from "@/src/services/RestService";
 
 export const INTEREST_EMAIL = "interest@starappeal.tech";
 
@@ -91,8 +92,14 @@ export default function LandingScreen() {
         }
     };
 
-    const mailInterest = () =>
+    useEffect(() => {
+        restService.reportUsage("landing_view");
+    }, []);
+
+    const mailInterest = () => {
+        restService.reportUsage("interest_click");
         openMailto(`mailto:${INTEREST_EMAIL}?subject=${encodeURIComponent(t("landing.interest.subject"))}`);
+    };
 
     return (
         <Screen width="wide">
