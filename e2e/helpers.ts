@@ -34,6 +34,7 @@ export async function mockBackend(page: Page, opts: { loggedIn: boolean }) {
             return json(route, {ok: true, data: {message: "ok"}});
         }
         if (path === "/devices") return json(route, {ok: true, data: []});
+        if (path === "/api-keys") return json(route, {ok: true, data: []});
         return json(route, {ok: true, data: {}});
     });
 }
