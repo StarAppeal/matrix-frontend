@@ -4,7 +4,7 @@
     "slug": "matrix-frontend",
     "version": "1.0.1",
     "orientation": "portrait",
-    "icon": "./assets/images/racoon-icon.png",
+    "icon": "./assets/images/icon.png",
     "scheme": "led.matrix",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -13,8 +13,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/racoon-icon.png",
-        "backgroundColor": "#FFFFFF"
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#1C1917"
       },
       "package": "de.starappeal.ledmatrix",
       "blockedPermissions": [
@@ -29,7 +29,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/racoon-splash.png",
+          "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",
