@@ -405,7 +405,7 @@
     },
     "interest": {
       "title": "Not for sale yet",
-      "text": "The matrix can't be bought yet. If you are interested, send us a non-binding email. It shows us whether a small batch is worth it.",
+      "text": "The matrix can't be bought yet. If you are interested, send us a non-binding email. It shows us whether a small batch is worth it, and we'll email you once if it happens.",
       "button": "Register interest",
       "subject": "Interest in the LED Matrix"
     }
