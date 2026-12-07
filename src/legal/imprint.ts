@@ -4,7 +4,7 @@ import { LegalDocument, LegalLanguage } from "./types";
 export const IMPRINT: Record<LegalLanguage, LegalDocument> = {
     de: {
         title: "Impressum",
-        updated: "Stand: 9. November 2026",
+        updated: "Stand: 28. November 2026",
         sections: [
             {
                 heading: "Angaben gemäß § 5 DDG und § 18 Abs. 1 MStV",
@@ -18,7 +18,7 @@ export const IMPRINT: Record<LegalLanguage, LegalDocument> = {
     },
     en: {
         title: "Legal notice",
-        updated: "Last updated: 9 November 2026",
+        updated: "Last updated: 28 November 2026",
         note: "This translation is provided for convenience; the German version is legally binding.",
         sections: [
             {

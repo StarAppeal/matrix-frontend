@@ -1,7 +1,7 @@
-// Placeholders until the service address for the imprint is settled; never put a private home address here
+// Service address for the imprint; never put a private home address here
 export const OPERATOR = {
-    name: "[Name]",
-    addressLines: ["[Straße und Hausnummer, ggf. c/o]", "[PLZ Ort]", "Deutschland"],
+    name: "Oliver Meis",
+    addressLines: ["c/o Autorenglück #14454", "Albert-Einstein-Straße 47", "02977 Hoyerswerda", "Deutschland"],
     email: "info@starappeal.tech",
 } as const;
 

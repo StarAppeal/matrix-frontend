@@ -6,7 +6,7 @@ import { LegalDocument, LegalLanguage } from "./types";
 export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
     de: {
         title: "Datenschutzerklärung",
-        updated: "Stand: 21. November 2026",
+        updated: "Stand: 28. November 2026",
         sections: [
             {
                 heading: "1. Verantwortlicher",
@@ -124,7 +124,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
     },
     en: {
         title: "Privacy policy",
-        updated: "Last updated: 21 November 2026",
+        updated: "Last updated: 28 November 2026",
         note: "This translation is provided for convenience; the German version is legally binding.",
         sections: [
             {
