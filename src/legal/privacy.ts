@@ -6,7 +6,7 @@ import { LegalDocument, LegalLanguage } from "./types";
 export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
     de: {
         title: "Datenschutzerklärung",
-        updated: "Stand: 28. November 2026",
+        updated: "Stand: 29. November 2026",
         sections: [
             {
                 heading: "1. Verantwortlicher",
@@ -98,6 +98,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 heading: "13. Kontakt per E-Mail",
                 blocks: [
                     "Wenn du uns eine E-Mail schreibst, verarbeiten wir deine E-Mail-Adresse und den Inhalt deiner Nachricht, um deine Anfrage zu beantworten. Die E-Mail liegt dafür im Postfach bei unserem E-Mail-Anbieter mailbox.org (Heinlein Hosting GmbH, Schwedter Straße 8/9A, 10119 Berlin), mit dem ein Vertrag zur Auftragsverarbeitung besteht. Wir löschen sie, wenn deine Anfrage erledigt ist und keine gesetzliche Aufbewahrungspflicht entgegensteht. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO, wenn es um dein Konto geht, sonst Art. 6 Abs. 1 lit. f DSGVO.",
+                    "Schreibst du über „Interesse melden“ an interest@starappeal.tech, heben wir deine E-Mail auf, um die Nachfrage einzuschätzen und dir einmal Bescheid zu geben, falls die Matrix erhältlich wird. Weitere Werbung schicken wir dir nicht. Wir löschen die E-Mail spätestens 12 Monate nach Eingang, auf Wunsch jederzeit früher. Rechtsgrundlage ist deine Einwilligung, die du mit der E-Mail gibst (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit per E-Mail widerrufen (Art. 7 Abs. 3 DSGVO).",
                 ],
             },
             {
@@ -124,7 +125,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
     },
     en: {
         title: "Privacy policy",
-        updated: "Last updated: 28 November 2026",
+        updated: "Last updated: 29 November 2026",
         note: "This translation is provided for convenience; the German version is legally binding.",
         sections: [
             {
@@ -217,6 +218,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 heading: "13. Contact by email",
                 blocks: [
                     "If you email us, we process your email address and the content of your message to answer your request. For that, the email is kept in our mailbox at our email provider mailbox.org (Heinlein Hosting GmbH, Schwedter Straße 8/9A, 10119 Berlin, Germany), with whom we have a data processing agreement. We delete it once your request is settled, unless a statutory retention period applies. Legal basis: Art. 6(1)(b) GDPR where it concerns your account, otherwise Art. 6(1)(f) GDPR.",
+                    "If you write to interest@starappeal.tech via “Register interest”, we keep your email to gauge demand and to let you know once if the matrix becomes available. We send you no other marketing. We delete the email at the latest 12 months after it arrives, or earlier on request. The legal basis is your consent, given by sending the email (Art. 6(1)(a) GDPR). You can withdraw it at any time by email (Art. 7(3) GDPR).",
                 ],
             },
             {
