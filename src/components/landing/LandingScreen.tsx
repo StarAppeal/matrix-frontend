@@ -14,7 +14,7 @@ import LegalLinks, { PrivacyLink } from "@/src/components/LegalLinks";
 import PixelWordmark from "@/src/components/PixelWordmark";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import DemoMatrix from "@/src/components/landing/DemoMatrix";
-import LandingVideo from "@/src/components/landing/LandingVideo";
+import LandingVideo, { hasLandingVideo } from "@/src/components/landing/LandingVideo";
 import { useAuth, useAuthStore } from "@/src/stores/authStore";
 import { useThemeStore } from "@/src/stores/themeStore";
 import { useColors } from "@/src/hooks/useColors";
@@ -76,6 +76,10 @@ export default function LandingScreen() {
     const [guestFailed, setGuestFailed] = useState(false);
     const guestAccess = isGuestAccessEnabled() && !isAuthenticated;
     const matrixSize = useWindowDimensions().width < 400 ? "w-64 h-64" : "w-72 h-72 md:w-96 md:h-96";
+    // The video of the real matrix is the strongest picture, so it takes the top spot and the
+    // recorded virtual matrix moves into its own section further down
+    const withVideo = hasLandingVideo();
+    const features = withVideo ? FEATURES.filter(({ key }) => key !== "virtual") : FEATURES;
 
     const startGuest = async () => {
         if (startingGuest) return;
@@ -97,6 +101,17 @@ export default function LandingScreen() {
         restService.reportUsage("landing_view");
     }, []);
 
+    const tryLiveButton = (
+        <ThemedButton
+            mode="contained"
+            icon="play-circle-outline"
+            title={t("guest.tryLive")}
+            onPress={startGuest}
+            loading={startingGuest}
+            disabled={startingGuest}
+        />
+    );
+
     const mailInterest = () => {
         restService.reportUsage("interest_click");
         openMailto(`mailto:${INTEREST_EMAIL}?subject=${encodeURIComponent(t("landing.interest.subject"))}`);
@@ -117,20 +132,17 @@ export default function LandingScreen() {
                         <Text accessibilityRole="header" className="text-2xl font-display text-onSurface dark:text-onSurface-dark">
                             {t("landing.title")}
                         </Text>
+                        {/* Phones: right below the title, before the longer text */}
+                        {withVideo ? (
+                            <View className="md:hidden">
+                                <LandingVideo />
+                            </View>
+                        ) : null}
                         <Text className="text-sm leading-6 text-muted dark:text-muted-dark">{t("landing.problem")}</Text>
                         <Text className="text-sm leading-6 text-onSurface dark:text-onSurface-dark">{t("landing.solution")}</Text>
 
                         <View className="flex-row flex-wrap gap-x-3">
-                            {guestAccess ? (
-                                <ThemedButton
-                                    mode="contained"
-                                    icon="play-circle-outline"
-                                    title={t("guest.tryLive")}
-                                    onPress={startGuest}
-                                    loading={startingGuest}
-                                    disabled={startingGuest}
-                                />
-                            ) : null}
+                            {guestAccess ? tryLiveButton : null}
                             <ThemedButton
                                 mode={guestAccess ? "outlined" : "contained"}
                                 title={isAuthenticated ? t("landing.openApp") : t("login.submit")}
@@ -153,11 +165,17 @@ export default function LandingScreen() {
                         ) : null}
                     </View>
 
-                    <DemoMatrix className={matrixSize} />
+                    {withVideo ? (
+                        <View className="hidden md:flex md:w-7/12">
+                            <LandingVideo />
+                        </View>
+                    ) : (
+                        <DemoMatrix className={matrixSize} />
+                    )}
                 </View>
 
                 <View className="flex-row flex-wrap gap-4">
-                    {FEATURES.map(({ key, icon }) => (
+                    {features.map(({ key, icon }) => (
                         <Feature
                             key={key}
                             icon={icon}
@@ -167,7 +185,22 @@ export default function LandingScreen() {
                     ))}
                 </View>
 
-                <LandingVideo />
+                {withVideo ? (
+                    <Card>
+                        <View className="flex-col md:flex-row items-center gap-8">
+                            <DemoMatrix className="w-64 h-64" />
+                            <View className="flex-1 w-full gap-3">
+                                <Text accessibilityRole="header" className="text-base font-semibold text-onSurface dark:text-onSurface-dark">
+                                    {t("landing.features.virtual.title")}
+                                </Text>
+                                <Text className="text-sm leading-6 text-muted dark:text-muted-dark">
+                                    {t("landing.features.virtual.text")}
+                                </Text>
+                                {guestAccess ? <View className="self-start">{tryLiveButton}</View> : null}
+                            </View>
+                        </View>
+                    </Card>
+                ) : null}
 
                 <Card title={t("landing.interest.title")} description={t("landing.interest.text")}>
                     <View className="self-start">

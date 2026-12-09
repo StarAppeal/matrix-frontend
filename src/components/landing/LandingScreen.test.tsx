@@ -9,6 +9,7 @@ const mockReplace = jest.fn();
 const mockPush = jest.fn();
 let mockAuth: { isAuthenticated: boolean; loginAsGuest: jest.Mock; error: { message: string } | null };
 let mockOperatorPlaceholders = false;
+let mockHasVideo = false;
 
 jest.mock('expo-router', () => ({
     useRouter: () => ({ replace: mockReplace, push: mockPush }),
@@ -24,7 +25,11 @@ jest.mock('@/src/legal/operator', () => ({
     hasOperatorPlaceholders: () => mockOperatorPlaceholders,
 }));
 jest.mock('@/src/components/landing/DemoMatrix', () => () => null);
-jest.mock('@/src/components/landing/LandingVideo', () => () => null);
+jest.mock('@/src/components/landing/LandingVideo', () => ({
+    __esModule: true,
+    default: () => null,
+    hasLandingVideo: () => mockHasVideo,
+}));
 jest.mock('@/src/components/PixelWordmark', () => () => null);
 jest.mock('@/src/components/themed/ThemedBackground', () => ({ children }: { children: React.ReactNode }) => children);
 jest.mock('@/src/utils/openUrl', () => ({ openMailto: jest.fn(), openExternal: jest.fn() }));
@@ -37,6 +42,7 @@ beforeEach(() => {
     jest.mocked(restService.reportUsage).mockReset();
     mockAuth = { isAuthenticated: false, loginAsGuest: jest.fn(), error: null };
     mockOperatorPlaceholders = false;
+    mockHasVideo = false;
     delete process.env.EXPO_PUBLIC_GUEST_ACCESS;
 });
 
@@ -48,6 +54,14 @@ describe('LandingScreen', () => {
         expect(screen.getByText('Developer API')).toBeTruthy();
         expect(screen.getByText('Not for sale yet')).toBeTruthy();
         expect(screen.getByText('Legal notice')).toBeTruthy();
+    });
+
+    it('gives the virtual matrix its own section with a second try button when the video is there', async () => {
+        process.env.EXPO_PUBLIC_GUEST_ACCESS = 'true';
+        mockHasVideo = true;
+        await render(<LandingScreen />);
+        expect(screen.getAllByText('Virtual matrix')).toHaveLength(1);
+        expect(screen.getAllByText('Try it live')).toHaveLength(2);
     });
 
     it('offers sign in as main action while guest access is off', async () => {

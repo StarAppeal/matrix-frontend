@@ -391,7 +391,7 @@
     "openApp": "Open app",
     "developers": "For developers",
     "demoLabel": "Recorded preview of the matrix: clock, text, music, pet and Game of Life",
-    "videoTitle": "The real matrix",
+    "videoPlay": "Watch the video",
     "videoLabel": "Video of the real matrix: clock, Game of Life, images, pet and the developer API",
     "features": {
       "setup": {
