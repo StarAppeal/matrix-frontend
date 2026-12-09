@@ -26,8 +26,9 @@ const ACCOUNT_STEPS: Step[] = [
     { key: "accountApi", route: "/settings" },
 ];
 
-// Kept after logout on purpose: it holds nothing personal, and the tour should not come back on every login
-const accountTourDoneKey = (uuid: string) => `tourDone:${uuid}`;
+// Kept after logout on purpose: it holds nothing personal, and the tour should not come back on every login.
+// No ":" in the key: SecureStore rejects it on native.
+const accountTourDoneKey = (uuid: string) => `tourDone.${uuid}`;
 
 // The key holds "step:<n>" while the tour runs; any other value means done ("1" before steps were stored)
 const STEP_PREFIX = "step:";
