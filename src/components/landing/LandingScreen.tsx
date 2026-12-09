@@ -117,19 +117,19 @@ export default function LandingScreen() {
                 <meta name="description" content={t("landing.metaDescription")} />
             </Head>
 
-            <View className="gap-12">
+            <View className="gap-12 md:gap-16">
                 <Header />
 
                 <View className="gap-6">
-                    <Text accessibilityRole="header" className="text-2xl font-display text-onSurface dark:text-onSurface-dark">
+                    <Text accessibilityRole="header" className="text-2xl sm:text-3xl md:text-4xl font-display text-onSurface dark:text-onSurface-dark">
                         {t("landing.title")}
                     </Text>
                     {/* Reversed on phones, so the video comes right below the title. One video element for both
                         layouts: a second, hidden one would load its poster twice and confuse lookups by label. */}
                     <View className={`${withVideo ? "flex-col-reverse" : "flex-col"} md:flex-row items-center gap-6 md:gap-10`}>
                         <View className="flex-1 w-full gap-4">
-                            <Text className="text-sm leading-6 text-muted dark:text-muted-dark">{t("landing.problem")}</Text>
-                            <Text className="text-sm leading-6 text-onSurface dark:text-onSurface-dark">{t("landing.solution")}</Text>
+                            <Text className="text-sm md:text-base leading-6 md:leading-7 text-muted dark:text-muted-dark">{t("landing.problem")}</Text>
+                            <Text className="text-sm md:text-base leading-6 md:leading-7 text-onSurface dark:text-onSurface-dark">{t("landing.solution")}</Text>
 
                             <View className="flex-row flex-wrap gap-x-3">
                                 {guestAccess ? tryLiveButton : null}
