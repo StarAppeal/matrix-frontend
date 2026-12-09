@@ -398,7 +398,7 @@
     },
     "text": {
       "title": "Text schreiben",
-      "description": "Schreib einen Lauftext und sieh ihn sofort auf der Live-Matrix.",
+      "description": "Schreib einen Lauftext, prüf ihn in der Vorschau und schick ihn an deine Matrix.",
       "action": "Text schreiben"
     },
     "guestApi": {

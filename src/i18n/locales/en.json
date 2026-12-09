@@ -398,7 +398,7 @@
     },
     "text": {
       "title": "Write some text",
-      "description": "Write a scrolling text and watch it appear on the live matrix.",
+      "description": "Write a scrolling text, check it in the preview and send it to your matrix.",
       "action": "Write text"
     },
     "guestApi": {
