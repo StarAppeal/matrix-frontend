@@ -34,7 +34,7 @@ test("gives link previews a title, a description and an image without running Ja
     const html = await (await request.get("/")).text();
     expect(html).toContain('property="og:title" content="LED Matrix – a 64 × 64 LED display you program yourself"');
     expect(html).toMatch(/<meta name="description" content="A 64 × 64 LED matrix/);
-    const image = html.match(/property="og:image" content="https:\/\/starappeal\.tech([^"]+)"/);
+    const image = html.match(/property="og:image" content="https:\/\/site\.example\.com([^"]+)"/);
     expect((await request.get(image![1])).headers()["content-type"]).toBe("image/jpeg");
 });
 
