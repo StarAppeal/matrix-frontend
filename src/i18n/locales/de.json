@@ -15,7 +15,10 @@
     "saveError": "Speichern fehlgeschlagen",
     "connectionError": "Verbindungsfehler",
     "selectColor": "Farbe wählen",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "sentToMatrix": "An die Matrix gesendet.",
+    "savedNoDevice": "Gespeichert. Noch ist keine Matrix verbunden, die es anzeigen könnte.",
+    "savedOffline": "Gespeichert. Deine Matrix ist offline und zeigt es, sobald sie wieder online ist."
   },
   "tabs": {
     "home": "Startseite",

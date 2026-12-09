@@ -12,12 +12,21 @@ import Card from "@/src/components/Card";
 import MatrixPreview, { AdditionalInitialPayload } from "@/src/components/MatrixPreview";
 import LiveMatrix from "@/src/components/LiveMatrix";
 import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButtons";
-import { useVirtualDevice } from "@/src/hooks/useVirtualDevice";
+import { useDevices } from "@/src/hooks/useVirtualDevice";
 import { useMatrixStore } from "@/src/stores";
 import { useColors } from "@/src/hooks/useColors";
 import { useIsWide } from "@/src/hooks/useIsWide";
 import { MatrixState } from "@/src/model/User";
-import { ApiResponse } from "@/src/services/RestService";
+import { ApiResponse, Device } from "@/src/services/RestService";
+import type { TFunction } from "i18next";
+
+// "Saved" alone leaves open whether anything shows it
+function savedMessage(t: TFunction, devices: Device[] | undefined): string {
+    if (!devices) return t('common.saved');
+    if (devices.length === 0) return t('common.savedNoDevice');
+    if (devices.some((d) => d.kind === "virtual" || d.online)) return t('common.sentToMatrix');
+    return t('common.savedOffline');
+}
 
 interface ModeScreenLayoutProps {
     mode: MatrixState['global']['mode'];
@@ -53,11 +62,12 @@ export default function ModeScreenLayout({
     // Opened directly via URL there is nothing to go back to
     const goBack = () => (router.canGoBack() ? router.back() : router.replace("/modes"));
 
-    const virtualDevice = useVirtualDevice();
+    const devices = useDevices();
+    const virtualDevice = devices?.find((d) => d.kind === "virtual");
     const [view, setView] = useState<"draft" | "live">("draft");
 
     // Saving shows what arrived on the matrix; editing again goes back to the draft
-    const saveState = useSaveToMatrix(mode, onSave, () => setView("live"));
+    const saveState = useSaveToMatrix(mode, onSave, () => setView("live"), savedMessage(t, devices));
 
     const modeConfig = useMatrixStore((s) => s.matrixState[mode as keyof typeof s.matrixState]);
     const draftInputs = useRef({ modeConfig, additionalPayload, additionalBinaryPayload });

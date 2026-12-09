@@ -7,6 +7,7 @@ import { useMatrixStore } from "@/src/stores";
 import { ApiResponse, restService } from "@/src/services/RestService";
 import { MatrixState } from "@/src/model/User";
 import { useTimeout } from "@/src/hooks/useTimeout";
+import { apiErrorMessage } from "@/src/i18n/apiError";
 
 type Feedback = { type: 'success' | 'error', message: string } | null;
 
@@ -23,7 +24,9 @@ export interface SaveToMatrixState {
 export function useSaveToMatrix(
     mode: MatrixState['global']['mode'],
     send?: () => Promise<ApiResponse<unknown>>,
-    onSaved?: () => void
+    onSaved?: () => void,
+    // Says where the content went, e.g. that no matrix is connected yet
+    successMessage?: string
 ): SaveToMatrixState {
     const { t } = useTranslation();
     const setGlobalMode = useMatrixStore((s) => s.setGlobalMode);
@@ -50,10 +53,10 @@ export function useSaveToMatrix(
             }
 
             if (response.ok) {
-                setFeedback({ type: 'success', message: t('common.saved') });
+                setFeedback({ type: 'success', message: successMessage ?? t('common.saved') });
                 onSaved?.();
             } else {
-                setFeedback({ type: 'error', message: t('common.saveError') });
+                setFeedback({ type: 'error', message: apiErrorMessage(response.data, t('common.saveError')) });
             }
         } catch (error) {
             console.error("Error saving:", error);
@@ -61,7 +64,7 @@ export function useSaveToMatrix(
         } finally {
             setSaving(false);
 
-            scheduleFeedbackReset(() => setFeedback(null), 3000);
+            scheduleFeedbackReset(() => setFeedback(null), 4000);
         }
     };
 

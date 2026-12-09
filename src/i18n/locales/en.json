@@ -15,7 +15,10 @@
     "saveError": "Save failed",
     "connectionError": "Connection error",
     "selectColor": "Pick color",
-    "retry": "Try again"
+    "retry": "Try again",
+    "sentToMatrix": "Sent to the matrix.",
+    "savedNoDevice": "Saved. No matrix is connected yet to show it.",
+    "savedOffline": "Saved. Your matrix is offline and will show it once it is back online."
   },
   "tabs": {
     "home": "Home",
