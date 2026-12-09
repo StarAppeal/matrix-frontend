@@ -25,7 +25,8 @@ test("offers the video without loading it before play", async ({page}) => {
     const video = page.getByLabel(/^Video of the real matrix/);
     await expect(video).toBeVisible();
     await expect(video).toHaveAttribute("src", "https://media.example.com/landing-en.mp4");
-    const poster = await page.request.get((await video.getAttribute("poster"))!);
+    await expect(video).toHaveAttribute("poster", "/video/poster.jpg");
+    const poster = await page.request.get("/video/poster.jpg");
     expect(poster.headers()["content-type"]).toBe("image/jpeg");
     expect(requested.filter((url) => url.endsWith(".mp4"))).toEqual([]);
 });
