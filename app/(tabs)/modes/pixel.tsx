@@ -58,7 +58,7 @@ export default function PixelScreen() {
     const { load } = editor;
     const ready = loadState === "ready";
 
-    const draftKey = pixelDraftKey(uuid);
+    const draftKey = uuid ? pixelDraftKey(uuid) : null;
 
     const sendFrame = async () => {
         const sent = editor.getFrame().slice();
@@ -68,7 +68,7 @@ export default function PixelScreen() {
             setGlobalMode("pixel");
             setDraftLoaded(false);
             // Edits made while the request ran are not on the matrix yet and stay in the draft
-            if (framesEqual(sent, editor.getFrame())) await storage.removeItem(draftKey);
+            if (draftKey && framesEqual(sent, editor.getFrame())) await storage.removeItem(draftKey);
         }
         return response;
     };
@@ -100,7 +100,7 @@ export default function PixelScreen() {
     };
 
     const onCommit = useEffectEvent(() => {
-        storage.setItem(draftKey, encodeFrame(editor.getFrame())).catch(() => undefined);
+        if (draftKey) storage.setItem(draftKey, encodeFrame(editor.getFrame())).catch(() => undefined);
         if (live) scheduleLiveSend(sendLive, LIVE_DEBOUNCE_MS);
     });
 
@@ -109,7 +109,7 @@ export default function PixelScreen() {
     }, [editor.commits]);
 
     useEffect(() => {
-        if (!uuid || !isWeb) return;
+        if (!draftKey || !isWeb) return;
         let cancelled = false;
 
         (async () => {
@@ -130,7 +130,7 @@ export default function PixelScreen() {
         return () => {
             cancelled = true;
         };
-    }, [uuid, isWeb, draftKey, load, loadAttempt]);
+    }, [isWeb, draftKey, load, loadAttempt]);
 
     const reload = () => {
         setLoadState("loading");
@@ -138,7 +138,7 @@ export default function PixelScreen() {
     };
 
     const discardDraft = async () => {
-        await storage.removeItem(draftKey);
+        if (draftKey) await storage.removeItem(draftKey);
         setDraftLoaded(false);
         reload();
     };
