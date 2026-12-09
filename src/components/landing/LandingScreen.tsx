@@ -127,51 +127,49 @@ export default function LandingScreen() {
             <View className="gap-12">
                 <Header />
 
-                <View className="flex-col md:flex-row items-center gap-10">
-                    <View className="flex-1 w-full gap-4">
-                        <Text accessibilityRole="header" className="text-2xl font-display text-onSurface dark:text-onSurface-dark">
-                            {t("landing.title")}
-                        </Text>
-                        {/* Phones: right below the title, before the longer text */}
+                <View className="gap-6">
+                    <Text accessibilityRole="header" className="text-2xl font-display text-onSurface dark:text-onSurface-dark">
+                        {t("landing.title")}
+                    </Text>
+                    {/* Reversed on phones, so the video comes right below the title. One video element for both
+                        layouts: a second, hidden one would load its poster twice and confuse lookups by label. */}
+                    <View className={`${withVideo ? "flex-col-reverse" : "flex-col"} md:flex-row items-center gap-6 md:gap-10`}>
+                        <View className="flex-1 w-full gap-4">
+                            <Text className="text-sm leading-6 text-muted dark:text-muted-dark">{t("landing.problem")}</Text>
+                            <Text className="text-sm leading-6 text-onSurface dark:text-onSurface-dark">{t("landing.solution")}</Text>
+
+                            <View className="flex-row flex-wrap gap-x-3">
+                                {guestAccess ? tryLiveButton : null}
+                                <ThemedButton
+                                    mode={guestAccess ? "outlined" : "contained"}
+                                    title={isAuthenticated ? t("landing.openApp") : t("login.submit")}
+                                    onPress={() => router.push(isAuthenticated ? "/" : "/login")}
+                                />
+                                <ThemedButton
+                                    mode="outlined"
+                                    icon="code-tags"
+                                    title={t("landing.developers")}
+                                    onPress={() => router.push("/developers")}
+                                />
+                            </View>
+
+                            {guestFailed && error ? <Banner message={error.message || t("login.failed")} /> : null}
+
+                            {guestAccess ? (
+                                <Text className="text-xs text-muted dark:text-muted-dark">
+                                    {t("landing.tryNote")} {t("guest.privacy")} <PrivacyLink>{t("legal.privacyMore")}</PrivacyLink>
+                                </Text>
+                            ) : null}
+                        </View>
+
                         {withVideo ? (
-                            <View className="md:hidden">
+                            <View className="w-full md:w-7/12">
                                 <LandingVideo />
                             </View>
-                        ) : null}
-                        <Text className="text-sm leading-6 text-muted dark:text-muted-dark">{t("landing.problem")}</Text>
-                        <Text className="text-sm leading-6 text-onSurface dark:text-onSurface-dark">{t("landing.solution")}</Text>
-
-                        <View className="flex-row flex-wrap gap-x-3">
-                            {guestAccess ? tryLiveButton : null}
-                            <ThemedButton
-                                mode={guestAccess ? "outlined" : "contained"}
-                                title={isAuthenticated ? t("landing.openApp") : t("login.submit")}
-                                onPress={() => router.push(isAuthenticated ? "/" : "/login")}
-                            />
-                            <ThemedButton
-                                mode="outlined"
-                                icon="code-tags"
-                                title={t("landing.developers")}
-                                onPress={() => router.push("/developers")}
-                            />
-                        </View>
-
-                        {guestFailed && error ? <Banner message={error.message || t("login.failed")} /> : null}
-
-                        {guestAccess ? (
-                            <Text className="text-xs text-muted dark:text-muted-dark">
-                                {t("landing.tryNote")} {t("guest.privacy")} <PrivacyLink>{t("legal.privacyMore")}</PrivacyLink>
-                            </Text>
-                        ) : null}
+                        ) : (
+                            <DemoMatrix className={matrixSize} />
+                        )}
                     </View>
-
-                    {withVideo ? (
-                        <View className="hidden md:flex md:w-7/12">
-                            <LandingVideo />
-                        </View>
-                    ) : (
-                        <DemoMatrix className={matrixSize} />
-                    )}
                 </View>
 
                 <View className="flex-row flex-wrap gap-4">
