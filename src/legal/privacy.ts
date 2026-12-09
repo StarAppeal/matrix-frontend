@@ -6,7 +6,7 @@ import { LegalDocument, LegalLanguage } from "./types";
 export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
     de: {
         title: "Datenschutzerklärung",
-        updated: "Stand: 29. November 2026",
+        updated: "Stand: 9. Dezember 2026",
         sections: [
             {
                 heading: "1. Verantwortlicher",
@@ -22,6 +22,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 heading: "3. Hosting und Cloudflare",
                 blocks: [
                     "Die Anwendung läuft auf einem eigenen Server des Verantwortlichen in Deutschland. Alle Anfragen erreichen ihn über Cloudflare (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA), das die Verbindung weiterleitet und vor Angriffen schützt. Cloudflare entschlüsselt dafür die Verbindung und verarbeitet deine IP-Adresse, die aufgerufene Adresse, den Zeitpunkt, Angaben deines Browsers und die übertragenen Inhalte.",
+                    "Das Video auf der Startseite liegt bei Cloudflare R2 und wird erst geladen, wenn du es abspielst. Diese Anfrage geht direkt an Cloudflare, nicht an unseren Server; verarbeitet werden dieselben Angaben.",
                     "Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und erreichbaren Dienst (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert (Angemessenheitsbeschluss, Art. 45 DSGVO); ergänzend gelten Standardvertragsklauseln (Art. 46 DSGVO).",
                 ],
             },
@@ -125,7 +126,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
     },
     en: {
         title: "Privacy policy",
-        updated: "Last updated: 29 November 2026",
+        updated: "Last updated: 9 December 2026",
         note: "This translation is provided for convenience; the German version is legally binding.",
         sections: [
             {
@@ -142,6 +143,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 heading: "3. Hosting and Cloudflare",
                 blocks: [
                     "The application runs on the controller's own server in Germany. All requests reach it through Cloudflare (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA), which forwards the connection and protects against attacks. To do so, Cloudflare decrypts the connection and processes your IP address, the requested address, the time, details about your browser and the transmitted content.",
+                    "The video on the start page is stored at Cloudflare R2 and only loads when you play it. That request goes to Cloudflare directly, not to our server; the same details are processed.",
                     "The legal basis is our legitimate interest in a secure and available service (Art. 6(1)(f) GDPR). Cloudflare is certified under the EU-US Data Privacy Framework (adequacy decision, Art. 45 GDPR); standard contractual clauses apply in addition (Art. 46 GDPR).",
                 ],
             },
