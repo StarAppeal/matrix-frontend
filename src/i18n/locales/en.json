@@ -375,6 +375,12 @@
     "back": "Back",
     "privacyMore": "More in the privacy policy"
   },
+  "notFound": {
+    "code": "Error 404",
+    "title": "Page not found",
+    "description": "There is nothing at this address. The link may be outdated or mistyped.",
+    "home": "Go to the start page"
+  },
   "landing": {
     "pageTitle": "LED Matrix – a 64 × 64 LED display you program yourself",
     "metaDescription": "A 64 × 64 LED matrix with an app and an open HTTP API for pixels, images and text. Try it in the browser without hardware.",
