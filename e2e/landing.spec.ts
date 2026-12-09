@@ -16,6 +16,14 @@ test("shows the landing page with the recorded demo on the start page", async ({
     await expect(page).toHaveURL(/\/login/);
 });
 
+test("gives link previews a title, a description and an image without running JavaScript", async ({request}) => {
+    const html = await (await request.get("/")).text();
+    expect(html).toContain('property="og:title" content="LED Matrix – a 64 × 64 LED display you program yourself"');
+    expect(html).toMatch(/<meta name="description" content="A 64 × 64 LED matrix/);
+    const image = html.match(/property="og:image" content="https:\/\/starappeal\.tech([^"]+)"/);
+    expect((await request.get(image![1])).headers()["content-type"]).toBe("image/jpeg");
+});
+
 test("explains the developer API with copyable examples", async ({page}) => {
     await mockBackend(page, {loggedIn: false});
     await page.goto("/welcome");
