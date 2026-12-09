@@ -56,6 +56,10 @@ COPY --from=production-builder /app/serve ./serve
 
 COPY --from=production-builder /app/dist/server.js ./server.js
 
+# The page shell is rendered per request, so its link preview tags read this at runtime, not at build time
+ARG EXPO_PUBLIC_SITE_URL
+ENV EXPO_PUBLIC_SITE_URL=$EXPO_PUBLIC_SITE_URL
+
 USER node
 
 # server.ts listens on PORT, defaulting to 9090
