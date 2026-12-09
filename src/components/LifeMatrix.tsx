@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useIsFocused } from "expo-router";
 import MatrixFrame from "@/src/components/MatrixFrame";
-import { FrameSource, usePageVisible } from "@/src/hooks/useSidecarFrames";
+import { FrameSource } from "@/src/hooks/useSidecarFrames";
+import { usePageVisible } from "@/src/hooks/usePageVisible";
 import { usePrefersReducedMotion } from "@/src/hooks/useDemoFrames";
 
 const SIZE = 64;

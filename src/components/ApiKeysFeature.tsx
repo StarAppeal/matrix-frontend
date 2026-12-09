@@ -10,7 +10,7 @@ import { ApiKey, restService } from "@/src/services/RestService";
 import { apiErrorMessage } from '@/src/i18n/apiError';
 import { apiBaseUrl } from "@/src/utils/apiBaseUrl";
 import { useIsFocused } from "expo-router";
-import { usePageVisible } from "@/src/hooks/useSidecarFrames";
+import { usePageVisible } from "@/src/hooks/usePageVisible";
 
 const MAX_API_KEYS = 10;
 

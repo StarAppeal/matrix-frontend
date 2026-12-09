@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
-import { FrameSource, SidecarStatus, usePageVisible } from "@/src/hooks/useSidecarFrames";
+import { FrameSource, SidecarStatus } from "@/src/hooks/useSidecarFrames";
+import { usePageVisible } from "@/src/hooks/usePageVisible";
 import { DemoFrames, loadDemoFrames } from "@/src/utils/demoFrames";
 
 export function usePrefersReducedMotion() {
