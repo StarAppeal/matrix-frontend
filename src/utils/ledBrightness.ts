@@ -5,7 +5,9 @@ export function brightnessToPwm(percent: number): number {
     return Math.max(1, Math.floor((255 * p * p) / 10_000));
 }
 
-// The browser view is never dimmed below a quarter, otherwise low settings would look black
+// LEDs emit light linear to the PWM duty cycle, screens expect gamma-encoded values; without the
+// encoding 50 % looked like a greyed-out preview. Never dimmed below a quarter, or low settings would look black.
+const SCREEN_GAMMA = 2.2;
 export function displayBrightnessFactor(percent: number): number {
-    return 0.25 + 0.75 * (brightnessToPwm(percent) / 255);
+    return 0.25 + 0.75 * Math.pow(brightnessToPwm(percent) / 255, 1 / SCREEN_GAMMA);
 }

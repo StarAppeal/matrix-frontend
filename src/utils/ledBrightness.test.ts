@@ -24,4 +24,8 @@ describe('displayBrightnessFactor', () => {
         const factors = [10, 30, 50, 70, 90].map(displayBrightnessFactor);
         expect([...factors].sort((a, b) => a - b)).toEqual(factors);
     });
+
+    it('shows half brightness as clearly lit, not greyed out', () => {
+        expect(displayBrightnessFactor(50)).toBeGreaterThan(0.6);
+    });
 });
