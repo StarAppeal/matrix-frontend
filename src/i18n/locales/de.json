@@ -385,6 +385,8 @@
     "openApp": "Zur App",
     "developers": "Für Entwickler",
     "demoLabel": "Aufgezeichnete Vorschau der Matrix: Uhr, Text, Musik, Haustier und Game of Life",
+    "videoTitle": "Die echte Matrix",
+    "videoLabel": "Video der echten Matrix: Uhr, Game of Life, Bilder, Haustier und die Entwickler-API",
     "features": {
       "setup": {
         "title": "Einrichtung per QR-Code",
