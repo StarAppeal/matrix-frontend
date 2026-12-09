@@ -39,10 +39,21 @@ describe('GuestBanner', () => {
         expect(screen.getByText('Demo access · expires in 1 hour')).toBeTruthy();
     });
 
-    it('ends the guest session and returns to the login', async () => {
+    it('asks before ending the demo', async () => {
         await render(<GuestBanner />);
         await fireEvent.press(screen.getByText('End'));
+        expect(screen.getByText('End the demo?')).toBeTruthy();
+        expect(mockAuth.logout).not.toHaveBeenCalled();
+
+        await fireEvent.press(screen.getByText('Cancel'));
+        expect(mockAuth.logout).not.toHaveBeenCalled();
+    });
+
+    it('ends the guest session after confirming and returns to the landing page', async () => {
+        await render(<GuestBanner />);
+        await fireEvent.press(screen.getByText('End'));
+        await fireEvent.press(screen.getByText('End demo'));
         expect(mockAuth.logout).toHaveBeenCalledTimes(1);
-        expect(mockReplace).toHaveBeenCalledWith('/login');
+        expect(mockReplace).toHaveBeenCalledWith('/welcome');
     });
 });

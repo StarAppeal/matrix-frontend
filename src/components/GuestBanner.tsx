@@ -1,20 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/src/stores/authStore";
 import { isGuestUser } from "@/src/model/User";
 import { hoursLeft } from "@/src/utils/guestSession";
 import { useColors } from "@/src/hooks/useColors";
 import ThemedButton from "@/src/components/themed/ThemedButton";
+import { useLogout } from "@/src/hooks/useLogout";
 
 const TICK_MS = 60_000;
 
 export default function GuestBanner() {
     const user = useAuth((s) => s.authenticatedUser);
-    const logout = useAuth((s) => s.logout);
-    const router = useRouter();
+    const { requestLogout, confirmDialog } = useLogout();
     const { t } = useTranslation();
     const { colors } = useColors();
     const [now, setNow] = useState(() => Date.now());
@@ -29,7 +28,6 @@ export default function GuestBanner() {
     if (!isGuest) return null;
 
     const hours = hoursLeft(user?.guestExpiresAt, now);
-    const end = () => logout().then(() => router.replace("/login"));
 
     return (
         <View
@@ -40,7 +38,8 @@ export default function GuestBanner() {
             <Text className="flex-1 text-sm font-medium text-onSurface dark:text-onSurface-dark">
                 {t("guest.banner", { count: hours })}
             </Text>
-            <ThemedButton mode="text" compact className="my-0" title={t("guest.end")} onPress={end} />
+            <ThemedButton mode="text" compact className="my-0" title={t("guest.end")} onPress={requestLogout} />
+            {confirmDialog}
         </View>
     );
 }

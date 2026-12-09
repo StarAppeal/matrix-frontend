@@ -390,6 +390,12 @@
         "title": "Try the API",
         "description": "Further down you find ready-made curl commands with your demo key."
       }
+    },
+    "endDemo": "End demo",
+    "endConfirm": {
+      "title": "End the demo?",
+      "description": "The demo access and everything you created in it are deleted right away. You can start a new demo afterwards.",
+      "confirm": "End demo"
     }
   },
   "legal": {

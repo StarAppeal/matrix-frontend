@@ -16,7 +16,7 @@ import { useIsWide } from "@/src/hooks/useIsWide";
 import { useMatrixStore } from "@/src/stores";
 import { useAuth } from "@/src/stores/authStore";
 import { restService } from "@/src/services/RestService";
-import { storage } from "@/src/utils/secureStorage";
+import { pixelDraftKey, storage } from "@/src/utils/secureStorage";
 import { decodeFrame, encodeFrame, FRAME_BYTES, framesEqual, Rgb, sameColor } from "@/src/utils/pixelArt";
 
 const LIVE_DEBOUNCE_MS = 300;
@@ -58,8 +58,7 @@ export default function PixelScreen() {
     const { load } = editor;
     const ready = loadState === "ready";
 
-    // Per user, so a shared browser doesn't show someone else's drawing
-    const draftKey = `pixelDraft:${uuid}`;
+    const draftKey = pixelDraftKey(uuid);
 
     const sendFrame = async () => {
         const sent = editor.getFrame().slice();

@@ -390,6 +390,12 @@
         "title": "API ausprobieren",
         "description": "Weiter unten findest du fertige curl-Befehle mit deinem Demo-Schlüssel."
       }
+    },
+    "endDemo": "Demo beenden",
+    "endConfirm": {
+      "title": "Demo beenden?",
+      "description": "Der Demo-Zugang und alles, was du darin angelegt hast, werden sofort gelöscht. Danach kannst du eine neue Demo starten.",
+      "confirm": "Demo beenden"
     }
   },
   "legal": {

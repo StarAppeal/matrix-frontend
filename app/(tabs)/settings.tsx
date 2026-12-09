@@ -12,7 +12,7 @@ import CustomModal from "@/src/components/themed/CustomModal";
 import { useAuth } from "@/src/stores/authStore";
 import { View, Text, Pressable, ScrollView } from "react-native";
 import ThemedButton from "@/src/components/themed/ThemedButton";
-import { useRouter } from "expo-router";
+import { useLogout } from "@/src/hooks/useLogout";
 import { useTranslation } from "react-i18next";
 import {useShallow} from "zustand/react/shallow";
 import { useThemeStore } from "@/src/stores/themeStore";
@@ -21,12 +21,11 @@ import { isGuestUser } from "@/src/model/User";
 import LegalLinks from "@/src/components/LegalLinks";
 
 export default function SettingsScreen() {
-    const { authenticatedUser, logout, refreshUser } = useAuth(useShallow((s) => ({
+    const { authenticatedUser, refreshUser } = useAuth(useShallow((s) => ({
         authenticatedUser: s.authenticatedUser,
-        logout: s.logout,
         refreshUser: s.refreshUser,
     })));
-    const router = useRouter();
+    const { requestLogout, confirmDialog } = useLogout();
     const { t } = useTranslation();
     // Credentials, Last.fm and key management are closed to guests (the backend answers 403)
     const isGuest = isGuestUser(authenticatedUser);
@@ -199,13 +198,10 @@ export default function SettingsScreen() {
             <View className="mt-auto pt-4">
                 <ThemedButton
                     mode="outlined"
-                    title={t('settings.logout')}
-                    onPress={() => {
-                        logout().then(() => {
-                            router.replace("/login");
-                        });
-                    }}
+                    title={isGuest ? t('guest.endDemo') : t('settings.logout')}
+                    onPress={requestLogout}
                 />
+                {confirmDialog}
                 <View className="mt-4">
                     <LegalLinks />
                 </View>

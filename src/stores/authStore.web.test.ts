@@ -49,3 +49,31 @@ it('logs out locally even if the logout request fails', async () => {
     expect(useAuthStore.getState()).toMatchObject({ isAuthenticated: false, authenticatedUser: null });
     expect(useMatrixStore.getState().matrixState.global.mode).toBe('idle');
 });
+
+describe('local data on logout', () => {
+    const uuidUser = { ...user, uuid: 'uuid-1' } as unknown as User;
+
+    beforeEach(() => {
+        logoutApi.mockResolvedValue({ ok: true, data: {} });
+        localStorage.setItem('pixelDraft:uuid-1', 'draft');
+        localStorage.setItem('modeBeforeIdle', 'clock');
+        localStorage.setItem('language', 'de');
+        useAuthStore.setState({ isAuthenticated: true, authenticatedUser: uuidUser });
+    });
+    afterEach(() => localStorage.clear());
+
+    it('removes the drawing draft and the saved mode, but not the language', async () => {
+        await useAuthStore.getState().logout();
+
+        expect(localStorage.getItem('pixelDraft:uuid-1')).toBeNull();
+        expect(localStorage.getItem('modeBeforeIdle')).toBeNull();
+        expect(localStorage.getItem('language')).toBe('de');
+    });
+
+    it('keeps them when the session ended on its own', async () => {
+        await useAuthStore.getState().logout({ keepLocalData: true });
+
+        expect(localStorage.getItem('pixelDraft:uuid-1')).toBe('draft');
+        expect(localStorage.getItem('modeBeforeIdle')).toBe('clock');
+    });
+});
