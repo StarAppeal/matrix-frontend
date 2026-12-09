@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
-import { FrameSource, SidecarStatus, usePageVisible } from "@/src/hooks/useSidecarFrames";
+import { FrameSource, SidecarStatus } from "@/src/hooks/useSidecarFrames";
+import { usePageVisible } from "@/src/hooks/usePageVisible";
 import { DemoFrames, loadDemoFrames } from "@/src/utils/demoFrames";
 
-function usePrefersReducedMotion() {
+export function usePrefersReducedMotion() {
     const [reduced, setReduced] = useState(false);
     useEffect(() => {
         if (Platform.OS !== "web" || typeof window === "undefined" || !window.matchMedia) return;

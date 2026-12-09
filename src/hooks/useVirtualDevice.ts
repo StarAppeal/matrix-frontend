@@ -4,10 +4,10 @@ import { Device, restService } from "@/src/services/RestService";
 
 const RETRY_DELAY_MS = 5000;
 
-/** The user's virtual device: undefined while loading (also while a failed load is retried), null if there is none. */
-export function useVirtualDevice() {
+/** All devices of the user: undefined while loading (also while a failed load is retried). */
+export function useDevices() {
     const isFocused = useIsFocused();
-    const [device, setDevice] = useState<Device | null | undefined>(undefined);
+    const [devices, setDevices] = useState<Device[] | undefined>(undefined);
 
     useEffect(() => {
         if (!isFocused) return;
@@ -19,7 +19,7 @@ export function useVirtualDevice() {
                 .then((res) => {
                     if (cancelled) return;
                     if (res.ok) {
-                        setDevice(res.data.find((d) => d.kind === "virtual") ?? null);
+                        setDevices(res.data);
                     }
                 })
                 .catch((e) => {
@@ -35,5 +35,11 @@ export function useVirtualDevice() {
         };
     }, [isFocused]);
 
-    return device;
+    return devices;
+}
+
+/** The user's virtual device: undefined while loading (also while a failed load is retried), null if there is none. */
+export function useVirtualDevice() {
+    const devices = useDevices();
+    return devices === undefined ? undefined : (devices.find((d) => d.kind === "virtual") ?? null);
 }

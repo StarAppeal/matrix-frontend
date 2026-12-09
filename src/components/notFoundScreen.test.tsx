@@ -4,12 +4,14 @@ import NotFoundScreen from '@/app/+not-found';
 import i18n from '@/src/i18n';
 
 const mockRouter = { replace: jest.fn() };
+let mockPathname = '/does-not-exist';
 
-jest.mock('expo-router', () => ({ useRouter: () => mockRouter, usePathname: () => '/does-not-exist' }));
+jest.mock('expo-router', () => ({ useRouter: () => mockRouter, usePathname: () => mockPathname }));
 jest.mock('@/src/components/themed/ThemedBackground', () => ({ children }: { children: React.ReactNode }) => children);
 
 beforeEach(async () => {
     jest.clearAllMocks();
+    mockPathname = '/does-not-exist';
     await i18n.changeLanguage('en');
 });
 
@@ -25,5 +27,11 @@ describe('NotFoundScreen', () => {
         await render(<NotFoundScreen />);
         await fireEvent.press(screen.getByText('Go to the start page'));
         expect(mockRouter.replace).toHaveBeenCalledWith('/');
+    });
+
+    it('drops direction overrides from the path', async () => {
+        mockPathname = '/\u202Etxt.exe';
+        await render(<NotFoundScreen />);
+        expect(screen.getByText('/txt.exe')).toBeTruthy();
     });
 });

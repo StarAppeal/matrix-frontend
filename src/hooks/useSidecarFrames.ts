@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
 import { restService } from "@/src/services/RestService";
 import { canInflateRaw, inflateRaw } from "@/src/utils/inflateFrame";
+import { usePageVisible } from "@/src/hooks/usePageVisible";
 
 const PREVIEW_WS_URL = process.env.EXPO_PUBLIC_PREVIEW_WS_URL!;
 const RECONNECT_BASE_DELAY_MS = 1000;
@@ -34,19 +35,6 @@ export class FrameSource {
             this.listeners.delete(listener);
         };
     }
-}
-
-export function usePageVisible() {
-    const [visible, setVisible] = useState(
-        Platform.OS !== "web" || typeof document === "undefined" || document.visibilityState === "visible"
-    );
-    useEffect(() => {
-        if (Platform.OS !== "web" || typeof document === "undefined") return;
-        const update = () => setVisible(document.visibilityState === "visible");
-        document.addEventListener("visibilitychange", update);
-        return () => document.removeEventListener("visibilitychange", update);
-    }, []);
-    return visible;
 }
 
 interface Options {

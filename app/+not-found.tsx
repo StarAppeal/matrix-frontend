@@ -7,6 +7,9 @@ import ThemedButton from "@/src/components/themed/ThemedButton";
 import PixelWordmark from "@/src/components/PixelWordmark";
 import PageTitle from "@/src/components/PageTitle";
 
+// Direction overrides (e.g. U+202E) would show "txt.exe" as "exe.txt"
+const BIDI_CONTROLS = /[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+
 export default function NotFoundScreen() {
     const { t } = useTranslation();
     const router = useRouter();
@@ -24,8 +27,9 @@ export default function NotFoundScreen() {
                     <Text className="text-sm text-center text-muted dark:text-muted-dark">
                         {t("notFound.description")}
                     </Text>
-                    <Text selectable className="text-xs font-mono text-center text-muted dark:text-muted-dark">
-                        {pathname}
+                    {/* break-all: a long path without spaces would otherwise widen the page on phones */}
+                    <Text selectable className="text-xs font-mono text-center break-all text-muted dark:text-muted-dark">
+                        {pathname.replace(BIDI_CONTROLS, "")}
                     </Text>
                 </View>
                 <ThemedButton mode="contained" icon="home" title={t("notFound.home")} onPress={() => router.replace("/")} />

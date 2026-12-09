@@ -35,6 +35,15 @@ describe('AddDeviceForm', () => {
         expect(pairDevice).not.toHaveBeenCalled();
     });
 
+    it('says how many characters of the code are missing', async () => {
+        await render(<AddDeviceForm onPaired={onPaired} onCancel={onCancel} />);
+        expect(screen.getByText('6 more characters')).toBeTruthy();
+        await enter('K7F-2Q');
+        expect(screen.getByText('1 more character')).toBeTruthy();
+        await enter('K7F-2QX');
+        expect(screen.queryByText(/more character/)).toBeNull();
+    });
+
     it.each(['K7F-2QX', 'k7f 2qx', 'K7F2QX'])('accepts the complete code %s', async (code) => {
         pairDevice.mockResolvedValue({ ok: true, data: { id: 'd1' } });
         await render(<AddDeviceForm onPaired={onPaired} onCancel={onCancel} />);

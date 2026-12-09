@@ -44,7 +44,7 @@ const colors = {
         dark: '#FAFAF9',
     },
     muted: {
-        DEFAULT: '#78716C',
+        DEFAULT: '#6B645F',
         dark: '#A8A29E',
     },
     // Card and divider borders

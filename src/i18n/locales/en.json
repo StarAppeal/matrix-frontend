@@ -15,7 +15,10 @@
     "saveError": "Save failed",
     "connectionError": "Connection error",
     "selectColor": "Pick color",
-    "retry": "Try again"
+    "retry": "Try again",
+    "sentToMatrix": "Sent to the matrix.",
+    "savedNoDevice": "Saved. No matrix is connected yet to show it.",
+    "savedOffline": "Saved. Your matrix is offline and will show it once it is back online."
   },
   "tabs": {
     "home": "Home",
@@ -61,7 +64,9 @@
       "left": "Left",
       "center": "Center",
       "right": "Right",
-      "textColor": "Text color"
+      "textColor": "Text color",
+      "emptyHint": "Enter a text to send it.",
+      "unsupportedHint": "The matrix can't display these characters: {{chars}}"
     },
     "imageScreen": {
       "title": "Images",
@@ -110,7 +115,7 @@
     "tamagotchiScreen": {
       "title": "Pet",
       "subtitle": "Your virtual pet",
-      "hunger": "Hunger",
+      "hunger": "Fullness",
       "happiness": "Happiness",
       "energy": "Energy",
       "hygiene": "Hygiene",
@@ -120,7 +125,22 @@
       "wakeUp": "Wake up",
       "sleep": "Sleep",
       "dead": "Your pet has died.",
-      "revive": "Revive"
+      "revive": "Revive",
+      "statusLabel": "Right now:",
+      "status": {
+        "IDLE_HAPPY": "Happy",
+        "IDLE_SAD": "Sad",
+        "IDLE_TIRED": "Tired",
+        "SLEEPING": "Asleep",
+        "EATING": "Eating",
+        "PLAYING": "Playing",
+        "CLEANING": "Getting cleaned",
+        "AWAKING": "Waking up",
+        "DEAD": "Dead"
+      },
+      "busyHint": "While your pet is eating, playing or getting cleaned, the next action waits a few seconds.",
+      "sleepingHint": "While asleep it can't eat, play or get cleaned. Wake it up first.",
+      "actionFailed": "That didn't work. Please try again."
     },
     "pixelScreen": {
       "title": "Drawing",
@@ -138,7 +158,8 @@
       "loadError": "The current drawing could not be loaded.",
       "draftLoaded": "Unsent draft loaded. The matrix may show a different image.",
       "discardDraft": "Discard draft"
-    }
+    },
+    "idle": "Off"
   },
   "login": {
     "title": "LED Matrix",
@@ -154,12 +175,16 @@
     "welcome": "Hi{{name}}",
     "quickSettings": "Quick settings",
     "saving": "Saving...",
-    "energySaving": "Energy saving",
-    "energySavingDescription": "Turns the matrix display off immediately",
     "currentMode": "Current mode",
-    "displayOff": "Display off",
     "chooseMode": "Choose mode",
-    "brightness": "Brightness"
+    "brightness": "Brightness",
+    "matrixOn": "Matrix on",
+    "matrixOnDescription": "Off turns all LEDs off. Sending a mode turns it back on.",
+    "onboarding": {
+      "title": "No matrix connected yet",
+      "description": "Create a virtual matrix: it runs in your browser and shows everything the real matrix would show. Connect a real matrix with “Add device”.",
+      "previewLabel": "Example: Game of Life on the matrix"
+    }
   },
   "password": {
     "fillAllFields": "Please fill in all fields.",
@@ -205,7 +230,9 @@
       "searchPlaceholder": "Search city",
       "searching": "Searching...",
       "searchButton": "Search",
-      "unknownCountry": "Unknown country"
+      "unknownCountry": "Unknown country",
+      "noResults": "No place found. Check the spelling or search for a larger town nearby.",
+      "searchFailed": "The search didn't work. Please try again."
     },
     "apiKeys": {
       "title": "Developer API",
@@ -256,7 +283,9 @@
       "invalidCode": "The code is invalid or expired. The matrix shows a new code once it runs out.",
       "tooManyAttempts": "Too many attempts. Please wait a few minutes.",
       "limitReached": "You have already connected the maximum number of devices. Remove one first.",
-      "failed": "The matrix could not be connected."
+      "failed": "The matrix could not be connected.",
+      "codeMissing_one": "1 more character",
+      "codeMissing_other": "{{count}} more characters"
     },
     "rename": {
       "button": "Rename",
@@ -306,7 +335,8 @@
       "GUEST_LIMIT_REACHED": "The demo is busy right now. Please try again later.",
       "GUEST_FORBIDDEN": "Not available in demo access.",
       "GUEST_FILE_LIMIT_REACHED": "Demo access can store at most 5 images.",
-      "GUEST_FILE_TOO_LARGE": "Images in demo access can be at most 5 MB."
+      "GUEST_FILE_TOO_LARGE": "Images in demo access can be at most 5 MB.",
+      "PET_BUSY": "Your pet is busy right now. Try again in a few seconds."
     },
     "status": {
       "401": "Not signed in.",
@@ -325,7 +355,8 @@
     "busy": "Busy right now, try again in a moment",
     "noDevice": "You don't have a virtual matrix yet. Create one under “Devices”.",
     "draft": "Draft",
-    "live": "Live"
+    "live": "Live",
+    "unknownDevice": "This matrix doesn't exist or doesn't belong to your account."
   },
   "guest": {
     "tryLive": "Try it live",
@@ -343,30 +374,41 @@
       "sampleText": "Hello from the terminal!",
       "copy": "Copy command"
     },
-    "tour": {
-      "progress": "{{step}}/{{total}}",
-      "next": "Next",
-      "skip": "Skip",
-      "done": "Done",
-      "pet": {
-        "title": "Meet your pet",
-        "description": "It lives on the matrix and needs you: feed it, play with it, and put it to bed.",
-        "action": "Look after it"
-      },
-      "modes": {
-        "title": "Switch modes",
-        "description": "Text, images, music, clock, Game of Life and more: choose what the matrix shows.",
-        "action": "View modes"
-      },
-      "text": {
-        "title": "Write some text",
-        "description": "Write a scrolling text and watch it appear on the live matrix.",
-        "action": "Write text"
-      },
-      "api": {
-        "title": "Try the API",
-        "description": "Further down you find ready-made curl commands with your demo key."
-      }
+    "endDemo": "End demo",
+    "endConfirm": {
+      "title": "End the demo?",
+      "description": "The demo access and everything you created in it are deleted right away. You can start a new demo afterwards.",
+      "confirm": "End demo"
+    }
+  },
+  "tour": {
+    "progress": "{{step}}/{{total}}",
+    "next": "Next",
+    "skip": "Skip",
+    "done": "Done",
+    "pet": {
+      "title": "Meet your pet",
+      "description": "It lives on the matrix and needs you: feed it, play with it, and put it to bed.",
+      "action": "Look after it"
+    },
+    "modes": {
+      "title": "Switch modes",
+      "description": "Text, images, music, clock, Game of Life and more: choose what the matrix shows.",
+      "action": "View modes"
+    },
+    "text": {
+      "title": "Write some text",
+      "description": "Write a scrolling text, check it in the preview and send it to your matrix.",
+      "action": "Write text"
+    },
+    "guestApi": {
+      "title": "Try the API",
+      "description": "Further down you find ready-made curl commands with your demo key."
+    },
+    "accountApi": {
+      "title": "Control it by script",
+      "description": "In the settings, create a key under “Developer API” and send text or images to your matrix with curl.",
+      "action": "Go to settings"
     }
   },
   "legal": {

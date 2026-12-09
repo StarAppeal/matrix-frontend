@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next";
 import AuthenticatedWrapper from "@/src/components/AuthenticatedWrapper";
 import LiveMatrix from "@/src/components/LiveMatrix";
 import PageTitle from "@/src/components/PageTitle";
-import { useVirtualDevice } from "@/src/hooks/useVirtualDevice";
+import { useDevices } from "@/src/hooks/useVirtualDevice";
+import ThemedButton from "@/src/components/themed/ThemedButton";
 
 const CONTROLS_HIDE_MS = 3000;
 
@@ -62,9 +63,16 @@ function LiveScreen() {
     const { t } = useTranslation();
     const router = useRouter();
     const params = useLocalSearchParams<{ device?: string }>();
-    const virtualDevice = useVirtualDevice();
-    const deviceId = params.device ?? virtualDevice?.id;
-    const controlsVisible = useControlsVisible();
+    const devices = useDevices();
+    const virtualDevices = devices?.filter((d) => d.kind === "virtual");
+    // Only virtual devices stream frames; anything else (typo, someone else's link) would wait forever
+    const deviceId = devices === undefined
+        ? undefined
+        : params.device
+            ? virtualDevices?.find((d) => d.id === params.device)?.id
+            : virtualDevices?.[0]?.id;
+    const notFound = devices !== undefined && !deviceId;
+    const controlsVisible = useControlsVisible() || notFound;
 
     useWakeLock();
 
@@ -80,8 +88,13 @@ function LiveScreen() {
                 <View className="w-full h-full max-w-[100vh] max-h-[100vw] aspect-square p-4">
                     <LiveMatrix deviceId={deviceId} className="w-full h-full" bezel={false} showBadge={false} />
                 </View>
-            ) : virtualDevice === null ? (
-                <Text className="text-white/60 text-sm font-mono px-6 text-center">{t('live.noDevice')}</Text>
+            ) : notFound ? (
+                <View className="items-center gap-4 px-6">
+                    <Text className="text-white/60 text-sm font-mono text-center">
+                        {params.device ? t('live.unknownDevice') : t('live.noDevice')}
+                    </Text>
+                    <ThemedButton mode="contained" icon="home" title={t('notFound.home')} onPress={() => router.replace("/")} />
+                </View>
             ) : null}
 
             {controlsVisible ? (

@@ -8,15 +8,22 @@ export type ThemedTextInputProps = TextInputProps & {
     description?: string;
     error?: boolean;
     className?: string;
+    // Shows "used / maxLength" next to the hint
+    showCounter?: boolean;
 };
 
 const ThemedTextInput = forwardRef<any, ThemedTextInputProps>(
-    ({ errorText, description, error, className, style, ...props }, ref) => {
+    ({ errorText, description, error, className, style, showCounter, ...props }, ref) => {
         const { colors } = useColors();
 
         if (__DEV__ && error && !errorText) {
             console.warn("ThemedTextInput: error is set but errorText is missing");
         }
+
+        const hint = error ? errorText : description;
+        const counter = showCounter && props.maxLength !== undefined
+            ? `${props.value?.length ?? 0}/${props.maxLength}`
+            : null;
 
         return (
             <View className={`w-full my-2 ${className || ''}`}>
@@ -27,18 +34,20 @@ const ThemedTextInput = forwardRef<any, ThemedTextInputProps>(
                     style={[{ backgroundColor: colors.surface }, style]}
                     outlineStyle={{ borderRadius: 8 }}
                     error={error}
+                    // Paper's floating label is not tied to the input, so screen readers would only get the placeholder
+                    accessibilityLabel={typeof props.label === "string" ? props.label : undefined}
                     {...props}
                     ref={ref}
                 />
-                {description && !error ? (
-                    <Text className="text-sm pt-2 px-1 text-muted dark:text-muted-dark">
-                        {description}
-                    </Text>
-                ) : null}
-                {error && errorText ? (
-                    <Text className="text-sm pt-2 px-1 text-error dark:text-error-dark">
-                        {errorText}
-                    </Text>
+                {hint || counter ? (
+                    <View className="flex-row gap-3 pt-2 px-1">
+                        <Text className={`flex-1 text-sm ${error ? "text-error dark:text-error-dark" : "text-muted dark:text-muted-dark"}`}>
+                            {hint}
+                        </Text>
+                        {counter ? (
+                            <Text className="text-xs font-mono pt-0.5 text-muted dark:text-muted-dark">{counter}</Text>
+                        ) : null}
+                    </View>
                 ) : null}
             </View>
         );

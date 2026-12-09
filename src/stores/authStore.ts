@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { Platform } from 'react-native';
 import { isAxiosError } from 'axios';
-import { storage } from '@/src/utils/secureStorage';
+import { MODE_BEFORE_IDLE_KEY, pixelDraftKey, storage } from '@/src/utils/secureStorage';
 import { isGuestUser, User } from '@/src/model/User';
 import { GUEST_TOUR_DONE_KEY, guestKeyStorage } from '@/src/utils/guestSession';
 import { ApiError, restService, setTokenProvider, setUnauthorizedHandler } from '@/src/services/RestService';
@@ -38,7 +38,8 @@ interface AuthState {
     // Actions
     login: (username: string, password: string, stayLoggedIn?: boolean) => Promise<void>;
     loginAsGuest: () => Promise<void>;
-    logout: () => Promise<void>;
+    // keepLocalData: the session ended on its own (e.g. expired), so drafts in this browser stay for the next login
+    logout: (options?: { keepLocalData?: boolean }) => Promise<void>;
     // preserveDrafts (default) keeps unsaved mode edits; false replaces the whole matrix state.
     // maxAgeMs skips the request when the user was loaded more recently than that.
     refreshUser: (options?: { preserveDrafts?: boolean; maxAgeMs?: number }) => Promise<void>;
@@ -193,7 +194,8 @@ export const useAuthStore = create<AuthState>()(
                 }
             },
 
-            logout: async () => {
+            logout: async ({ keepLocalData = false } = {}) => {
+                const uuid = get().authenticatedUser?.uuid;
                 try {
                     // Native has no cookie to clear, but a guest still has to free its demo slot
                     if (Platform.OS === 'web' || isGuestUser(get().authenticatedUser)) {
@@ -203,6 +205,11 @@ export const useAuthStore = create<AuthState>()(
                     // The server session may outlive this, but the user still has to be logged out locally
                 } finally {
                     guestKeyStorage.clear().catch(() => {});
+                    if (!keepLocalData) {
+                        // Someone else may use this browser next
+                        if (uuid) storage.removeItem(pixelDraftKey(uuid)).catch(() => {});
+                        storage.removeItem(MODE_BEFORE_IDLE_KEY).catch(() => {});
+                    }
                     useMatrixStore.getState().resetToDefaults();
                     set({
                         token: null,
@@ -290,7 +297,7 @@ async function fetchUserAndInitMatrix(matrixUpdate: 'replace' | 'preserveDrafts'
 // while isAuthenticated is not yet true, and the guard keeps parallel 401s from logging out twice.
 setUnauthorizedHandler(() => {
     if (useAuthStore.getState().isAuthenticated) {
-        useAuthStore.getState().logout();
+        useAuthStore.getState().logout({ keepLocalData: true });
     }
 });
 

@@ -16,7 +16,7 @@ import { useIsWide } from "@/src/hooks/useIsWide";
 import { useMatrixStore } from "@/src/stores";
 import { useAuth } from "@/src/stores/authStore";
 import { restService } from "@/src/services/RestService";
-import { storage } from "@/src/utils/secureStorage";
+import { pixelDraftKey, storage } from "@/src/utils/secureStorage";
 import { decodeFrame, encodeFrame, FRAME_BYTES, framesEqual, Rgb, sameColor } from "@/src/utils/pixelArt";
 
 const LIVE_DEBOUNCE_MS = 300;
@@ -58,8 +58,7 @@ export default function PixelScreen() {
     const { load } = editor;
     const ready = loadState === "ready";
 
-    // Per user, so a shared browser doesn't show someone else's drawing
-    const draftKey = `pixelDraft:${uuid}`;
+    const draftKey = uuid ? pixelDraftKey(uuid) : null;
 
     const sendFrame = async () => {
         const sent = editor.getFrame().slice();
@@ -69,7 +68,7 @@ export default function PixelScreen() {
             setGlobalMode("pixel");
             setDraftLoaded(false);
             // Edits made while the request ran are not on the matrix yet and stay in the draft
-            if (framesEqual(sent, editor.getFrame())) await storage.removeItem(draftKey);
+            if (draftKey && framesEqual(sent, editor.getFrame())) await storage.removeItem(draftKey);
         }
         return response;
     };
@@ -101,7 +100,7 @@ export default function PixelScreen() {
     };
 
     const onCommit = useEffectEvent(() => {
-        storage.setItem(draftKey, encodeFrame(editor.getFrame())).catch(() => undefined);
+        if (draftKey) storage.setItem(draftKey, encodeFrame(editor.getFrame())).catch(() => undefined);
         if (live) scheduleLiveSend(sendLive, LIVE_DEBOUNCE_MS);
     });
 
@@ -110,7 +109,7 @@ export default function PixelScreen() {
     }, [editor.commits]);
 
     useEffect(() => {
-        if (!uuid || !isWeb) return;
+        if (!draftKey || !isWeb) return;
         let cancelled = false;
 
         (async () => {
@@ -131,7 +130,7 @@ export default function PixelScreen() {
         return () => {
             cancelled = true;
         };
-    }, [uuid, isWeb, draftKey, load, loadAttempt]);
+    }, [isWeb, draftKey, load, loadAttempt]);
 
     const reload = () => {
         setLoadState("loading");
@@ -139,7 +138,7 @@ export default function PixelScreen() {
     };
 
     const discardDraft = async () => {
-        await storage.removeItem(draftKey);
+        if (draftKey) await storage.removeItem(draftKey);
         setDraftLoaded(false);
         reload();
     };

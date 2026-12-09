@@ -1,12 +1,13 @@
-import React, { useRef, useState } from "react";
+import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { TextInputInstance, Platform } from "react-native";
 import ThemedTextInput, { ThemedTextInputProps } from "@/src/components/themed/ThemedTextInput";
 import { TextInput as PaperTextInput } from "react-native-paper";
 
-export default function PasswordInput(props: ThemedTextInputProps) {
+const PasswordInput = forwardRef<any, ThemedTextInputProps>((props, ref) => {
     const [hidePass, setHidePass] = useState(true);
     const [cursorPosition, setCursorPosition] = useState<number | null>(null);
     const inputRef = useRef<TextInputInstance>(null);
+    useImperativeHandle(ref, () => inputRef.current as TextInputInstance, []);
 
     const isWeb = Platform.OS === "web";
 
@@ -45,4 +46,8 @@ export default function PasswordInput(props: ThemedTextInputProps) {
             }
         />
     );
-}
+});
+
+PasswordInput.displayName = "PasswordInput";
+
+export default PasswordInput;

@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from "react";
-import {Text, View, useWindowDimensions} from "react-native";
+import React, {useEffect, useRef, useState} from "react";
+import {Text, TextInputInstance, View, useWindowDimensions} from "react-native";
 
 import ThemedBackground from "../src/components/themed/ThemedBackground";
 import PixelWordmark from "@/src/components/PixelWordmark";
@@ -35,6 +35,7 @@ export default function LoginScreen() {
     const [stayLoggedIn, setStayLoggedIn] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [missingFields, setMissingFields] = useState(false);
+    const passwordRef = useRef<TextInputInstance | null>(null);
     // At 5px the wordmark is 323px wide and overflows phones narrower than ~360px
     const wordmarkPixel = useWindowDimensions().width < 400 ? 4 : 5;
 
@@ -86,7 +87,13 @@ export default function LoginScreen() {
                         label={t('login.username')}
                         returnKeyType="next"
                         value={username}
-                        onChangeText={setUsername}
+                        onChangeText={(value) => {
+                            setUsername(value);
+                            setMissingFields(false);
+                        }}
+                        // Enter moves on to the password instead of dropping the focus
+                        submitBehavior="submit"
+                        onSubmitEditing={() => passwordRef.current?.focus()}
                         error={!!error && error?.field === "username"}
                         errorText={error?.message}
                         autoCapitalize="none"
@@ -94,9 +101,14 @@ export default function LoginScreen() {
 
                     <PasswordInput
                         label={t('login.password')}
+                        ref={passwordRef}
                         returnKeyType="done"
                         value={password}
-                        onChangeText={setPassword}
+                        onChangeText={(value) => {
+                            setPassword(value);
+                            setMissingFields(false);
+                        }}
+                        onSubmitEditing={onLoginPressed}
                         error={!!error && error?.field === "password"}
                         errorText={error?.message}
                         autoComplete="password"

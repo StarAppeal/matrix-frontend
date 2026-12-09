@@ -54,7 +54,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 heading: "6. Cookie und Speicher im Browser",
                 blocks: [
                     "Nach der Anmeldung setzen wir das Cookie „auth-token“. Es enthält dein Anmeldetoken, ist für Skripte nicht lesbar und gilt 24 Stunden, mit „Angemeldet bleiben“ 30 Tage, im Demo-Zugang bis zu dessen Ablauf.",
-                    "Im Speicher deines Browsers (localStorage) merken wir uns die gewählte Sprache, die Darstellung (hell oder dunkel), unfertige Zeichnungen (unter deiner Kontokennung), den Modus vor dem Ruhezustand und ob du die Einführung im Demo-Zugang schon gesehen hast. Im Demo-Zugang liegt der Demo-API-Schlüssel nur für die Dauer des Tabs im sessionStorage. In der App für Mobilgeräte liegt das Anmeldetoken im geschützten Speicher des Geräts.",
+                    "Im Speicher deines Browsers (localStorage) merken wir uns die gewählte Sprache, die Darstellung (hell oder dunkel), unfertige Zeichnungen (unter deiner Kontokennung) und den Modus vor dem Ausschalten, beides bis du dich abmeldest, und ob du die Einführung schon gesehen hast. Im Demo-Zugang liegt der Demo-API-Schlüssel nur für die Dauer des Tabs im sessionStorage. In der App für Mobilgeräte liegt das Anmeldetoken im geschützten Speicher des Geräts.",
                     "Diese Speicherungen sind für den Dienst, den du ausdrücklich nutzt, unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Andere Cookies setzen wir nicht.",
                 ],
             },
@@ -175,7 +175,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDocument> = {
                 heading: "6. Cookie and browser storage",
                 blocks: [
                     "After you sign in we set the cookie “auth-token”. It holds your sign-in token, cannot be read by scripts and is valid for 24 hours, 30 days with “Stay logged in”, and in the demo until the demo expires.",
-                    "Your browser's storage (localStorage) keeps your chosen language, theme (light or dark), unfinished drawings (under your account identifier), the mode before idle and whether you have seen the demo introduction. In the demo, the demo API key is kept in sessionStorage for the lifetime of the tab only. In the mobile app, the sign-in token is kept in the device's protected storage.",
+                    "Your browser's storage (localStorage) keeps your chosen language, theme (light or dark), unfinished drawings (under your account identifier) and the mode before switching off, both until you log out, and whether you have seen the introduction. In the demo, the demo API key is kept in sessionStorage for the lifetime of the tab only. In the mobile app, the sign-in token is kept in the device's protected storage.",
                     "This storage is strictly necessary for the service you explicitly use (§ 25(2) no. 2 TDDDG). We set no other cookies.",
                 ],
             },

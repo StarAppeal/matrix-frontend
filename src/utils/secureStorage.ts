@@ -7,6 +7,8 @@ const hasLocalStorage = () => typeof localStorage !== "undefined";
 
 export const LANGUAGE_KEY = "language";
 export const MODE_BEFORE_IDLE_KEY = "modeBeforeIdle";
+// Per user, so a shared browser doesn't show someone else's drawing
+export const pixelDraftKey = (uuid: string) => `pixelDraft:${uuid}`;
 
 // Web: localStorage, native: SecureStore. Shape matches zustand's StateStorage.
 export const storage = {

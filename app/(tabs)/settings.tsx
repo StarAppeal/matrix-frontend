@@ -4,6 +4,7 @@ import LanguageSwitcher from "@/src/components/LanguageSwitcher";
 import ChangePasswordFeature from "@/src/components/ChangePasswordFeature";
 import ApiKeysFeature from "@/src/components/ApiKeysFeature";
 import Card from "@/src/components/Card";
+import Banner from "@/src/components/Banner";
 import SwitchRow from "@/src/components/SwitchRow";
 import DialogCard from "@/src/components/DialogCard";
 import ThemedTextInput from "@/src/components/themed/ThemedTextInput";
@@ -12,7 +13,7 @@ import CustomModal from "@/src/components/themed/CustomModal";
 import { useAuth } from "@/src/stores/authStore";
 import { View, Text, Pressable, ScrollView } from "react-native";
 import ThemedButton from "@/src/components/themed/ThemedButton";
-import { useRouter } from "expo-router";
+import { useLogout } from "@/src/hooks/useLogout";
 import { useTranslation } from "react-i18next";
 import {useShallow} from "zustand/react/shallow";
 import { useThemeStore } from "@/src/stores/themeStore";
@@ -20,14 +21,16 @@ import { apiErrorMessage } from '@/src/i18n/apiError';
 import { isGuestUser } from "@/src/model/User";
 import LegalLinks from "@/src/components/LegalLinks";
 
+// Last.fm usernames are 2 to 15 characters long
+const LASTFM_USERNAME_MAX_LENGTH = 15;
+
 export default function SettingsScreen() {
-    const { authenticatedUser, logout, refreshUser } = useAuth(useShallow((s) => ({
+    const { authenticatedUser, refreshUser } = useAuth(useShallow((s) => ({
         authenticatedUser: s.authenticatedUser,
-        logout: s.logout,
         refreshUser: s.refreshUser,
     })));
-    const router = useRouter();
-    const { t } = useTranslation();
+    const { requestLogout, confirmDialog } = useLogout();
+    const { t, i18n } = useTranslation();
     // Credentials, Last.fm and key management are closed to guests (the backend answers 403)
     const isGuest = isGuestUser(authenticatedUser);
     const isDark = useThemeStore((s) => s.isDark);
@@ -37,6 +40,9 @@ export default function SettingsScreen() {
     const [locationResults, setLocationResults] = useState<LocationResult[]>([]);
     const [isSearching, setIsSearching] = useState(false);
     const [isLocationModalVisible, setIsLocationModalVisible] = useState(false);
+    const [locationMessage, setLocationMessage] = useState<{ variant: "info" | "error"; text: string } | null>(null);
+    // The geocoder answers with English names ("Cologne"); local_names has them per language
+    const localName = (loc: LocationResult) => loc.local_names?.[i18n.language] ?? loc.name;
 
     const [lastFmInput, setLastFmInput] = useState("");
     const [isLastFmLoading, setIsLastFmLoading] = useState(false);
@@ -80,25 +86,38 @@ export default function SettingsScreen() {
     const searchLocation = async () => {
         if (!locationQuery.trim()) return;
         setIsSearching(true);
+        setLocationMessage(null);
         try {
             const res = await restService.searchLocations(locationQuery.trim());
             if (res.ok) {
-                setLocationResults(res.data.locations || []);
+                const locations = res.data.locations || [];
+                setLocationResults(locations);
+                if (locations.length === 0) setLocationMessage({ variant: "info", text: t('settings.locationModal.noResults') });
+            } else {
+                setLocationResults([]);
+                setLocationMessage({ variant: "error", text: apiErrorMessage(res.data, t('settings.locationModal.searchFailed')) });
             }
         } catch (e) {
             console.error("Location search failed", e);
+            setLocationMessage({ variant: "error", text: t('common.connectionError') });
         } finally {
             setIsSearching(false);
         }
     };
 
     const applyLocation = async (loc: LocationResult) => {
+        setLocationMessage(null);
         try {
-            await restService.updateSelfLocation({ name: loc.name, lat: loc.lat, lon: loc.lon });
+            const res = await restService.updateSelfLocation({ name: localName(loc), lat: loc.lat, lon: loc.lon });
+            if (!res.ok) {
+                setLocationMessage({ variant: "error", text: apiErrorMessage(res.data, t('common.saveError')) });
+                return;
+            }
             await refreshUser();
             closeAndResetModal();
         } catch (e) {
             console.error("Location update failed", e);
+            setLocationMessage({ variant: "error", text: t('common.connectionError') });
         }
     };
 
@@ -106,6 +125,7 @@ export default function SettingsScreen() {
         setIsLocationModalVisible(false);
         setLocationResults([]);
         setLocationQuery("");
+        setLocationMessage(null);
     };
 
     return (
@@ -174,6 +194,7 @@ export default function SettingsScreen() {
                             errorText={lastFmError}
                             autoCapitalize="none"
                             autoCorrect={false}
+                            maxLength={LASTFM_USERNAME_MAX_LENGTH}
                             returnKeyType="done"
                             onSubmitEditing={handleSaveLastFm}
                             className="my-0"
@@ -199,13 +220,10 @@ export default function SettingsScreen() {
             <View className="mt-auto pt-4">
                 <ThemedButton
                     mode="outlined"
-                    title={t('settings.logout')}
-                    onPress={() => {
-                        logout().then(() => {
-                            router.replace("/login");
-                        });
-                    }}
+                    title={isGuest ? t('guest.endDemo') : t('settings.logout')}
+                    onPress={requestLogout}
                 />
+                {confirmDialog}
                 <View className="mt-4">
                     <LegalLinks />
                 </View>
@@ -224,7 +242,10 @@ export default function SettingsScreen() {
                             <ThemedTextInput
                                 label={t('settings.locationModal.searchPlaceholder')}
                                 value={locationQuery}
-                                onChangeText={setLocationQuery}
+                                onChangeText={(text) => {
+                                    setLocationQuery(text);
+                                    setLocationMessage(null);
+                                }}
                                 onSubmitEditing={searchLocation}
                                 returnKeyType="search"
                                 autoFocus
@@ -240,6 +261,8 @@ export default function SettingsScreen() {
                         />
                     </View>
 
+                    {locationMessage ? <Banner variant={locationMessage.variant} message={locationMessage.text} className="mt-4" /> : null}
+
                     {locationResults.length > 0 ? (
                         <ScrollView className="mt-4 max-h-72">
                             <View className="gap-2">
@@ -248,10 +271,11 @@ export default function SettingsScreen() {
                                         key={`${loc.name}-${idx}`}
                                         onPress={() => applyLocation(loc)}
                                         accessibilityRole="button"
+                                        accessibilityLabel={localName(loc)}
                                         className="rounded-lg p-3 bg-surfaceVariant dark:bg-surfaceVariant-dark hover:bg-accentContainer dark:hover:bg-accentContainer-dark active:opacity-80"
                                     >
                                         <Text className="text-sm text-onSurface dark:text-onSurface-dark font-semibold">
-                                            {loc.name}
+                                            {localName(loc)}
                                         </Text>
                                         <Text className="text-xs text-muted dark:text-muted-dark mt-0.5">
                                             {loc.country ?? t('settings.locationModal.unknownCountry')}{loc.state ? `, ${loc.state}` : ""}
