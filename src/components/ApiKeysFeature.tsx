@@ -9,6 +9,8 @@ import ThemedTextInput from "@/src/components/themed/ThemedTextInput";
 import { ApiKey, restService } from "@/src/services/RestService";
 import { apiErrorMessage } from '@/src/i18n/apiError';
 import { apiBaseUrl } from "@/src/utils/apiBaseUrl";
+import { useIsFocused } from "expo-router";
+import { usePageVisible } from "@/src/hooks/useSidecarFrames";
 
 const MAX_API_KEYS = 10;
 
@@ -25,8 +27,13 @@ export default function ApiKeysFeature() {
 
     const creatingRef = useRef(false);
     const [loadAttempt, setLoadAttempt] = useState(0);
+    // Reloads on coming back to the screen or the browser tab, so "last used" follows calls made meanwhile
+    const isFocused = useIsFocused();
+    const isVisible = usePageVisible();
+    const isActive = isFocused && isVisible;
 
     useEffect(() => {
+        if (!isActive) return;
         let cancelled = false;
         restService
             .getApiKeys()
@@ -39,7 +46,7 @@ export default function ApiKeysFeature() {
         return () => {
             cancelled = true;
         };
-    }, [t, loadAttempt]);
+    }, [t, loadAttempt, isActive]);
 
     const retryLoad = () => {
         setError(null);
