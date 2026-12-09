@@ -225,7 +225,9 @@
       "searchPlaceholder": "Search city",
       "searching": "Searching...",
       "searchButton": "Search",
-      "unknownCountry": "Unknown country"
+      "unknownCountry": "Unknown country",
+      "noResults": "No place found. Check the spelling or search for a larger town nearby.",
+      "searchFailed": "The search didn't work. Please try again."
     },
     "apiKeys": {
       "title": "Developer API",

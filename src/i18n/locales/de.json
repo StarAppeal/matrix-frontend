@@ -225,7 +225,9 @@
       "searchPlaceholder": "Stadt suchen",
       "searching": "Suche...",
       "searchButton": "Standort suchen",
-      "unknownCountry": "Land unbekannt"
+      "unknownCountry": "Land unbekannt",
+      "noResults": "Kein Ort gefunden. Prüf die Schreibweise oder such nach einer größeren Stadt in der Nähe.",
+      "searchFailed": "Die Suche hat nicht geklappt. Versuch es noch einmal."
     },
     "apiKeys": {
       "title": "Entwickler-API",
