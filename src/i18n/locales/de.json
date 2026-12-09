@@ -115,7 +115,7 @@
     "tamagotchiScreen": {
       "title": "Haustier",
       "subtitle": "Dein virtuelles Haustier",
-      "hunger": "Hunger",
+      "hunger": "Sättigung",
       "happiness": "Glück",
       "energy": "Energie",
       "hygiene": "Hygiene",
@@ -125,7 +125,22 @@
       "wakeUp": "Aufwecken",
       "sleep": "Schlafen",
       "dead": "Dein Haustier ist gestorben.",
-      "revive": "Wiederbeleben"
+      "revive": "Wiederbeleben",
+      "statusLabel": "Gerade:",
+      "status": {
+        "IDLE_HAPPY": "Zufrieden",
+        "IDLE_SAD": "Traurig",
+        "IDLE_TIRED": "Müde",
+        "SLEEPING": "Schläft",
+        "EATING": "Frisst",
+        "PLAYING": "Spielt",
+        "CLEANING": "Wird geputzt",
+        "AWAKING": "Wacht auf",
+        "DEAD": "Tot"
+      },
+      "busyHint": "Solange dein Haustier frisst, spielt oder geputzt wird, wartet die nächste Aktion ein paar Sekunden.",
+      "sleepingHint": "Im Schlaf kann es nicht fressen, spielen oder geputzt werden. Weck es dafür auf.",
+      "actionFailed": "Das hat nicht geklappt. Versuch es noch einmal."
     },
     "pixelScreen": {
       "title": "Zeichnen",
@@ -313,7 +328,8 @@
       "GUEST_LIMIT_REACHED": "Die Demo ist gerade ausgelastet. Bitte versuche es später erneut.",
       "GUEST_FORBIDDEN": "Im Demo-Zugang nicht verfügbar.",
       "GUEST_FILE_LIMIT_REACHED": "Im Demo-Zugang kannst du höchstens 5 Bilder speichern.",
-      "GUEST_FILE_TOO_LARGE": "Im Demo-Zugang dürfen Bilder höchstens 5 MB groß sein."
+      "GUEST_FILE_TOO_LARGE": "Im Demo-Zugang dürfen Bilder höchstens 5 MB groß sein.",
+      "PET_BUSY": "Dein Haustier ist gerade beschäftigt. Versuch es in ein paar Sekunden noch einmal."
     },
     "status": {
       "401": "Nicht angemeldet.",

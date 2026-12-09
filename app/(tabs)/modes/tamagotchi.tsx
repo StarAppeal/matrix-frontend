@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {View, Text} from "react-native";
 import {useIsFocused} from "expo-router";
 import {restService, TamagotchiResponse} from "@/src/services/RestService";
@@ -8,6 +8,12 @@ import Banner from "@/src/components/Banner";
 import {useTimeout} from "@/src/hooks/useTimeout";
 import {useTranslation} from "react-i18next";
 import { apiErrorMessage } from '@/src/i18n/apiError';
+
+const POLL_INTERVAL_MS = 10 * 1000;
+// The backend plays these as a 4 s animation and refuses other actions meanwhile
+const BUSY_STATUSES = ["EATING", "PLAYING", "CLEANING", "AWAKING"];
+const BUSY_RECHECK_MS = 4500;
+const KNOWN_STATUSES = ["IDLE_HAPPY", "IDLE_SAD", "IDLE_TIRED", "SLEEPING", "DEAD", ...BUSY_STATUSES];
 
 function ProgressBar({label, value}: { label: string, value: number }) {
     const colorClass = value < 25 ? "bg-error dark:bg-error-dark" : "bg-primary";
@@ -32,6 +38,10 @@ export default function TamagotchiScreen() {
     const [loadingAction, setLoadingAction] = useState(false);
     const [actionError, setActionError] = useState<string | null>(null);
     const scheduleUnlock = useTimeout();
+    const scheduleRecheck = useTimeout();
+    // Bumped to load the stats again right away
+    const [reloadKey, setReloadKey] = useState(0);
+    const reload = useCallback(() => setReloadKey((key) => key + 1), []);
 
     useEffect(() => {
         if (!isFocused) return;
@@ -49,12 +59,18 @@ export default function TamagotchiScreen() {
         };
 
         fetchStats();
-        const interval = setInterval(fetchStats, 10 * 1000);
+        const interval = setInterval(fetchStats, POLL_INTERVAL_MS);
         return () => {
             cancelled = true;
             clearInterval(interval);
         };
-    }, [isFocused]);
+    }, [isFocused, reloadKey]);
+
+    const isBusy = !!stats && BUSY_STATUSES.includes(stats.status);
+    // Without this the buttons would stay locked until the next poll
+    useEffect(() => {
+        if (isBusy && isFocused) scheduleRecheck(reload, BUSY_RECHECK_MS);
+    }, [isBusy, isFocused, stats, reload, scheduleRecheck]);
 
     const performAction = async (action: "feed" | "play" | "clean" | "sleep" | "awake" | "revive") => {
         setLoadingAction(true);
@@ -71,7 +87,8 @@ export default function TamagotchiScreen() {
             if (res?.ok && res.data) {
                 setStats(res.data);
             } else {
-                setActionError(res && !res.ok ? apiErrorMessage(res.data, t('common.error')) : t('common.error'));
+                setActionError(res && !res.ok ? apiErrorMessage(res.data, t('modes.tamagotchiScreen.actionFailed')) : t('modes.tamagotchiScreen.actionFailed'));
+                if (res && !res.ok && res.data.code === "PET_BUSY") reload();
             }
         } catch (e) {
             console.error(`Tamagotchi action "${action}" failed`, e);
@@ -83,6 +100,10 @@ export default function TamagotchiScreen() {
 
     const isDead = stats?.status === "DEAD";
     const isSleeping = stats?.status === "SLEEPING";
+    const actionsLocked = loadingAction || isDead || isBusy;
+    const statusLabel = stats && !isDead && KNOWN_STATUSES.includes(stats.status)
+        ? t(`modes.tamagotchiScreen.status.${stats.status}`)
+        : null;
 
     return (
         <ModeScreenLayout
@@ -92,7 +113,14 @@ export default function TamagotchiScreen() {
             hidePreview={true}
             disableSave={false}
         >
-            <View className="mb-4">
+            {statusLabel ? (
+                <View className="flex-row items-center gap-2" accessibilityLiveRegion="polite">
+                    <Text className="text-sm text-muted dark:text-muted-dark">{t('modes.tamagotchiScreen.statusLabel')}</Text>
+                    <Text className="text-sm font-semibold text-onSurface dark:text-onSurface-dark">{statusLabel}</Text>
+                </View>
+            ) : null}
+
+            <View>
                 <ProgressBar label={t('modes.tamagotchiScreen.hunger')} value={stats?.hunger || 0}/>
                 <ProgressBar label={t('modes.tamagotchiScreen.energy')} value={stats?.energy || 0}/>
                 <ProgressBar label={t('modes.tamagotchiScreen.happiness')} value={stats?.happiness || 0}/>
@@ -106,7 +134,7 @@ export default function TamagotchiScreen() {
                         title={t('modes.tamagotchiScreen.feed')}
                         icon="food-apple"
                         onPress={() => performAction("feed")}
-                        disabled={loadingAction || isDead || isSleeping}
+                        disabled={actionsLocked || isSleeping}
                     />
                 </View>
                 <View className="w-[48%]">
@@ -115,7 +143,7 @@ export default function TamagotchiScreen() {
                         title={t('modes.tamagotchiScreen.play')}
                         icon="tennis-ball"
                         onPress={() => performAction("play")}
-                        disabled={loadingAction || isDead || isSleeping}
+                        disabled={actionsLocked || isSleeping}
                     />
                 </View>
                 <View className="w-[48%]">
@@ -124,7 +152,7 @@ export default function TamagotchiScreen() {
                         title={t('modes.tamagotchiScreen.clean')}
                         icon="shower"
                         onPress={() => performAction("clean")}
-                        disabled={loadingAction || isDead || isSleeping}
+                        disabled={actionsLocked || isSleeping}
                     />
                 </View>
                 <View className="w-[48%]">
@@ -133,20 +161,25 @@ export default function TamagotchiScreen() {
                         title={isSleeping ? t('modes.tamagotchiScreen.wakeUp') : t('modes.tamagotchiScreen.sleep')}
                         icon={isSleeping ? "weather-sunny" : "weather-night"}
                         onPress={() => performAction((isSleeping ? "awake" : "sleep"))}
-                        disabled={loadingAction || isDead}
+                        disabled={actionsLocked}
                     />
                 </View>
             </View>
 
-            {actionError && <Banner message={actionError} className="mt-4"/>}
+            {isBusy ? (
+                <Text className="text-xs text-muted dark:text-muted-dark">{t('modes.tamagotchiScreen.busyHint')}</Text>
+            ) : isSleeping ? (
+                <Text className="text-xs text-muted dark:text-muted-dark">{t('modes.tamagotchiScreen.sleepingHint')}</Text>
+            ) : null}
 
-            {isDead && (
+            {actionError ? <Banner message={actionError}/> : null}
+
+            {isDead ? (
                 <>
-                <Banner message={t('modes.tamagotchiScreen.dead')} className="mt-4"/>
-            <ThemedButton mode="contained" title={t('modes.tamagotchiScreen.revive')} onPress={() => performAction("revive")
-            } />
+                    <Banner message={t('modes.tamagotchiScreen.dead')}/>
+                    <ThemedButton mode="contained" title={t('modes.tamagotchiScreen.revive')} onPress={() => performAction("revive")}/>
                 </>
-            )}
+            ) : null}
         </ModeScreenLayout>
     );
 }

@@ -115,7 +115,7 @@
     "tamagotchiScreen": {
       "title": "Pet",
       "subtitle": "Your virtual pet",
-      "hunger": "Hunger",
+      "hunger": "Fullness",
       "happiness": "Happiness",
       "energy": "Energy",
       "hygiene": "Hygiene",
@@ -125,7 +125,22 @@
       "wakeUp": "Wake up",
       "sleep": "Sleep",
       "dead": "Your pet has died.",
-      "revive": "Revive"
+      "revive": "Revive",
+      "statusLabel": "Right now:",
+      "status": {
+        "IDLE_HAPPY": "Happy",
+        "IDLE_SAD": "Sad",
+        "IDLE_TIRED": "Tired",
+        "SLEEPING": "Asleep",
+        "EATING": "Eating",
+        "PLAYING": "Playing",
+        "CLEANING": "Getting cleaned",
+        "AWAKING": "Waking up",
+        "DEAD": "Dead"
+      },
+      "busyHint": "While your pet is eating, playing or getting cleaned, the next action waits a few seconds.",
+      "sleepingHint": "While asleep it can't eat, play or get cleaned. Wake it up first.",
+      "actionFailed": "That didn't work. Please try again."
     },
     "pixelScreen": {
       "title": "Drawing",
@@ -313,7 +328,8 @@
       "GUEST_LIMIT_REACHED": "The demo is busy right now. Please try again later.",
       "GUEST_FORBIDDEN": "Not available in demo access.",
       "GUEST_FILE_LIMIT_REACHED": "Demo access can store at most 5 images.",
-      "GUEST_FILE_TOO_LARGE": "Images in demo access can be at most 5 MB."
+      "GUEST_FILE_TOO_LARGE": "Images in demo access can be at most 5 MB.",
+      "PET_BUSY": "Your pet is busy right now. Try again in a few seconds."
     },
     "status": {
       "401": "Not signed in.",
