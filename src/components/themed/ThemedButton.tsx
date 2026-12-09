@@ -40,6 +40,7 @@ export default function ThemedButton({ mode, style, title, icon, className, comp
             buttonColor={buttonColor}
             textColor={textColor}
             compact={compact}
+            accessibilityLabel={title}
             {...props}
         >
             {title}

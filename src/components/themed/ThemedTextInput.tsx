@@ -27,6 +27,8 @@ const ThemedTextInput = forwardRef<any, ThemedTextInputProps>(
                     style={[{ backgroundColor: colors.surface }, style]}
                     outlineStyle={{ borderRadius: 8 }}
                     error={error}
+                    // Paper's floating label is not tied to the input, so screen readers would only get the placeholder
+                    accessibilityLabel={typeof props.label === "string" ? props.label : undefined}
                     {...props}
                     ref={ref}
                 />
