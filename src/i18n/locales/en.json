@@ -350,7 +350,8 @@
     "busy": "Busy right now, try again in a moment",
     "noDevice": "You don't have a virtual matrix yet. Create one under “Devices”.",
     "draft": "Draft",
-    "live": "Live"
+    "live": "Live",
+    "unknownDevice": "This matrix doesn't exist or doesn't belong to your account."
   },
   "guest": {
     "tryLive": "Try it live",

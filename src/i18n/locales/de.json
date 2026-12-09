@@ -350,7 +350,8 @@
     "busy": "Gerade ausgelastet, versuche es gleich wieder",
     "noDevice": "Du hast noch keine virtuelle Matrix. Lege unter „Geräte“ eine an.",
     "draft": "Entwurf",
-    "live": "Live"
+    "live": "Live",
+    "unknownDevice": "Diese Matrix gibt es nicht, oder sie gehört nicht zu deinem Konto."
   },
   "guest": {
     "tryLive": "Live ausprobieren",
