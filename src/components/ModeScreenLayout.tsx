@@ -39,6 +39,8 @@ interface ModeScreenLayoutProps {
     additionalBinaryPayload?: ArrayBuffer | null;
     // Replaces sending the whole matrix state, for modes whose content is not part of it
     onSave?: () => Promise<ApiResponse<unknown>>;
+    // Writes local input to the store before the state is sent
+    beforeSave?: () => void;
     children?: ReactNode;
 }
 
@@ -52,6 +54,7 @@ export default function ModeScreenLayout({
     warningText,
     additionalBinaryPayload,
     onSave,
+    beforeSave,
     children
 }: ModeScreenLayoutProps) {
     const { colors } = useColors();
@@ -67,7 +70,10 @@ export default function ModeScreenLayout({
     const [view, setView] = useState<"draft" | "live">("draft");
 
     // Saving shows what arrived on the matrix; editing again goes back to the draft
-    const saveState = useSaveToMatrix(mode, onSave, () => setView("live"), savedMessage(t, devices));
+    const saveToMatrix = useSaveToMatrix(mode, onSave, () => setView("live"), savedMessage(t, devices));
+    const saveState = beforeSave
+        ? { ...saveToMatrix, save: () => { beforeSave(); return saveToMatrix.save(); } }
+        : saveToMatrix;
 
     const modeConfig = useMatrixStore((s) => s.matrixState[mode as keyof typeof s.matrixState]);
     const draftInputs = useRef({ modeConfig, additionalPayload, additionalBinaryPayload });
