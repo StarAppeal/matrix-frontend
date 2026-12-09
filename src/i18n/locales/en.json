@@ -61,7 +61,9 @@
       "left": "Left",
       "center": "Center",
       "right": "Right",
-      "textColor": "Text color"
+      "textColor": "Text color",
+      "emptyHint": "Enter a text to send it.",
+      "unsupportedHint": "The matrix can't display these characters: {{chars}}"
     },
     "imageScreen": {
       "title": "Images",
@@ -256,7 +258,9 @@
       "invalidCode": "The code is invalid or expired. The matrix shows a new code once it runs out.",
       "tooManyAttempts": "Too many attempts. Please wait a few minutes.",
       "limitReached": "You have already connected the maximum number of devices. Remove one first.",
-      "failed": "The matrix could not be connected."
+      "failed": "The matrix could not be connected.",
+      "codeMissing_one": "1 more character",
+      "codeMissing_other": "{{count}} more characters"
     },
     "rename": {
       "button": "Rename",

@@ -5,7 +5,7 @@ import ThemedTextInput from "@/src/components/themed/ThemedTextInput";
 import Banner from "@/src/components/Banner";
 import DialogCard from "@/src/components/DialogCard";
 import { Device, restService } from "@/src/services/RestService";
-import { isCompletePairingCode } from "@/src/utils/pairingCode";
+import { isCompletePairingCode, normalizePairingCode, PAIRING_CODE_LENGTH } from "@/src/utils/pairingCode";
 
 interface Props {
     onPaired: (device: Device) => void;
@@ -20,6 +20,8 @@ export default function AddDeviceForm({ onPaired, onCancel }: Props) {
     const [isPairing, setIsPairing] = useState(false);
 
     const canSubmit = isCompletePairingCode(code) && !isPairing;
+    // Says why "Connect" stays disabled
+    const missingChars = Math.max(0, PAIRING_CODE_LENGTH - normalizePairingCode(code).length);
 
     const handlePair = async () => {
         if (!canSubmit) return;
@@ -79,6 +81,7 @@ export default function AddDeviceForm({ onPaired, onCancel }: Props) {
                 autoCorrect={false}
                 autoFocus
                 maxLength={9}
+                description={missingChars > 0 ? t('devices.add.codeMissing', { count: missingChars }) : undefined}
                 returnKeyType="go"
                 onSubmitEditing={handlePair}
             />
@@ -88,6 +91,7 @@ export default function AddDeviceForm({ onPaired, onCancel }: Props) {
                 value={name}
                 onChangeText={setName}
                 maxLength={40}
+                showCounter
                 returnKeyType="go"
                 onSubmitEditing={handlePair}
             />

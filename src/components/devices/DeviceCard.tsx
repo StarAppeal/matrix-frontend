@@ -169,6 +169,7 @@ export default function DeviceCard({ device, onChanged }: Props) {
                         value={newName}
                         onChangeText={setNewName}
                         maxLength={40}
+                        showCounter
                         autoFocus
                         returnKeyType="done"
                         onSubmitEditing={rename}

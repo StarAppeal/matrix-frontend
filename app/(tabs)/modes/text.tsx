@@ -7,6 +7,7 @@ import ThemedSegmentedButtons from "@/src/components/themed/ThemedSegmentedButto
 import ModeScreenLayout from "@/src/components/ModeScreenLayout";
 import FieldLabel from "@/src/components/FieldLabel";
 import {useTranslation} from "react-i18next";
+import {isBlankText, MAX_TEXT_LENGTH, unsupportedCharacters} from "@/src/utils/matrixText";
 
 type TextProps = MatrixState['text'];
 
@@ -19,16 +20,28 @@ export default function TextScreen() {
         updateModeConfig('text', prop);
     };
 
+    const isBlank = isBlankText(textConfig.text);
+    const unsupported = unsupportedCharacters(textConfig.text);
+    const hint = isBlank
+        ? t('modes.textScreen.emptyHint')
+        : unsupported.length > 0
+            ? t('modes.textScreen.unsupportedHint', {chars: unsupported.join(' ')})
+            : undefined;
+
     return (
         <ModeScreenLayout
             mode="text"
             title={t('modes.textScreen.title')}
             subtitle={t('modes.textScreen.subtitle')}
+            disableSave={isBlank}
         >
             <ThemedTextInput
                 label={t('modes.textScreen.yourText')}
                 value={textConfig.text}
                 onChangeText={(text) => updateTextProp({text})}
+                maxLength={MAX_TEXT_LENGTH}
+                showCounter
+                description={hint}
                 className="my-0"
             />
 

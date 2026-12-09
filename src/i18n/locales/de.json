@@ -61,7 +61,9 @@
       "left": "Links",
       "center": "Mitte",
       "right": "Rechts",
-      "textColor": "Textfarbe"
+      "textColor": "Textfarbe",
+      "emptyHint": "Gib einen Text ein, um ihn zu senden.",
+      "unsupportedHint": "Diese Zeichen kann die Matrix nicht darstellen: {{chars}}"
     },
     "imageScreen": {
       "title": "Bilder",
@@ -256,7 +258,9 @@
       "invalidCode": "Der Code ist ungültig oder abgelaufen. Die Matrix zeigt nach Ablauf automatisch einen neuen Code an.",
       "tooManyAttempts": "Zu viele Versuche. Bitte warte ein paar Minuten.",
       "limitReached": "Du hast schon die maximale Anzahl an Geräten verbunden. Entferne erst ein Gerät.",
-      "failed": "Die Matrix konnte nicht verbunden werden."
+      "failed": "Die Matrix konnte nicht verbunden werden.",
+      "codeMissing_one": "Noch 1 Zeichen",
+      "codeMissing_other": "Noch {{count}} Zeichen"
     },
     "rename": {
       "button": "Umbenennen",
