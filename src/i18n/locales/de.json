@@ -375,6 +375,12 @@
     "back": "Zurück",
     "privacyMore": "Mehr dazu im Datenschutz"
   },
+  "notFound": {
+    "code": "Fehler 404",
+    "title": "Seite nicht gefunden",
+    "description": "Unter dieser Adresse gibt es nichts. Vielleicht ist der Link veraltet oder vertippt.",
+    "home": "Zur Startseite"
+  },
   "landing": {
     "pageTitle": "LED Matrix – ein 64 × 64-LED-Display, das du selbst programmierst",
     "metaDescription": "Eine LED-Matrix mit 64 × 64 Pixeln, App und offener HTTP-API für Pixel, Bilder und Text. Im Browser ohne Hardware ausprobieren.",
