@@ -93,7 +93,6 @@ export default function LoginScreen() {
                         }}
                         // Enter moves on to the password instead of dropping the focus
                         submitBehavior="submit"
-                        blurOnSubmit={false}
                         onSubmitEditing={() => passwordRef.current?.focus()}
                         error={!!error && error?.field === "username"}
                         errorText={error?.message}
