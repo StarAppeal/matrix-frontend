@@ -14,6 +14,7 @@ import LegalLinks, { PrivacyLink } from "@/src/components/LegalLinks";
 import PixelWordmark from "@/src/components/PixelWordmark";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import DemoMatrix from "@/src/components/landing/DemoMatrix";
+import LandingVideo from "@/src/components/landing/LandingVideo";
 import { useAuth, useAuthStore } from "@/src/stores/authStore";
 import { useThemeStore } from "@/src/stores/themeStore";
 import { useColors } from "@/src/hooks/useColors";
@@ -165,6 +166,8 @@ export default function LandingScreen() {
                         />
                     ))}
                 </View>
+
+                <LandingVideo />
 
                 <Card title={t("landing.interest.title")} description={t("landing.interest.text")}>
                     <View className="self-start">

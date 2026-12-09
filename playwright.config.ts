@@ -26,6 +26,7 @@ export default defineConfig({
             EXPO_PUBLIC_API_URL: `${BASE_URL}/api`,
             EXPO_PUBLIC_PREVIEW_WS_URL: "ws://localhost:1/unused",
             EXPO_PUBLIC_GUEST_ACCESS: "true",
+            EXPO_PUBLIC_MEDIA_URL: "https://media.example.com",
         },
     },
 });

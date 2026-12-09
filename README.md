@@ -52,6 +52,7 @@ All are inlined at build time; change them, then restart the dev server or rebui
 | `EXPO_PUBLIC_API_URL` | Backend base URL including `/api`. May be relative on the web (`/api`) |
 | `EXPO_PUBLIC_PREVIEW_WS_URL` | WebSocket URL of the preview sidecar |
 | `EXPO_PUBLIC_GUEST_ACCESS` | `true` shows the "Try it live" button; the backend needs `GUEST_ACCESS_ENABLED=true` as well. Stays off while the imprint still has placeholders (see below) |
+| `EXPO_PUBLIC_MEDIA_URL` | Public R2 address with `landing-en.mp4` and `landing-de.mp4`. Without it, the landing page shows no video |
 
 ## Scripts
 

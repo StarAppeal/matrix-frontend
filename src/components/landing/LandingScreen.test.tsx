@@ -24,6 +24,7 @@ jest.mock('@/src/legal/operator', () => ({
     hasOperatorPlaceholders: () => mockOperatorPlaceholders,
 }));
 jest.mock('@/src/components/landing/DemoMatrix', () => () => null);
+jest.mock('@/src/components/landing/LandingVideo', () => () => null);
 jest.mock('@/src/components/PixelWordmark', () => () => null);
 jest.mock('@/src/components/themed/ThemedBackground', () => ({ children }: { children: React.ReactNode }) => children);
 jest.mock('@/src/utils/openUrl', () => ({ openMailto: jest.fn(), openExternal: jest.fn() }));

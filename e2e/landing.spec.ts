@@ -16,6 +16,20 @@ test("shows the landing page with the recorded demo on the start page", async ({
     await expect(page).toHaveURL(/\/login/);
 });
 
+test("offers the video without loading it before play", async ({page}) => {
+    await mockBackend(page, {loggedIn: false});
+    const requested: string[] = [];
+    page.on("request", (r) => requested.push(r.url()));
+    await page.goto("/welcome");
+
+    const video = page.getByLabel(/^Video of the real matrix/);
+    await expect(video).toBeVisible();
+    await expect(video).toHaveAttribute("src", "https://media.example.com/landing-en.mp4");
+    const poster = await page.request.get((await video.getAttribute("poster"))!);
+    expect(poster.headers()["content-type"]).toBe("image/jpeg");
+    expect(requested.filter((url) => url.endsWith(".mp4"))).toEqual([]);
+});
+
 test("gives link previews a title, a description and an image without running JavaScript", async ({request}) => {
     const html = await (await request.get("/")).text();
     expect(html).toContain('property="og:title" content="LED Matrix – a 64 × 64 LED display you program yourself"');
