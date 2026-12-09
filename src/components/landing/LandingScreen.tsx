@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Text, View, useWindowDimensions } from "react-native";
-import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import Head from "expo-router/head";
 import { useTranslation } from "react-i18next";
@@ -11,38 +10,32 @@ import Banner from "@/src/components/Banner";
 import IconButton from "@/src/components/IconButton";
 import LanguageSwitcher from "@/src/components/LanguageSwitcher";
 import LegalLinks, { PrivacyLink } from "@/src/components/LegalLinks";
+import PixelBitmap from "@/src/components/PixelBitmap";
 import PixelWordmark from "@/src/components/PixelWordmark";
 import ThemedButton from "@/src/components/themed/ThemedButton";
 import DemoMatrix from "@/src/components/landing/DemoMatrix";
 import LandingVideo, { hasLandingVideo } from "@/src/components/landing/LandingVideo";
+import { PIXEL_ICONS } from "@/src/components/landing/pixelIcons";
 import { useAuth, useAuthStore } from "@/src/stores/authStore";
 import { useThemeStore } from "@/src/stores/themeStore";
-import { useColors } from "@/src/hooks/useColors";
 import { isGuestAccessEnabled } from "@/src/utils/guestSession";
 import { openMailto } from "@/src/utils/openUrl";
 import { restService } from "@/src/services/RestService";
 
 export const INTEREST_EMAIL = "interest@starappeal.tech";
 
-const FEATURES = [
-    { key: "setup", icon: "wifi" },
-    { key: "modes", icon: "grid" },
-    { key: "api", icon: "code" },
-    { key: "virtual", icon: "monitor" },
-] as const;
+const FEATURES = ["setup", "modes", "api", "virtual"] as const;
 
-function Feature({ icon, title, text }: { icon: keyof typeof Feather.glyphMap; title: string; text: string }) {
-    const { colors } = useColors();
+// Free on the background instead of in a card: cards are kept for the sections where you do something
+function Feature({ icon, title, text, first }: { icon: string[]; title: string; text: string; first: boolean }) {
     return (
-        <Card className="flex-1 min-w-[220px]">
-            <View className="w-10 h-10 rounded-lg bg-surfaceVariant dark:bg-surfaceVariant-dark items-center justify-center">
-                <Feather name={icon} size={20} color={colors.onSurface} />
-            </View>
+        <View className={`flex-1 gap-4 ${first ? "" : "border-t border-outline dark:border-outline-dark pt-8 md:border-t-0 md:pt-0"}`}>
+            <PixelBitmap rows={icon} pixel={3} />
             <View className="gap-1">
                 <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark">{title}</Text>
                 <Text className="text-sm leading-6 text-muted dark:text-muted-dark">{text}</Text>
             </View>
-        </Card>
+        </View>
     );
 }
 
@@ -79,7 +72,7 @@ export default function LandingScreen() {
     // The video of the real matrix is the strongest picture, so it takes the top spot and the
     // recorded virtual matrix moves into its own section further down
     const withVideo = hasLandingVideo();
-    const features = withVideo ? FEATURES.filter(({ key }) => key !== "virtual") : FEATURES;
+    const features = withVideo ? FEATURES.filter((key) => key !== "virtual") : FEATURES;
 
     const startGuest = async () => {
         if (startingGuest) return;
@@ -172,13 +165,14 @@ export default function LandingScreen() {
                     </View>
                 </View>
 
-                <View className="flex-row flex-wrap gap-4">
-                    {features.map(({ key, icon }) => (
+                <View className="flex-col md:flex-row gap-8 md:gap-10">
+                    {features.map((key, i) => (
                         <Feature
                             key={key}
-                            icon={icon}
+                            icon={PIXEL_ICONS[key]}
                             title={t(`landing.features.${key}.title`)}
                             text={t(`landing.features.${key}.text`)}
+                            first={i === 0}
                         />
                     ))}
                 </View>

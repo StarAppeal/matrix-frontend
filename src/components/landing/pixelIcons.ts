@@ -1,0 +1,58 @@
+// 11x11 motifs for the feature blocks, drawn with PixelBitmap
+export const PIXEL_ICONS = {
+    // QR code with its three finder squares
+    setup: [
+        "XXXXX.XXXXX",
+        "X...X.X...X",
+        "X.X.X.X.X.X",
+        "X...X.X...X",
+        "XXXXX.XXXXX",
+        "......X.X..",
+        "XXXXX..X.XX",
+        "X...X.XX...",
+        "X.X.X...X.X",
+        "X...X.X.XX.",
+        "XXXXX.XX..X",
+    ],
+    // 2x2 tiles, one of them on
+    modes: [
+        "XXXXX.XXXXX",
+        "X...X.XXXXX",
+        "X...X.XXXXX",
+        "X...X.XXXXX",
+        "XXXXX.XXXXX",
+        "...........",
+        "XXXXX.XXXXX",
+        "X...X.X...X",
+        "X...X.X...X",
+        "X...X.X...X",
+        "XXXXX.XXXXX",
+    ],
+    api: [
+        "...........",
+        "......X....",
+        "..X...X.X..",
+        ".XX...X.XX.",
+        "XX...X...XX",
+        "X....X....X",
+        "XX...X...XX",
+        ".XX.X...XX.",
+        "..X.X...X..",
+        "....X......",
+        "...........",
+    ],
+    // A screen with a play button, only listed when the video is missing
+    virtual: [
+        "XXXXXXXXXXX",
+        "X.........X",
+        "X...X.....X",
+        "X...XX....X",
+        "X...XXX...X",
+        "X...XX....X",
+        "X...X.....X",
+        "X.........X",
+        "XXXXXXXXXXX",
+        ".....X.....",
+        "...XXXXX...",
+    ],
+} satisfies Record<string, string[]>;
