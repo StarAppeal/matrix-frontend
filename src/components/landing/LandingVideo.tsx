@@ -31,7 +31,7 @@ export default function LandingVideo() {
                 key={lang}
                 ref={video}
                 src={`${mediaUrl()}/landing-${lang}.mp4`}
-                poster={`/video/poster-${lang}.jpg`}
+                poster="/video/poster.jpg"
                 aria-label={t("landing.videoLabel")}
                 className="w-full block"
                 style={{ aspectRatio: "16 / 9" }}
@@ -45,7 +45,7 @@ export default function LandingVideo() {
                     onPress={() => video.current?.play().catch(() => setStarted(true))}
                     accessibilityRole="button"
                     accessibilityLabel={t("landing.videoPlay")}
-                    // The poster shows the matrix on the left and a title on the right: the button sits below the title
+                    // The matrix sits left of centre in the poster, so the button takes the empty corner
                     className="absolute inset-0 items-end justify-end p-3 sm:p-4 md:p-6 hover:opacity-90"
                 >
                     <View className="flex-row items-center gap-2 rounded-full pl-1.5 pr-4 py-1.5 sm:pl-2 sm:pr-5 sm:py-2 bg-primary shadow-xl">
