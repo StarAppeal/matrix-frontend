@@ -158,7 +158,8 @@
       "loadError": "Die aktuelle Zeichnung konnte nicht geladen werden.",
       "draftLoaded": "Nicht gesendeter Entwurf geladen. Auf der Matrix ist evtl. ein anderes Bild.",
       "discardDraft": "Entwurf verwerfen"
-    }
+    },
+    "idle": "Aus"
   },
   "login": {
     "title": "LED Matrix",
@@ -174,12 +175,16 @@
     "welcome": "Hallo{{name}}",
     "quickSettings": "Schnelleinstellungen",
     "saving": "Speichere...",
-    "energySaving": "Energiesparmodus",
-    "energySavingDescription": "Schaltet das Display der Matrix sofort aus",
     "currentMode": "Aktueller Modus",
-    "displayOff": "Display aus",
     "chooseMode": "Modus wählen",
-    "brightness": "Helligkeit"
+    "brightness": "Helligkeit",
+    "matrixOn": "Matrix an",
+    "matrixOnDescription": "Aus schaltet alle LEDs ab. Sobald du einen Modus sendest, geht sie wieder an.",
+    "onboarding": {
+      "title": "Noch keine Matrix verbunden",
+      "description": "Leg eine virtuelle Matrix an: Sie läuft im Browser und zeigt alles, was auch die echte Matrix zeigen würde. Eine echte Matrix verbindest du über „Gerät hinzufügen“.",
+      "previewLabel": "Beispiel: Game of Life auf der Matrix"
+    }
   },
   "password": {
     "fillAllFields": "Bitte alle Felder ausfüllen.",
@@ -369,36 +374,41 @@
       "sampleText": "Hallo aus dem Terminal!",
       "copy": "Befehl kopieren"
     },
-    "tour": {
-      "progress": "{{step}}/{{total}}",
-      "next": "Weiter",
-      "skip": "Überspringen",
-      "done": "Fertig",
-      "pet": {
-        "title": "Dein Haustier",
-        "description": "Es lebt auf der Matrix und braucht dich: füttern, spielen, schlafen legen.",
-        "action": "Kümmern"
-      },
-      "modes": {
-        "title": "Modus wechseln",
-        "description": "Text, Bilder, Musik, Uhr, Game of Life und mehr: Wähle, was die Matrix zeigen soll.",
-        "action": "Modi ansehen"
-      },
-      "text": {
-        "title": "Text schreiben",
-        "description": "Schreib einen Lauftext und sieh ihn sofort auf der Live-Matrix.",
-        "action": "Text schreiben"
-      },
-      "api": {
-        "title": "API ausprobieren",
-        "description": "Weiter unten findest du fertige curl-Befehle mit deinem Demo-Schlüssel."
-      }
-    },
     "endDemo": "Demo beenden",
     "endConfirm": {
       "title": "Demo beenden?",
       "description": "Der Demo-Zugang und alles, was du darin angelegt hast, werden sofort gelöscht. Danach kannst du eine neue Demo starten.",
       "confirm": "Demo beenden"
+    }
+  },
+  "tour": {
+    "progress": "{{step}}/{{total}}",
+    "next": "Weiter",
+    "skip": "Überspringen",
+    "done": "Fertig",
+    "pet": {
+      "title": "Dein Haustier",
+      "description": "Es lebt auf der Matrix und braucht dich: füttern, spielen, schlafen legen.",
+      "action": "Kümmern"
+    },
+    "modes": {
+      "title": "Modus wechseln",
+      "description": "Text, Bilder, Musik, Uhr, Game of Life und mehr: Wähle, was die Matrix zeigen soll.",
+      "action": "Modi ansehen"
+    },
+    "text": {
+      "title": "Text schreiben",
+      "description": "Schreib einen Lauftext und sieh ihn sofort auf der Live-Matrix.",
+      "action": "Text schreiben"
+    },
+    "guestApi": {
+      "title": "API ausprobieren",
+      "description": "Weiter unten findest du fertige curl-Befehle mit deinem Demo-Schlüssel."
+    },
+    "accountApi": {
+      "title": "Per Skript steuern",
+      "description": "In den Einstellungen legst du unter „Entwickler-API“ einen Schlüssel an und schickst Text oder Bilder per curl an deine Matrix.",
+      "action": "Zu den Einstellungen"
     }
   },
   "legal": {

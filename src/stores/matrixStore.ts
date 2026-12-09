@@ -3,7 +3,7 @@ import {MatrixState} from '@/src/model/User';
 
 const defaultMatrixState: MatrixState = {
     global: {mode: 'idle', brightness: 50},
-    text: { text: 'Hello World', align: 'center', speed: 5, size: 3, color: [255, 255, 255] },
+    text: { text: 'Hi!', align: 'center', speed: 5, size: 3, color: [255, 255, 255] },
     image: {
         s3_key: "",
         fit: "contain",

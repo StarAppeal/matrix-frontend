@@ -158,7 +158,8 @@
       "loadError": "The current drawing could not be loaded.",
       "draftLoaded": "Unsent draft loaded. The matrix may show a different image.",
       "discardDraft": "Discard draft"
-    }
+    },
+    "idle": "Off"
   },
   "login": {
     "title": "LED Matrix",
@@ -174,12 +175,16 @@
     "welcome": "Hi{{name}}",
     "quickSettings": "Quick settings",
     "saving": "Saving...",
-    "energySaving": "Energy saving",
-    "energySavingDescription": "Turns the matrix display off immediately",
     "currentMode": "Current mode",
-    "displayOff": "Display off",
     "chooseMode": "Choose mode",
-    "brightness": "Brightness"
+    "brightness": "Brightness",
+    "matrixOn": "Matrix on",
+    "matrixOnDescription": "Off turns all LEDs off. Sending a mode turns it back on.",
+    "onboarding": {
+      "title": "No matrix connected yet",
+      "description": "Create a virtual matrix: it runs in your browser and shows everything the real matrix would show. Connect a real matrix with “Add device”.",
+      "previewLabel": "Example: Game of Life on the matrix"
+    }
   },
   "password": {
     "fillAllFields": "Please fill in all fields.",
@@ -369,36 +374,41 @@
       "sampleText": "Hello from the terminal!",
       "copy": "Copy command"
     },
-    "tour": {
-      "progress": "{{step}}/{{total}}",
-      "next": "Next",
-      "skip": "Skip",
-      "done": "Done",
-      "pet": {
-        "title": "Meet your pet",
-        "description": "It lives on the matrix and needs you: feed it, play with it, and put it to bed.",
-        "action": "Look after it"
-      },
-      "modes": {
-        "title": "Switch modes",
-        "description": "Text, images, music, clock, Game of Life and more: choose what the matrix shows.",
-        "action": "View modes"
-      },
-      "text": {
-        "title": "Write some text",
-        "description": "Write a scrolling text and watch it appear on the live matrix.",
-        "action": "Write text"
-      },
-      "api": {
-        "title": "Try the API",
-        "description": "Further down you find ready-made curl commands with your demo key."
-      }
-    },
     "endDemo": "End demo",
     "endConfirm": {
       "title": "End the demo?",
       "description": "The demo access and everything you created in it are deleted right away. You can start a new demo afterwards.",
       "confirm": "End demo"
+    }
+  },
+  "tour": {
+    "progress": "{{step}}/{{total}}",
+    "next": "Next",
+    "skip": "Skip",
+    "done": "Done",
+    "pet": {
+      "title": "Meet your pet",
+      "description": "It lives on the matrix and needs you: feed it, play with it, and put it to bed.",
+      "action": "Look after it"
+    },
+    "modes": {
+      "title": "Switch modes",
+      "description": "Text, images, music, clock, Game of Life and more: choose what the matrix shows.",
+      "action": "View modes"
+    },
+    "text": {
+      "title": "Write some text",
+      "description": "Write a scrolling text and watch it appear on the live matrix.",
+      "action": "Write text"
+    },
+    "guestApi": {
+      "title": "Try the API",
+      "description": "Further down you find ready-made curl commands with your demo key."
+    },
+    "accountApi": {
+      "title": "Control it by script",
+      "description": "In the settings, create a key under “Developer API” and send text or images to your matrix with curl.",
+      "action": "Go to settings"
     }
   },
   "legal": {
