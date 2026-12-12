@@ -446,7 +446,8 @@
       },
       "api": {
         "title": "Entwickler-API",
-        "text": "Text, Bilder oder einzelne Pixel per HTTP, mit API-Schlüsseln, OpenAPI-Spezifikation und curl-Beispielen."
+        "text": "Text, Bilder oder einzelne Pixel per HTTP, mit API-Schlüsseln, OpenAPI-Spezifikation und curl-Beispielen.",
+        "link": "API-Doku ansehen"
       },
       "virtual": {
         "title": "Virtuelle Matrix",

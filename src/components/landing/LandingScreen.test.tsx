@@ -101,10 +101,11 @@ describe('LandingScreen', () => {
         expect(mockReplace).not.toHaveBeenCalled();
     });
 
-    it('links the developer page and opens a mail for registering interest', async () => {
+    it('links the developer page from the header and the API feature and opens a mail for registering interest', async () => {
         await render(<LandingScreen />);
         await fireEvent.press(screen.getByText('For developers'));
-        expect(mockPush).toHaveBeenCalledWith('/developers');
+        await fireEvent.press(screen.getByText('Read the API docs'));
+        expect(mockPush.mock.calls).toEqual([['/developers'], ['/developers']]);
 
         await fireEvent.press(screen.getByText('Register interest'));
         expect(openMailto).toHaveBeenCalledWith(

@@ -27,7 +27,9 @@ export const INTEREST_EMAIL = "interest@starappeal.tech";
 const FEATURES = ["setup", "modes", "api", "virtual"] as const;
 
 // Free on the background instead of in a card: cards are kept for the sections where you do something
-function Feature({ icon, title, text, first }: { icon: string[]; title: string; text: string; first: boolean }) {
+type FeatureProps = { icon: string[]; title: string; text: string; first: boolean; link?: { title: string; onPress: () => void } };
+
+function Feature({ icon, title, text, first, link }: FeatureProps) {
     return (
         <View className={`flex-1 gap-4 ${first ? "" : "border-t border-outline dark:border-outline-dark pt-8 md:border-t-0 md:pt-0"}`}>
             <PixelBitmap rows={icon} pixel={3} />
@@ -35,12 +37,18 @@ function Feature({ icon, title, text, first }: { icon: string[]; title: string; 
                 <Text className="text-base font-semibold text-onSurface dark:text-onSurface-dark">{title}</Text>
                 <Text className="text-sm leading-6 text-muted dark:text-muted-dark">{text}</Text>
             </View>
+            {link ? (
+                <View className="self-start -ml-2">
+                    <ThemedButton mode="text" icon="arrow-right" compact className="my-0" title={link.title} onPress={link.onPress} />
+                </View>
+            ) : null}
         </View>
     );
 }
 
 function Header() {
     const { t } = useTranslation();
+    const router = useRouter();
     const isDark = useThemeStore((s) => s.isDark);
     const toggleTheme = useThemeStore((s) => s.toggleTheme);
 
@@ -48,6 +56,10 @@ function Header() {
         <View className="flex-row items-center justify-between gap-4">
             <PixelWordmark pixel={3} accessibilityLabel={t("login.title")} />
             <View className="flex-row items-center gap-2">
+                {/* too wide for the header on phones; there the API feature below links the page */}
+                <View className="hidden sm:flex">
+                    <ThemedButton mode="text" icon="code-tags" compact className="my-0" title={t("landing.developers")} onPress={() => router.push("/developers")} />
+                </View>
                 <LanguageSwitcher />
                 <IconButton
                     icon={isDark ? "sun" : "moon"}
@@ -138,12 +150,6 @@ export default function LandingScreen() {
                                     title={isAuthenticated ? t("landing.openApp") : t("login.submit")}
                                     onPress={() => router.push(isAuthenticated ? "/" : "/login")}
                                 />
-                                <ThemedButton
-                                    mode="outlined"
-                                    icon="code-tags"
-                                    title={t("landing.developers")}
-                                    onPress={() => router.push("/developers")}
-                                />
                             </View>
 
                             {guestFailed && error ? <Banner message={error.message || t("login.failed")} /> : null}
@@ -173,6 +179,7 @@ export default function LandingScreen() {
                             title={t(`landing.features.${key}.title`)}
                             text={t(`landing.features.${key}.text`)}
                             first={i === 0}
+                            link={key === "api" ? { title: t("landing.features.api.link"), onPress: () => router.push("/developers") } : undefined}
                         />
                     ))}
                 </View>

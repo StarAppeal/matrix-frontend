@@ -7,8 +7,8 @@ import { useColors } from "@/src/hooks/useColors";
 // Not served by our own server: Cloudflare's CDN terms only allow video from its own storage (R2)
 const mediaUrl = () => process.env.EXPO_PUBLIC_MEDIA_URL;
 
-// Length of landing-*.mp4 (25.8 s, docs/video), rounded down like the player shows it
-const DURATION = "0:25";
+// Length of landing-*.mp4 (25.8 s, docs/video), rounded like the browser's player shows it
+const DURATION = "0:26";
 
 export const hasLandingVideo = () => !!mediaUrl();
 

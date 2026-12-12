@@ -446,7 +446,8 @@
       },
       "api": {
         "title": "Developer API",
-        "text": "Send text, images or single pixels over HTTP, with API keys, an OpenAPI spec and curl examples."
+        "text": "Send text, images or single pixels over HTTP, with API keys, an OpenAPI spec and curl examples.",
+        "link": "Read the API docs"
       },
       "virtual": {
         "title": "Virtual matrix",
